@@ -4,7 +4,8 @@ build_index.py: turn research-paper PDFs into a searchable index.
 Steps: extract text -> clean -> detect sections -> chunk -> embed -> save JSON.
 
 Usage:
-    python build_index.py papers/ index.json            # full run
+    python build_index.py                               # defaults: papers/ -> index.json
+    python build_index.py papers/ index.json            # full run, explicit paths
     python build_index.py papers/ index.json --no-embed # inspect chunks only
 
 Requirements:
@@ -168,7 +169,7 @@ def build(paper_dir: Path, embed: bool) -> dict:
     # Optional papers/titles.json, {"file.pdf": "Paper title"}, for PDFs whose
     # metadata has no title (common for preprints and submission versions).
     titles_file = paper_dir / "titles.json"
-    titles = json.loads(titles_file.read_text()) if titles_file.exists() else {}
+    titles = json.loads(titles_file.read_text(encoding="utf-8")) if titles_file.exists() else {}
     records = []
     for pdf in sorted(paper_dir.glob("*.pdf")):
         title, items = extract_items(pdf)
@@ -199,13 +200,16 @@ def build(paper_dir: Path, embed: bool) -> dict:
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("paper_dir", type=Path)
-    p.add_argument("out", type=Path)
+    here = Path(__file__).resolve().parent
+    p.add_argument("paper_dir", type=Path, nargs="?", default=here / "papers",
+                   help="folder with the PDFs (default: papers/ next to this script)")
+    p.add_argument("out", type=Path, nargs="?", default=here / "index.json",
+                   help="output file (default: index.json next to this script)")
     p.add_argument("--no-embed", action="store_true", help="skip embeddings (for checking chunks)")
     args = p.parse_args()
 
     index = build(args.paper_dir, embed=not args.no_embed)
-    args.out.write_text(json.dumps(index, ensure_ascii=False, indent=1))
+    args.out.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Wrote {len(index['chunks'])} chunks to {args.out}", file=sys.stderr)
 
 

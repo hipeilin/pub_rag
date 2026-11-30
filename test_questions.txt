@@ -1,0 +1,8 @@
+# First test questions. Lines starting with # are ignored.
+What edit distance does the air traffic control paper build on to measure transformation quality, and how is it extended?
+How does VISID cluster interaction sequences?
+How many in-the-wild sessions were analyzed with reVISID?
+What is the difference between VISID and reVISID?
+How do the papers deal with noisy or unstructured event data?
+What deep learning model does BEHAVE use?
+Who won the 2022 FIFA World Cup?
