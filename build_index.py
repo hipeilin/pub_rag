@@ -166,19 +166,25 @@ def chunk_text(text: str) -> list[str]:
 
 
 def build(paper_dir: Path, embed: bool) -> dict:
-    # Optional papers/titles.json, {"file.pdf": "Paper title"}, for PDFs whose
-    # metadata has no title (common for preprints and submission versions).
+    # Optional papers/titles.json. Each entry is either "Paper title" or
+    # {"title": "Paper title", "system": "VISID"}. The system name is added to every
+    # chunk of that paper, so retrieval can tell papers about similar systems apart.
     titles_file = paper_dir / "titles.json"
     titles = json.loads(titles_file.read_text(encoding="utf-8")) if titles_file.exists() else {}
     records = []
     for pdf in sorted(paper_dir.glob("*.pdf")):
         title, items = extract_items(pdf)
-        title = titles.get(pdf.name, title)
+        entry = titles.get(pdf.name, {})
+        if isinstance(entry, str):
+            entry = {"title": entry}
+        title = entry.get("title", title)
+        system = entry.get("system", "")
         for section, text in split_sections(items):
             for chunk in chunk_text(text):
                 records.append({
                     "id": f"c{len(records):04d}",
                     "paper": title,
+                    "system": system,
                     "file": pdf.name,
                     "section": section,
                     "text": chunk,
@@ -191,7 +197,8 @@ def build(paper_dir: Path, embed: bool) -> dict:
         from sentence_transformers import SentenceTransformer
         model = SentenceTransformer(EMBED_MODEL)
         # Prefix the paper and section so each vector knows where it came from.
-        texts = [f"{r['paper']} | {r['section']}\n{r['text']}" for r in records]
+        texts = [f"{r['paper']}" + (f" ({r['system']})" if r["system"] else "")
+                 + f" | {r['section']}\n{r['text']}" for r in records]
         vectors = model.encode(texts, normalize_embeddings=True, show_progress_bar=True)
         for r, v in zip(records, vectors):
             r["embedding"] = [round(float(x), 5) for x in v]
