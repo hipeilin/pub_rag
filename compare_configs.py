@@ -9,7 +9,7 @@ By default it compares the old setup with the new one:
 
 Usage:
     python compare_configs.py                       # test_questions.txt, baseline vs improved
-    python compare_configs.py --file my_questions.txt
+    python compare_configs.py --file eval_questions.txt    # full evaluation set
     python compare_configs.py --blind               # hide which setup produced which answer
     python compare_configs.py --only improved       # run one setup only
 
@@ -38,14 +38,29 @@ CONFIGS = {
 }
 
 
-def load_questions(path: Path) -> list[str]:
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return [q.strip() for q in lines if q.strip() and not q.startswith("#")]
+def load_questions(path: Path) -> list[dict]:
+    """Read questions, one per line. Comment lines directly above a question can add
+    "# category: ..." and "# expected: ..." notes, which are copied into the report."""
+    questions, notes = [], {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if line.startswith("#"):
+            body = line.lstrip("#").strip()
+            for key in ("category", "expected"):
+                if body.lower().startswith(key + ":"):
+                    notes[key] = body[len(key) + 1:].strip()
+            continue
+        questions.append({"question": line, **notes})
+        notes = {}
+    return questions
 
 
-def run(questions: list[str], names: list[str], blind: bool) -> list[dict]:
+def run(questions: list[dict], names: list[str], blind: bool) -> list[dict]:
     rows = []
-    for i, question in enumerate(questions, start=1):
+    for i, item in enumerate(questions, start=1):
+        question = item["question"]
         print(f"[{i}/{len(questions)}] {question}", file=sys.stderr)
         order = names[:]
         if blind:
@@ -58,7 +73,9 @@ def run(questions: list[str], names: list[str], blind: bool) -> list[dict]:
                 result = {"answer": f"ERROR: {e}", "usage": {}, "stop_reason": "error",
                           "passages": [], "best_similarity": None}
             answers.append({"label": label, "config": name, **result})
-        rows.append({"id": f"q{i:02d}", "question": question, "answers": answers})
+        rows.append({"id": f"q{i:02d}", "question": question,
+                     "category": item.get("category", ""), "expected": item.get("expected", ""),
+                     "answers": answers})
     return rows
 
 
@@ -73,6 +90,10 @@ def write_markdown(rows: list[dict], path: Path, blind: bool):
                 "Score them in the CSV before opening the key file.", ""]
     for r in rows:
         out += [f"## {r['id']}: {r['question']}", ""]
+        if r.get("category"):
+            out += [f"*Category: {r['category']}*", ""]
+        if r.get("expected"):
+            out += [f"**Expected:** {r['expected']}", ""]
         for a in r["answers"]:
             u = a["usage"]
             title = f"### Answer {a['label']}" + ("" if blind else f": {a['config']}")
@@ -98,7 +119,7 @@ def write_csv(rows: list[dict], path: Path, blind: bool):
     # utf-8-sig so Excel on Windows shows special characters correctly
     with path.open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        header = ["id", "question", "label", "config",
+        header = ["id", "category", "question", "expected", "label", "config",
                   "correct (0-2)", "faithful to passages (0-2)", "citations ok (y/n)",
                   "refused correctly (y/n/na)", "right passages retrieved (y/partly/n)", "notes"]
         extra = ["stop_reason", "best_similarity", "input_tokens", "output_tokens",
@@ -107,7 +128,8 @@ def write_csv(rows: list[dict], path: Path, blind: bool):
         w.writerow(header if blind else header + extra)
         for r in rows:
             for a in r["answers"]:
-                row = [r["id"], r["question"], a["label"], "" if blind else a["config"],
+                row = [r["id"], r.get("category", ""), r["question"], r.get("expected", ""),
+                       a["label"], "" if blind else a["config"],
                        "", "", "", "", "", ""]
                 if not blind:
                     u = a["usage"]

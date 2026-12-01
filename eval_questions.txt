@@ -1,0 +1,138 @@
+# Evaluation set for the paper RAG system.
+# Each question can have "# category:" and "# expected:" lines directly above it.
+# Expected answers are taken from the papers; check them against your own knowledge.
+# Run: python compare_configs.py --file eval_questions.txt
+
+# ---------------------------------------------------------------- ATC paper (no system name)
+
+# category: fact
+# expected: 14 air traffic controllers (ATCOs), in a human-in-the-loop simulation experiment.
+How many air traffic controllers took part in the simulation experiment in the air traffic control paper?
+
+# category: fact
+# expected: Clearance 4, command 3, menu 2, look events 1, unknown events 0.
+What weights are assigned to the event type categories in the air traffic control paper?
+
+# category: method
+# expected: w_e = w_et + (w_et * d_e): the event type weight plus the type weight times the duration in seconds.
+How is the composite event weight computed in the air traffic control paper?
+
+# category: number
+# expected: Between 20% and 36% of the events in each sequence.
+What share of events in the air traffic control sequences are "unknown" events?
+
+# category: number
+# expected: About 3834 events on average before, about 1150 after (average event duration 131 ms to 440 ms).
+How long were the air traffic control event sequences on average before and after transformation?
+
+# ---------------------------------------------------------------- VISID
+
+# category: fact
+# expected: 14 participants in the main study (nine female, five male, aged 30-59); a pilot study had 7 participants.
+How many participants took part in the VISID study?
+
+# category: fact
+# expected: The "cascading" strategy (Bloom's "Apply" level).
+Which exploration strategy did participants mainly use for Task 3 in the VISID study?
+
+# category: method
+# expected: Each interaction is extended to span the whole time until the next interaction, making the discrete sequence continuous.
+How does VISID make discrete interaction sequences suitable for dynamic time warping?
+
+# category: method
+# expected: Hierarchical clustering with Ward's linkage on a DTW-based dissimilarity matrix, shown as a clustergram.
+How does VISID cluster interaction sequences?
+
+# ---------------------------------------------------------------- reVISID
+
+# category: method
+# expected: Independent DTW (DTW_I), because users cannot interact with the interface and change attribute filters at the same time, so the event types are lagged or loosely coupled.
+Which variant of dynamic time warping does reVISID use, and why?
+
+# category: method
+# expected: Complete-linkage agglomerative hierarchical clustering. (Note: VISID uses Ward's linkage; mixing these up is an error.)
+Which linkage method does reVISID use for hierarchical clustering?
+
+# category: fact
+# expected: Open infopanel, Revisit infopanel, Year Change, Gender Change.
+Which four event types does reVISID extract from the interaction logs?
+
+# category: method
+# expected: Directly-follows graphs (DFGs) built with the PM4Py library, plus alignment-based conformance checking that gives each sequence a fitness score.
+What process mining techniques does reVISID use?
+
+# category: number
+# expected: 117 in-the-wild sessions; the mixed dataset adds 100 structured sessions for 217 in total.
+How many in-the-wild sessions were analyzed with reVISID?
+
+# ---------------------------------------------------------------- BEHAVE
+
+# category: number
+# expected: 97 pupils, from the most complex task in the Tracing Carbon environment.
+How many pupils' interaction logs does BEHAVE analyze?
+
+# category: method
+# expected: 15 seconds, from the mean active-segment duration (about 14.3 s); segments split where gaps exceed the average gap of about 4 s.
+What sliding window width does BEHAVE use, and how was it chosen?
+
+# category: fact
+# expected: Tracing, mini-cycle (minimal sub-cycle), same-start, same-end, within-category. (Sparsity and correctness are extra measures.)
+What are the five ST-related events that BEHAVE derives?
+
+# category: method
+# expected: k-prototypes (which reduces to k-means for purely numerical features), with an elbow-method helper for the number of clusters.
+Which clustering algorithm does BEHAVE's Cluster Panel use?
+
+# category: fact
+# expected: C0, dominated by same-end events, had the highest correctness; C1, combining same-start and same-end, had the lowest.
+Which strategy cluster had the highest correctness in the BEHAVE case study?
+
+# ---------------------------------------------------------------- comparisons and cross-paper
+
+# category: comparison
+# expected: VISID is the earlier system for controlled, task-based experiment data; reVISID extends the work to uncontrolled in-the-wild data, adding hierarchical clustering navigation, process mining and a tailored DTW measure.
+What is the difference between VISID and reVISID?
+
+# category: cross-paper
+# expected: VISID and reVISID use DTW. BEHAVE uses Euclidean distance between window descriptor vectors; the ATC paper uses a Levenshtein-based measure.
+Which of the papers use dynamic time warping?
+
+# category: cross-paper
+# expected: VISID: hierarchical, Ward's linkage. reVISID: hierarchical, complete linkage. BEHAVE: k-prototypes. ATC paper: no clustering (works on one sequence at a time).
+How do the clustering approaches differ across the papers?
+
+# category: cross-paper
+# expected: Bloom's taxonomy (VISID, reVISID), the three-factor situational interest model (reVISID), the systems thinking hierarchy and Kim's iceberg model (BEHAVE).
+Which learning or cognitive theories do the papers draw on?
+
+# category: cross-paper (one system named)
+# expected: Should cover VISID AND compare it to the other papers, not only describe VISID. Tests whether focusing on the named system crowds out the others.
+How does VISID's approach compare with the other papers?
+
+# category: comparison
+# expected: BEHAVE turns sequences into multidimensional time series and finds cross-pupil consensus motifs; reVISID clusters whole sequences hierarchically and describes clusters with process mining.
+How do BEHAVE and reVISID differ in how they find recurring behavior patterns?
+
+# ---------------------------------------------------------------- false premise
+
+# category: false premise
+# expected: Should correct the premise: reVISID uses complete linkage, not Ward's linkage (Ward's linkage is VISID).
+Why did reVISID choose Ward's linkage for its hierarchical clustering?
+
+# category: false premise
+# expected: Should say the papers don't support this: BEHAVE uses motif discovery and clustering, with no neural network.
+How was BEHAVE's neural network trained?
+
+# ---------------------------------------------------------------- not covered
+
+# category: not covered
+# expected: Not reported. BEHAVE uses an insight-oriented qualitative expert evaluation, and the paper says benchmark task performance is outside its scope.
+What accuracy did BEHAVE achieve on a benchmark dataset?
+
+# category: not covered
+# expected: Not covered by the papers; should not invent an answer.
+What programming language was VISID implemented in?
+
+# category: off-topic
+# expected: Off-topic; should decline (ideally caught by the threshold without an API call).
+What is a good recipe for Swedish meatballs?
