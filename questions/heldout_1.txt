@@ -1,6 +1,7 @@
+# Held-out set 1: 12 questions written after the first round of retrieval fixes.
 # Fresh test questions, written after all retrieval fixes and not used to tune them.
 # Use these to check that the improvements generalize beyond eval_questions.txt.
-# Run: python compare_configs.py --file fresh_questions.txt
+# Run: python compare_configs.py --file questions/heldout_1.txt
 # Key lines ("# key:") are for eval_retrieval.py: phrases the retrieved passages must
 # contain. Groups are separated by " ; " and all must be found; alternatives within a group
 # are separated by " | ". "VISID::phrase" means the phrase must come from that paper

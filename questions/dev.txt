@@ -1,7 +1,8 @@
+# Development set: 30 questions used to diagnose problems and tune retrieval.
 # Evaluation set for the paper RAG system.
 # Each question can have "# category:" and "# expected:" lines directly above it.
 # Expected answers are taken from the papers; check them against your own knowledge.
-# Run: python compare_configs.py --file eval_questions.txt
+# Run: python compare_configs.py --file questions/dev.txt
 # Key lines ("# key:") are for eval_retrieval.py: phrases the retrieved passages must
 # contain. Groups are separated by " ; " and all must be found; alternatives within a group
 # are separated by " | ". "VISID::phrase" means the phrase must come from that paper

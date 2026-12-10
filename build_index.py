@@ -146,12 +146,42 @@ def split_sections(items: list[tuple[str, str]]) -> list[tuple[str, str]]:
     return sections
 
 
+# Hyphenated compounds whose hyphen must survive a line break (e.g. "eye-" + "tracking"
+# stays "eye-tracking", while "interac-" + "tion" becomes "interaction"). Filled by
+# learn_hyphenation() from all papers before the text is joined.
+KEEP_HYPHEN: set[str] = set()
+
+
+def learn_hyphenation(paper_dir: Path) -> None:
+    """Count, across all papers, how often each compound is written with and without a
+    hyphen inside a line. A word split at a line break keeps its hyphen when the
+    hyphenated spelling is the more common one (e.g. "eye-tracking", "same-start")."""
+    from collections import Counter
+    hyphenated, merged = Counter(), Counter()
+    for pdf in sorted(paper_dir.glob("*.pdf")):
+        _, items = extract_items(pdf)
+        for kind, line in items:
+            if kind != "text":
+                continue
+            low = line.lower()
+            hyphenated.update(re.findall(r"\b[a-z]+-[a-z]+\b", low))
+            merged.update(re.findall(r"\b[a-z]+\b", low))
+    KEEP_HYPHEN.clear()
+    KEEP_HYPHEN.update(h for h, n in hyphenated.items() if n > merged[h.replace("-", "")])
+
+
 def join_lines(lines: list[str]) -> str:
     """Join PDF lines into prose, repairing words hyphenated across line breaks."""
     text = ""
     for line in lines:
         if text.endswith("-") and line[:1].islower():
-            text = text[:-1] + line          # "interac-" + "tion" -> "interaction"
+            before = re.search(r"([A-Za-z]+)-$", text)
+            after = re.match(r"([A-Za-z]+)", line)
+            compound = f"{before.group(1)}-{after.group(1)}".lower() if before and after else ""
+            if compound in KEEP_HYPHEN:
+                text = text + line           # "eye-" + "tracking" -> "eye-tracking"
+            else:
+                text = text[:-1] + line      # "interac-" + "tion" -> "interaction"
         else:
             text = f"{text} {line}" if text else line
     return re.sub(r"\s+", " ", text).strip()
@@ -204,6 +234,7 @@ def card_texts(entry) -> list[tuple[str, str]]:
 
 def paper_texts(paper_dir: Path) -> dict[str, str]:
     """Full cleaned text of each paper, by file name (used by contextualize.py)."""
+    learn_hyphenation(paper_dir)
     out = {}
     for pdf in sorted(paper_dir.glob("*.pdf")):
         _, items = extract_items(pdf)
@@ -230,6 +261,7 @@ def build(paper_dir: Path, embed: bool, model_name: str = EMBED_MODEL) -> dict:
     contexts_file = paper_dir / "contexts.json"
     contexts = json.loads(contexts_file.read_text(encoding="utf-8")) if contexts_file.exists() else {}
 
+    learn_hyphenation(paper_dir)
     records, papers = [], {}
     for pdf in sorted(paper_dir.glob("*.pdf")):
         title, items = extract_items(pdf)

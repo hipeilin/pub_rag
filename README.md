@@ -1,0 +1,177 @@
+# Ask My Papers: a RAG system over my PhD publications
+
+A retrieval-augmented generation (RAG) system that answers questions about four research papers from my PhD in visual analytics, with citations to the passages it used. It was built and evaluated step by step: every retrieval component was added to fix a failure found in testing, and its contribution was measured with an ablation study and on held-out questions.
+
+> **Demo:** coming soon on [hipeilin.github.io](https://hipeilin.github.io)
+
+## The papers
+
+| Paper | System | Venue |
+|---|---|---|
+| Interactive Transformations and Visual Assessment of Noisy Event Sequences: An Application in En-Route Air Traffic Control | (no name) | IEEE PacificVis 2023, [doi:10.1109/PacificVis56936.2023.00017](https://doi.org/10.1109/PacificVis56936.2023.00017) |
+| Revealing Interaction Dynamics: Multi-Level Visual Exploration of User Strategies with an Interactive Digital Environment | VISID | IEEE TVCG, [doi:10.1109/TVCG.2024.3456187](https://doi.org/10.1109/TVCG.2024.3456187) |
+| Visual Extraction of Interaction Patterns Guided by Hierarchical Clustering and Process Mining | reVISID | IEEE TVCG, [doi:10.1109/TVCG.2025.3634837](https://doi.org/10.1109/TVCG.2025.3634837) |
+| From Interaction to Systems Thinking: A Visual Analytics Approach for Exploring Pupils' Behavior in a Digital Learning Environment | BEHAVE | IEEE TVCG, [doi:10.1109/TVCG.2026.3759496](https://doi.org/10.1109/TVCG.2026.3759496) |
+
+The system indexes the authors' versions (preprints) of these papers, shared with the co-authors' approval.
+
+## Example
+
+```
+$ python ask.py "How does BEHAVE's clustering differ from VISID's?"
+
+BEHAVE uses k-prototypes, which reduces to k-means for purely numerical input, so it can
+handle mixed categorical and numerical features [2] ... VISID uses hierarchical clustering
+with Ward's linkage, applied to the interaction sequences via a DTW-based dissimilarity
+matrix [4] ...
+
+Sources:
+  [2] From Interaction to Systems Thinking ... | V. BEHAVE Overview > E. Cluster Panel
+  [4] Revealing Interaction Dynamics ... | 5.3 Comparison View
+  ...
+```
+
+## How it works
+
+**Indexing** (`build_index.py`, free, runs locally)
+
+1. Extracts text from the PDFs with PyMuPDF and cleans it: removes page furniture, the copyright notice, author footnotes and reference lists, and repairs words hyphenated across line breaks (keeping real hyphens such as "eye-tracking").
+2. Detects section headings for both IEEE templates and splits each section into overlapping chunks of about 220 words.
+3. Tags every chunk with its paper's system name (VISID, reVISID, BEHAVE), so search can tell papers about similar systems apart.
+4. Adds two author-checked cards per paper (`papers/cards.json`): a summary card and a short key-facts card with the main numbers.
+5. Adds a one-sentence generated context to each chunk (`contextualize.py`, see below).
+6. Embeds everything with [BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5).
+
+**Contextual retrieval** (`contextualize.py`, one-time cost)
+
+Claude Haiku reads each paper and writes one sentence per chunk saying what the chunk is about, e.g. which system, topic and key numbers. The sentence is added to the text used for embedding and keyword search, so passages can be found by their topic even when their own wording doesn't match the question. The contexts are used for retrieval only and are never shown to the answering model as source text. They are cached in `papers/contexts.json` by chunk content, so only changed chunks are reprocessed.
+
+**Retrieval** (`ask.py`, free, runs locally)
+
+- **Hybrid search:** embedding similarity and BM25 keyword search, merged with reciprocal rank fusion.
+- **Routing by name:** questions that name a system or an alias (e.g. "air traffic control", "Tracing Carbon") search that paper on its own. Comparison questions first take passages in which one paper mentions the other.
+- **Per-paper search for broad questions** ("which of the papers...", "the other papers"): each relevant paper contributes its best passages, after a relative relevance check.
+- **Overview cap:** at most two passages from abstracts, introductions, related work and conclusions, so detail passages aren't crowded out.
+- **Per-paper limit:** at most three passages from a paper the question doesn't name.
+- **Off-topic threshold:** questions with no passage above a similarity of 0.55, and no reference to the papers, are answered without calling the API.
+
+**Generation**
+
+Claude Haiku (`claude-haiku-5-5`) answers from the retrieved passages only, cites each claim, refers to papers by name, and says "the retrieved passages don't mention X" instead of claiming a paper lacks something.
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+
+# Needed only for answering questions and for contextualize.py
+export ANTHROPIC_API_KEY=sk-ant-...          # Windows: set it as a user environment variable
+
+python build_index.py                         # rebuild index.json (free)
+python ask.py "What future work do the papers propose?"
+python ask.py "..." --show-passages           # also print the retrieved passages
+```
+
+`index.json` and `papers/contexts.json` are included, so you can ask questions without rebuilding or regenerating anything.
+
+## Project structure
+
+```
+├── ask.py                 answer questions (retrieval + Claude Haiku)
+├── build_index.py         PDFs -> index.json
+├── contextualize.py       generate chunk contexts (one-time, paid)
+├── compare_configs.py     answer-level evaluation: baseline vs improved (paid)
+├── eval_retrieval.py      retrieval-only evaluation and ablation (free)
+├── EVALUATION.md          detailed evaluation results
+├── index.json             the search index
+├── papers/                preprints, titles.json, cards.json, contexts.json
+└── questions/             evaluation question sets
+```
+
+## Evaluation
+
+The full write-up, including every held-out question with its score and the list of problems found and fixed, is in [EVALUATION.md](EVALUATION.md).
+
+### Question sets
+
+| File | Questions | Role |
+|---|---|---|
+| `smoke.txt` | 7 | Quick sanity check |
+| `dev.txt` | 30 | Development set, used to find failures and tune retrieval |
+| `heldout_1.txt` | 12 | Held out, written after the first retrieval fixes |
+| `heldout_2.txt` | 6 | Held out, written after the per-paper search |
+| `heldout_3.txt` | 12 | Held out, written after the cards and contextual retrieval |
+
+Each question has an expected answer and a category: facts, numbers, methods, comparisons, cross-paper questions, false premises ("Why did VISID use process mining?", when it doesn't), questions the papers don't cover, and off-topic questions. Most also have key phrases that the answer passage must contain.
+
+### Methods
+
+- **Answer quality** (`compare_configs.py`): the baseline and the improved system answer the same questions, and each answer is scored 0–2 against the expected answer (2 = correct and complete, 1 = partly correct, 0 = wrong or missing), with a separate check for invented facts.
+- **Retrieval** (`eval_retrieval.py`): checks whether the retrieved passages contain the key phrases, with no API calls. It also runs an ablation: the full system with one component switched off at a time.
+
+The **baseline** is the first version of the system: embedding search only, 5 passages, none of the retrieval components above.
+
+### Results
+
+<!-- Update these tables after the final rerun of all question sets on the final system. -->
+
+**Held-out set 3** (12 questions, final system, not used for any tuning)
+
+| | Baseline | Improved |
+|---|---|---|
+| Score (out of 24) | 15 | 23 |
+| Fully correct | 5 of 12 | 11 of 12 |
+| Invented facts | 0 | 0 |
+| Cost per question | $0.0005 | $0.0008 |
+
+**Retrieval ablation** (43 questions with key phrases, final system)
+
+| Setup | Mean key-phrase recall | All key phrases found |
+|---|---|---|
+| Full system | 0.884 | 35 of 43 |
+| without BM25 | 0.775 | 31 |
+| without routing by name | 0.733 | 29 |
+| without per-paper search for broad questions | 0.857 | 32 |
+| without overview cap | 0.872 | 35 |
+| without per-paper limit | 0.884 | 35 |
+| Baseline | 0.653 | 26 |
+
+Routing by name and BM25 contribute most. The per-paper limit changes nothing on these questions, but it is kept as a safeguard for cross-paper questions phrased without the word "papers", which the question sets don't cover.
+
+**Embedding model.** Replacing bge-small with bge-base improved embedding-only search (0.618 to 0.721) but not the hybrid system (0.795 vs 0.779), because BM25 already catches the exact terms the larger model adds. bge-small was kept: it is about three times smaller, which matters for running in a browser.
+
+**Earlier rounds** (answer scores, earlier versions of the system)
+
+| Set | Baseline | Improved |
+|---|---|---|
+| Development set (30) | 37 / 60 | 53 / 60 |
+| Held-out set 1 (12) | 19 / 24 | 22 / 24 |
+
+### What the evaluation showed
+
+- **Retrieval mattered more than the model.** Nearly every failure in testing traced back to which passages were retrieved, not to how Haiku answered. Haiku answered as well as Sonnet in an early comparison, at about a twentieth of the cost.
+- **Tagging chunks with their system name** fixed questions that plain embeddings got wrong, because "VISID" and "reVISID" look almost identical to an embedding model.
+- **Key-phrase recall understates answer quality.** Several questions scored low in the retrieval test but were answered correctly from other passages that said the same thing.
+- **RAG surfaced errors in the papers themselves.** Inconsistent answers led to several contradictions in the published papers (a reversed similarity scale, wrong years, a wrong aircraft ID), which were corrected in the preprints.
+
+## Limitations
+
+- **Broad questions needing one specific fact from every paper** are sometimes answered partially, when a paper's relevant passage isn't among its top three.
+- **Count questions** depend on the key-facts cards; a number that only appears deep in a passage about something else can still be missed.
+- **The evaluation is small and was scored by the author.** The held-out sets total 30 questions, and the cards were written by the same person who wrote the questions.
+- **The collection is small.** Four papers (about 60,000 tokens) would fit into a single prompt. RAG is used here because it gives cited passages, costs less per question, and the same design scales to much larger collections.
+
+## Possible next steps
+
+- **HyDE:** search with a hypothetical answer, to close the vocabulary gap for count questions.
+- **A reranker** for broad questions.
+- **A local open-weight model** compared with Haiku on the same question sets.
+- **The public demo:** a serverless function for the API call and a chat page on GitHub Pages.
+
+## Costs
+
+Building the index and all retrieval are free and run locally. Answering costs about $0.0006–0.0008 per question with Claude Haiku. Generating the chunk contexts is a one-time cost of well under a dollar for all four papers.
+
+## Author
+
+Peilin Yu, PhD in visualization and media technology, Linköping University. [hipeilin.github.io](https://hipeilin.github.io)
