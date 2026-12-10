@@ -7,6 +7,11 @@ Usage:
     python build_index.py                               # defaults: papers/ -> index.json
     python build_index.py papers/ index.json            # full run, explicit paths
     python build_index.py papers/ index.json --no-embed # inspect chunks only
+    python build_index.py papers/ index_base.json --model BAAI/bge-base-en-v1.5
+
+Optional files in the papers folder: titles.json (titles, system names, aliases) and
+cards.json (author-written summary and key-facts cards per paper, indexed as extra
+passages), and contexts.json (generated chunk contexts, see contextualize.py).
 
 Requirements:
     pip install pymupdf sentence-transformers
@@ -49,6 +54,14 @@ SECTION_NUMBER_RE = re.compile(r"^\d{1,2}(\.\d{1,2})*$")
 
 END_SECTIONS = re.compile(r"^(REFERENCES|ACKNOWLEDGMENTS?|ACKNOWLEDGEMENTS?)\s*$", re.IGNORECASE)
 
+# Copyright notice that preprints repeat in the page header (e.g. "(c) 2025 IEEE. This is
+# the author's version ... Personal use of this material is permitted."). It wraps over
+# several lines, so it is removed both as a whole block and line by line.
+NOTICE_RE = re.compile(
+    r"author.s version of the article|final version of this record|"
+    r"Personal use of this material|Permission from IEEE must be obtained|"
+    r"has been accepted for publication in|material is permitted", re.IGNORECASE)
+
 # Blocks on the first page with author e-mails, manuscript dates, DOIs etc.
 FRONT_MATTER_BLOCK_RE = re.compile(
     r"E-?mail:|Manuscript received|Digital Object Identifier|are with .{0,40}University")
@@ -81,8 +94,8 @@ def extract_items(pdf_path: Path) -> tuple[str, list[tuple[str, str]]]:
         for block in page.get_text("dict")["blocks"]:
             block_text = " ".join(
                 s["text"] for l in block.get("lines", []) for s in l["spans"])
-            if FRONT_MATTER_BLOCK_RE.search(block_text):
-                continue                                   # author/affiliation footnotes
+            if FRONT_MATTER_BLOCK_RE.search(block_text) or NOTICE_RE.search(block_text):
+                continue                                   # author footnotes, copyright notice
             for line in block.get("lines", []):
                 spans = [s for s in line["spans"] if s["text"].strip()]
                 if not spans:
@@ -90,7 +103,7 @@ def extract_items(pdf_path: Path) -> tuple[str, list[tuple[str, str]]]:
                 text = re.sub(r"\s+", " ", "".join(s["text"] for s in line["spans"])).strip()
                 for bad, good in LIGATURES.items():
                     text = text.replace(bad, good)
-                if NOISE_RE.match(text):
+                if NOISE_RE.match(text) or NOTICE_RE.search(text):
                     continue
                 if END_SECTIONS.match(text):
                     return title, items
@@ -165,40 +178,96 @@ def chunk_text(text: str) -> list[str]:
     return [c for c in chunks if len(c.split()) >= 25]   # drop tiny fragments
 
 
-def build(paper_dir: Path, embed: bool) -> dict:
+CARD_SECTIONS = ("Summary card", "Key facts")
+
+
+def chunk_key(rec: dict) -> str:
+    """Stable id for a chunk's content, used to look up its generated context.
+    It survives rebuilds as long as the chunk's paper, section and text are unchanged."""
+    import hashlib
+    raw = f"{rec['paper']}|{rec['section']}|{rec['text']}".encode("utf-8")
+    return hashlib.sha1(raw).hexdigest()[:16]
+
+
+def card_texts(entry) -> list[tuple[str, str]]:
+    """cards.json entries are either one summary string, or
+    {"summary": "...", "key_facts": "..."}. Returns (section, text) pairs."""
+    if isinstance(entry, str):
+        entry = {"summary": entry}
+    pairs = []
+    if entry.get("summary"):
+        pairs.append(("Summary card", entry["summary"]))
+    if entry.get("key_facts"):
+        pairs.append(("Key facts", entry["key_facts"]))
+    return [(sec, re.sub(r"\s+", " ", txt).strip()) for sec, txt in pairs]
+
+
+def paper_texts(paper_dir: Path) -> dict[str, str]:
+    """Full cleaned text of each paper, by file name (used by contextualize.py)."""
+    out = {}
+    for pdf in sorted(paper_dir.glob("*.pdf")):
+        _, items = extract_items(pdf)
+        out[pdf.name] = "\n\n".join(f"## {h}\n{t}" for h, t in split_sections(items))
+    return out
+
+
+def build(paper_dir: Path, embed: bool, model_name: str = EMBED_MODEL) -> dict:
     # Optional papers/titles.json. Each entry is either "Paper title" or
-    # {"title": "Paper title", "system": "VISID"}. The system name is added to every
-    # chunk of that paper, so retrieval can tell papers about similar systems apart.
+    # {"title": "Paper title", "system": "VISID", "aliases": ["other name", ...]}.
+    # Aliases are other ways a question may refer to the paper (e.g. "air traffic control").
+    # The system name is added to every chunk of that paper, so retrieval can tell papers
+    # about similar systems apart.
     titles_file = paper_dir / "titles.json"
     titles = json.loads(titles_file.read_text(encoding="utf-8")) if titles_file.exists() else {}
-    records = []
+    # Optional papers/cards.json: author-checked cards per paper, each indexed as an extra
+    # passage. A "summary" card covers data, methods, evaluation and future work; a short
+    # "key_facts" card lists the key numbers, so count questions can find them.
+    cards_file = paper_dir / "cards.json"
+    cards = json.loads(cards_file.read_text(encoding="utf-8")) if cards_file.exists() else {}
+    # Optional papers/contexts.json, written by contextualize.py: a short generated sentence
+    # per chunk that situates it in its paper. Used for retrieval only (embedding and
+    # keyword search), never shown to the answering model as source text.
+    contexts_file = paper_dir / "contexts.json"
+    contexts = json.loads(contexts_file.read_text(encoding="utf-8")) if contexts_file.exists() else {}
+
+    records, papers = [], {}
     for pdf in sorted(paper_dir.glob("*.pdf")):
         title, items = extract_items(pdf)
         entry = titles.get(pdf.name, {})
         if isinstance(entry, str):
             entry = {"title": entry}
+        if not entry:
+            print(f"  note: {pdf.name} has no entry in titles.json "
+                  f"(no system name or aliases)", file=sys.stderr)
         title = entry.get("title", title)
         system = entry.get("system", "")
-        for section, text in split_sections(items):
-            for chunk in chunk_text(text):
-                records.append({
-                    "id": f"c{len(records):04d}",
-                    "paper": title,
-                    "system": system,
-                    "file": pdf.name,
-                    "section": section,
-                    "text": chunk,
-                })
-        print(f"{pdf.name}: {sum(r['file'] == pdf.name for r in records)} chunks", file=sys.stderr)
+        papers[title] = {"system": system, "aliases": entry.get("aliases", []), "file": pdf.name}
+        pieces = [(section, chunk) for section, text in split_sections(items)
+                  for chunk in chunk_text(text)]
+        pieces += card_texts(cards.get(pdf.name, {}))
+        for section, text in pieces:
+            rec = {"id": f"c{len(records):04d}", "paper": title, "system": system,
+                   "file": pdf.name, "section": section, "text": text}
+            ctx = contexts.get(chunk_key(rec))
+            if ctx:
+                rec["context"] = ctx
+            records.append(rec)
+        mine = [r for r in records if r["file"] == pdf.name]
+        n_cards = sum(r["section"] in CARD_SECTIONS for r in mine)
+        n_ctx = sum("context" in r for r in mine)
+        print(f"{pdf.name}: {len(mine)} chunks ({n_cards} cards, {n_ctx} with context)",
+              file=sys.stderr)
 
-    index = {"model": EMBED_MODEL if embed else None, "chunks": records}
+    index = {"model": model_name if embed else None, "papers": papers, "chunks": records}
 
     if embed:
         from sentence_transformers import SentenceTransformer
-        model = SentenceTransformer(EMBED_MODEL)
-        # Prefix the paper and section so each vector knows where it came from.
+        model = SentenceTransformer(model_name)
+        # Prefix the paper, section and generated context so each vector knows where
+        # the chunk comes from and what it is about.
         texts = [f"{r['paper']}" + (f" ({r['system']})" if r["system"] else "")
-                 + f" | {r['section']}\n{r['text']}" for r in records]
+                 + f" | {r['section']}\n" + (f"{r['context']}\n" if r.get("context") else "")
+                 + r["text"] for r in records]
         vectors = model.encode(texts, normalize_embeddings=True, show_progress_bar=True)
         for r, v in zip(records, vectors):
             r["embedding"] = [round(float(x), 5) for x in v]
@@ -213,9 +282,11 @@ def main():
     p.add_argument("out", type=Path, nargs="?", default=here / "index.json",
                    help="output file (default: index.json next to this script)")
     p.add_argument("--no-embed", action="store_true", help="skip embeddings (for checking chunks)")
+    p.add_argument("--model", default=EMBED_MODEL,
+                   help="embedding model, e.g. BAAI/bge-base-en-v1.5 (default: %(default)s)")
     args = p.parse_args()
 
-    index = build(args.paper_dir, embed=not args.no_embed)
+    index = build(args.paper_dir, embed=not args.no_embed, model_name=args.model)
     args.out.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Wrote {len(index['chunks'])} chunks to {args.out}", file=sys.stderr)
 

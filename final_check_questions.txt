@@ -1,0 +1,39 @@
+# Final check: new questions written after the last fixes (prompt wording, per-paper
+# search for broad questions, per-paper relevance check). Not used for any tuning.
+# Three broad cross-paper questions test the new per-paper search; three single-paper
+# questions check that focused answers didn't get worse.
+# Run: python compare_configs.py --file final_check_questions.txt
+# Key lines ("# key:") are for eval_retrieval.py: phrases the retrieved passages must
+# contain. Groups are separated by " ; " and all must be found; alternatives within a group
+# are separated by " | ". "VISID::phrase" means the phrase must come from that paper
+# (use the system name, or ATC for the air traffic control paper).
+
+# category: cross-paper
+# expected: VISID and reVISID (both use logs from the Sweden in Numbers exhibit at the Norrköping Visualization Center). BEHAVE uses the Tracing Carbon learning environment; the ATC paper uses simulator and eye-tracking data from LFV controllers.
+# key: VISID::Sweden in Numbers ; reVISID::Sweden in Numbers
+Which of the papers use data from the Sweden in Numbers exhibit?
+
+# category: cross-paper
+# expected: ATC: multi-sequence transformation, better use of the tau measure. VISID: more participants, in-the-wild data, refined similarity measures and clustering, extra data sources such as eye-tracking. reVISID: divisive clustering (e.g. bisecting k-means), other domains, precision/fitness metrics, follow-up after an onboarding guide, splitting multi-user sessions. BEHAVE: pre/post ST tests, think-aloud protocols, new cohorts or environments, multimodal data.
+# key: ATC::multi-sequence ; VISID::In-the-Wild Data|VISID::future work ; reVISID::bisecting ; BEHAVE::think-aloud
+What future work do the papers propose?
+
+# category: cross-paper (one system named)
+# expected: reVISID: 117 uncontrolled in-the-wild SiN sessions plus a 217-session mixed set. VISID: controlled task-based SiN logs from 14 participants. BEHAVE: Tracing Carbon logs from 97 pupils. ATC: merged eye-tracking and simulator logs from 14 air traffic controllers.
+# key: reVISID::117 ; VISID::nine females ; BEHAVE::97 pupils ; ATC::14 ATCOs|ATC::14 air traffic controllers
+How does reVISID's dataset differ from the datasets used in the other papers?
+
+# category: method
+# expected: Every replace or aggregate operation, with its details (pattern, constraints, replacement event, excluded interrupting events, action type, cost). It supports provenance and reproducibility, undo, and exporting/importing the log to reuse or share the transformation process.
+# key: action history
+What does the action history in the air traffic control prototype record, and why?
+
+# category: fact
+# expected: A session was saved each time the exhibit went idle (no interactions for five minutes), so one session may contain several people interacting one after another or at the same time.
+# key: five minutes
+How were in-the-wild sessions defined in the reVISID study?
+
+# category: fact
+# expected: Pupils in grades 7-9 in Swedish schools.
+# key: grades 7
+Which pupils is the Tracing Carbon environment designed for?

@@ -5,7 +5,9 @@ retrieval settings, and save the results for judging.
 By default it compares the old setup with the new one:
     baseline   embedding search only, 5 passages, no per-paper limit, no off-topic check
     improved   hybrid search (embeddings + BM25), 8 passages, max 3 per paper, off-topic check,
-               and separate searches in the papers of any systems the question names
+               separate searches in the papers the question names (by system name or alias),
+               at most 2 passages from overview sections, and a per-paper search
+               for questions about several or all papers
 
 Usage:
     python compare_configs.py                       # test_questions.txt, baseline vs improved
@@ -33,8 +35,10 @@ from ask import answer, DEFAULT_MODEL
 HERE = Path(__file__).resolve().parent
 
 CONFIGS = {
-    "baseline": {"k": 5, "mode": "embedding", "per_paper": 0, "min_score": 0, "split": False},
-    "improved": {"k": 8, "mode": "hybrid", "per_paper": 3, "min_score": 0.55, "split": True},
+    "baseline": {"k": 5, "mode": "embedding", "per_paper": 0, "min_score": 0, "split": False,
+                 "overview_max": 0, "broad_fanout": False},
+    "improved": {"k": 8, "mode": "hybrid", "per_paper": 3, "min_score": 0.55, "split": True,
+                 "overview_max": 2, "broad_fanout": True},
 }
 
 

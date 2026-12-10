@@ -1,0 +1,65 @@
+# Fresh test questions, written after all retrieval fixes and not used to tune them.
+# Use these to check that the improvements generalize beyond eval_questions.txt.
+# Run: python compare_configs.py --file fresh_questions.txt
+# Key lines ("# key:") are for eval_retrieval.py: phrases the retrieved passages must
+# contain. Groups are separated by " ; " and all must be found; alternatives within a group
+# are separated by " | ". "VISID::phrase" means the phrase must come from that paper
+# (use the system name, or ATC for the air traffic control paper).
+
+# category: number
+# expected: 100 ms. Look events shorter than that are replaced with "unknown", based on fixation research suggesting 100-275 ms minimums.
+# key: less than 100 ms
+What duration threshold does the air traffic control paper use to filter out short look events?
+
+# category: method
+# expected: A bar chart of how often each interrupting event type occurs, in descending order; deselecting an event type also filters it out of the Pattern Match & Selection Table.
+# key: Interruptions View is a bar chart
+What does the Interruptions View show in the air traffic control prototype?
+
+# category: number
+# expected: 12 workshops over 12 months, each about two to three hours.
+# key: 12 workshops and regular follow-up
+How many workshops were held during the design of VISID, and over what period?
+
+# category: fact
+# expected: Basic retrieval: popping up one infopanel for the municipality and reading the value (Bloom's "Remember"/identifying). Two outliers (P1, P2) did not realize they first had to activate the Education category.
+# key: Task 1: Basic Retrieval ; P1 and P2
+Which strategy did VISID participants use for Task 1, and what went wrong for some of them?
+
+# category: method
+# expected: Alignment-based conformance checking (PM4Py) against the selected DFG gives each sequence a fitness score; sequences are then sorted by descending score to find conforming sequences and outliers.
+# key: alignment-based
+How does reVISID check whether individual sequences conform to a process model?
+
+# category: fact
+# expected: Gender was used much less than Year. Either visitors didn't recognize the small circular Gender icons as adjustable (a usability issue), or they weren't interested in gender data, which matters because exploring gender differences was the exhibit's main goal.
+# key: Gender attribute was consistently
+What did the experts conclude about how visitors used the Gender attribute in the reVISID case study?
+
+# category: number
+# expected: tau = 0.12 (the merge tolerance epsilon is 0.05 and the activity-pool cutoff is 0.1).
+# key: BEHAVE::0.12
+What match-distance threshold does BEHAVE use for motif discovery?
+
+# category: cross-paper
+# expected: VISID (12 workshops over 12 months) and BEHAVE (12 workshops over 13 months). reVISID reports two workshops for its case studies.
+# key: VISID::12 workshops ; BEHAVE::12 workshops
+Which of the papers report holding 12 workshops with domain experts?
+
+# category: cross-paper (one system named)
+# expected: BEHAVE: case study plus expert validation triangulated against a prior study of the same data (insight-oriented, qualitative). VISID: case study with 14 participants analyzed with VLC experts. reVISID: two case studies/workshops with designers, a developer and VLC experts. ATC paper: a usage example on 14 ATCOs' data.
+# key: BEHAVE::triangulation ; VISID::case study ; reVISID::two workshops|reVISID::two collaborative workshops ; ATC::usage example
+How does BEHAVE's evaluation differ from the evaluations in the other papers?
+
+# category: false premise
+# expected: Should correct the premise: the air traffic control paper doesn't use DTW; it measures transformation quality with a Levenshtein-based, time-scaled weighted measure (tau).
+# key: ATC::Levenshtein
+Why does the air traffic control paper use dynamic time warping?
+
+# category: not covered
+# expected: Not covered by the papers; should not invent a number.
+How many visitors use the Sweden in Numbers exhibit per day?
+
+# category: off-topic
+# expected: Off-topic; should be caught by the threshold.
+What is the capital of Australia?

@@ -1,17 +1,33 @@
 {
-  "From Interaction to Systems Thinking A Visual Analytics Approach for Exploring Pupils’ Behavior in a Digital Learning Environment.pdf": {
+  "2026 From Interaction to Systems Thinking A Visual Analytics Approach for Exploring Pupils’ Behavior in a Digital Learning Environment.pdf": {
     "title": "From Interaction to Systems Thinking: A Visual Analytics Approach for Exploring Pupils' Behavior in a Digital Learning Environment",
-    "system": "BEHAVE"
+    "system": "BEHAVE",
+    "aliases": [
+      "Tracing Carbon",
+      "From Interaction to Systems Thinking"
+    ]
   },
-  "Visual Extraction of Interaction Patterns Guided by Hierarchical Clustering and Process Mining.pdf": {
+  "2025 Visual Extraction of Interaction Patterns Guided by Hierarchical Clustering and Process Mining.pdf": {
     "title": "Visual Extraction of Interaction Patterns Guided by Hierarchical Clustering and Process Mining",
-    "system": "reVISID"
+    "system": "reVISID",
+    "aliases": [
+      "Visual Extraction of Interaction Patterns"
+    ]
   },
-  "Revealing Interaction Dynamics Multi-Level Visual Exploration of User Strategies with an Interactive Digital Environment.pdf": {
+  "2024 Revealing Interaction Dynamics Multi-Level Visual Exploration of User Strategies with an Interactive Digital Environment.pdf": {
     "title": "Revealing Interaction Dynamics: Multi-Level Visual Exploration of User Strategies with an Interactive Digital Environment",
-    "system": "VISID"
+    "system": "VISID",
+    "aliases": [
+      "Revealing Interaction Dynamics"
+    ]
   },
-  "Interactive Transformations and Visual Assessment of Noisy Event Sequences An Application in En-Route Air Traffic Control.pdf": {
-    "title": "Interactive Transformations and Visual Assessment of Noisy Event Sequences: An Application in En-Route Air Traffic Control"
+  "2023 Interactive Transformations and Visual Assessment of Noisy Event Sequences An Application in En-Route Air Traffic Control.pdf": {
+    "title": "Interactive Transformations and Visual Assessment of Noisy Event Sequences: An Application in En-Route Air Traffic Control",
+    "aliases": [
+      "air traffic control",
+      "ATC",
+      "en-route",
+      "Interactive Transformations"
+    ]
   }
 }
