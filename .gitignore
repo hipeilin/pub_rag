@@ -2,3 +2,17 @@
 __pycache__/
 *.pyc
 .venv/
+
+# Node and Cloudflare tooling
+node_modules/
+.wrangler/
+demo/worker/dist/
+
+# Local secrets for the Worker (wrangler reads these during local testing)
+.dev.vars
+.dev.vars.*
+.env.*
+
+# Generated parity-test data (large, and easy to regenerate)
+demo/parity/parity_cases.json
+demo/parity/workers_ai_embeddings.json

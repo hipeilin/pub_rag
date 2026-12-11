@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "pub-rag-demo",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Public URL: https://pub-rag-demo.<your-subdomain>.workers.dev
+  "workers_dev": true,
+  "preview_urls": false,
+
+  // Workers AI, for the question embedding (@cf/baai/bge-small-en-v1.5).
+  "ai": { "binding": "AI" },
+
+  // One SQLite-backed Durable Object counts questions for the rate limits and the daily cap.
+  "durable_objects": {
+    "bindings": [{ "name": "LIMITER", "class_name": "Limiter" }]
+  },
+  "exports": {
+    "Limiter": { "type": "durable-object", "storage": "sqlite" }
+  },
+
+  // Safeguards. Change these here and redeploy. The Anthropic key is a secret, not a var:
+  //   npx wrangler secret put ANTHROPIC_API_KEY
+  "vars": {
+    "ALLOWED_ORIGINS": "https://hipeilin.github.io",
+    "MAX_QUESTION_CHARS": "300",
+    "VISITOR_PER_MINUTE": "5",
+    "VISITOR_PER_DAY": "30",
+    "DAILY_CAP": "300"
+  },
+
+  // Logs keep only what the Worker writes (outcomes and token counts; no questions or IP
+  // addresses). Cloudflare's per-request invocation logs are off, because they include
+  // request headers such as the visitor's IP address (CF-Connecting-IP).
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
+}
