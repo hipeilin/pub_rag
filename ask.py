@@ -17,11 +17,12 @@ Usage:
     python ask.py "How does reVISID compute sequence similarity?"
     python ask.py "..." --show-passages
     python ask.py "First question?" "Second question?"     # several at once
-    python ask.py --file test_questions.txt               # one question per line
-    python ask.py "..." --mode embedding --per-paper 0 --no-split --overview-max 0   # old behaviour
+    python ask.py --file questions/smoke.txt              # one question per line
+    python ask.py "..." --k 5 --mode embedding --per-paper 0 --min-score 0 --no-split --overview-max 0 --no-fanout
+                                                          # the baseline setup, for comparison
 
 Requirements:
-    pip install anthropic sentence-transformers numpy
+    pip install -r requirements.txt
 """
 
 import argparse
@@ -36,8 +37,8 @@ from pathlib import Path
 import numpy as np
 
 DEFAULT_MODEL = "claude-haiku-5-5"
-MAX_TOKENS = 1500           # was 600, which cut some answers off
-DEFAULT_K = 8               # passages sent to the model (was 5)
+MAX_TOKENS = 1500           # long enough that multi-paper answers aren't cut off
+DEFAULT_K = 8               # passages sent to the model
 DEFAULT_PER_PAPER = 3       # max passages from one paper; 0 = no limit
 DEFAULT_MIN_SCORE = 0.55    # best embedding similarity below this = off-topic
 RRF_K = 60                  # standard constant for reciprocal rank fusion

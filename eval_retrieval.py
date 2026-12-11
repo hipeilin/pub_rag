@@ -14,9 +14,11 @@ Key syntax (in the question files):
                                                   (system name, or ATC)
 
 Usage:
-    python eval_retrieval.py                                   # all three question files
+    python eval_retrieval.py                                   # dev set and the three held-out sets
     python eval_retrieval.py --index index_base.json           # e.g. with a bge-base index
-    python eval_retrieval.py --files eval_questions.txt --details
+    python eval_retrieval.py --files questions/dev.txt --details
+
+Paths given with --files are relative to the project folder.
 
 Writes results/retrieval_<time>.csv (one row per question and setup).
 """
@@ -31,7 +33,8 @@ from pathlib import Path
 import ask
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_FILES = ["eval_questions.txt", "fresh_questions.txt", "final_check_questions.txt"]
+DEFAULT_FILES = ["questions/dev.txt", "questions/heldout_1.txt", "questions/heldout_2.txt",
+                 "questions/heldout_3.txt"]
 
 FULL = {"k": ask.DEFAULT_K, "mode": "hybrid", "per_paper": ask.DEFAULT_PER_PAPER, "split": True,
         "overview_max": ask.DEFAULT_OVERVIEW_MAX, "broad_fanout": True}
@@ -91,7 +94,8 @@ def main():
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--files", nargs="+", default=DEFAULT_FILES)
+    p.add_argument("--files", nargs="+", default=DEFAULT_FILES,
+                   help="question files, relative to the project folder")
     p.add_argument("--index", type=Path, default=ask.INDEX_PATH, help="index file to test")
     p.add_argument("--details", action="store_true", help="list every question each setup misses")
     p.add_argument("--out-dir", type=Path, default=HERE / "results")

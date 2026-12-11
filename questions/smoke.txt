@@ -1,5 +1,5 @@
 # Smoke test: the original 7 questions used while building the system (development).
-# First test questions. Lines starting with # are ignored.
+# Lines starting with # are ignored.
 What edit distance does the air traffic control paper build on to measure transformation quality, and how is it extended?
 How does VISID cluster interaction sequences?
 How many in-the-wild sessions were analyzed with reVISID?

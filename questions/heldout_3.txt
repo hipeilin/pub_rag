@@ -1,5 +1,4 @@
 # Held-out set 3: 12 questions written after the cards and contextual retrieval.
-# Fresh test questions (12), written after all retrieval fixes.
 # Phrased the way a demo visitor might ask, avoiding the wording of the summary and
 # key-facts cards where possible. Check the expected answers against your papers.
 # Run: python compare_configs.py --file questions/heldout_3.txt

@@ -1,4 +1,4 @@
-pymupdf
-sentence-transformers
-numpy
-anthropic
+pymupdf==2.2
+sentence-transformers==6.3.0
+numpy==2.5.5
+anthropic==2.15.0

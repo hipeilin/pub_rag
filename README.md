@@ -113,50 +113,46 @@ The **baseline** is the first version of the system: embedding search only, 5 pa
 
 ### Results
 
-<!-- Update these tables after the final rerun of all question sets on the final system. -->
+All results below come from the final system.
 
-**Held-out set 3** (12 questions, final system, not used for any tuning)
+**Answer quality**
 
-| | Baseline | Improved |
-|---|---|---|
-| Score (out of 24) | 15 | 23 |
-| Fully correct | 5 of 12 | 11 of 12 |
-| Invented facts | 0 | 0 |
-| Cost per question | $0.0005 | $0.0008 |
+| Question set | Questions | Baseline | Improved | Fully correct (baseline / improved) |
+|---|---|---|---|---|
+| Development set | 30 | 43 / 60 | 57 / 60 | 19 / 27 |
+| Held-out set 1 | 12 | 20 / 24 | 23 / 24 | 10 / 11 |
+| Held-out set 2 | 6 | 10 / 12 | 10 / 12 | 4 / 4 |
+| Held-out set 3 | 12 | 15 / 24 | 23 / 24 | 5 / 11 |
+| **All held-out sets** | **30** | **45 / 60** | **56 / 60** | **19 / 26** |
 
-**Retrieval ablation** (43 questions with key phrases, final system)
+No invented facts were found in any of the 120 answers. Off-topic questions were rejected without an API call. The improved system costs about $0.0007 per question, the baseline about $0.0005.
+
+**Retrieval ablation** (54 questions with key phrases, from all four sets)
 
 | Setup | Mean key-phrase recall | All key phrases found |
 |---|---|---|
-| Full system | 0.884 | 35 of 43 |
-| without BM25 | 0.775 | 31 |
-| without routing by name | 0.733 | 29 |
-| without per-paper search for broad questions | 0.857 | 32 |
-| without overview cap | 0.872 | 35 |
-| without per-paper limit | 0.884 | 35 |
-| Baseline | 0.653 | 26 |
+| Full system | 0.875 | 42 of 54 |
+| without BM25 | 0.770 | 38 |
+| without routing by name | 0.764 | 37 |
+| without per-paper search for broad questions | 0.855 | 40 |
+| without overview cap | 0.866 | 42 |
+| without per-paper limit | 0.875 | 42 |
+| Baseline | 0.637 | 30 |
 
-Routing by name and BM25 contribute most. The per-paper limit changes nothing on these questions, but it is kept as a safeguard for cross-paper questions phrased without the word "papers", which the question sets don't cover.
+BM25 and routing by name contribute most. The per-paper limit changes nothing on these questions, but it is kept as a safeguard for cross-paper questions phrased without the word "papers", which the question sets don't cover.
 
-**Embedding model.** Replacing bge-small with bge-base improved embedding-only search (0.618 to 0.721) but not the hybrid system (0.795 vs 0.779), because BM25 already catches the exact terms the larger model adds. bge-small was kept: it is about three times smaller, which matters for running in a browser.
-
-**Earlier rounds** (answer scores, earlier versions of the system)
-
-| Set | Baseline | Improved |
-|---|---|---|
-| Development set (30) | 37 / 60 | 53 / 60 |
-| Held-out set 1 (12) | 19 / 24 | 22 / 24 |
+**Embedding model.** Replacing bge-small with bge-base improved embedding-only search (0.618 to 0.721) but not the hybrid system (0.795 vs 0.779), because BM25 already catches the exact terms the larger model adds. bge-small was kept: it is about three times smaller, which matters for running in a browser. (Measured on an earlier version, before the cards and contexts.)
 
 ### What the evaluation showed
 
-- **Retrieval mattered more than the model.** Nearly every failure in testing traced back to which passages were retrieved, not to how Haiku answered. Haiku answered as well as Sonnet in an early comparison, at about a twentieth of the cost.
+- **Retrieval mattered more than the model.** Nearly every failure in testing traced back to which passages were retrieved, not to how Haiku answered. In an early comparison on seven questions, made with a script that is no longer part of the project, Haiku answered as accurately as Sonnet at about a twentieth of the cost.
 - **Tagging chunks with their system name** fixed questions that plain embeddings got wrong, because "VISID" and "reVISID" look almost identical to an embedding model.
 - **Key-phrase recall understates answer quality.** Several questions scored low in the retrieval test but were answered correctly from other passages that said the same thing.
 - **RAG surfaced errors in the papers themselves.** Inconsistent answers led to several contradictions in the published papers (a reversed similarity scale, wrong years, a wrong aircraft ID), which were corrected in the preprints.
 
 ## Limitations
 
-- **Broad questions needing one specific fact from every paper** are sometimes answered partially, when a paper's relevant passage isn't among its top three.
+- **Broad questions needing one specific fact from every paper** are sometimes answered partially, when a paper's relevant passage isn't among its top three, or when a paper falls just below the per-paper relevance check. In the final run, "How does reVISID's dataset differ from the datasets used in the other papers?" covered only two of the four papers for this reason.
 - **Count questions** depend on the key-facts cards; a number that only appears deep in a passage about something else can still be missed.
 - **The evaluation is small and was scored by the author.** The held-out sets total 30 questions, and the cards were written by the same person who wrote the questions.
 - **The collection is small.** Four papers (about 60,000 tokens) would fit into a single prompt. RAG is used here because it gives cited passages, costs less per question, and the same design scales to much larger collections.
@@ -170,7 +166,7 @@ Routing by name and BM25 contribute most. The per-paper limit changes nothing on
 
 ## Costs
 
-Building the index and all retrieval are free and run locally. Answering costs about $0.0006–0.0008 per question with Claude Haiku. Generating the chunk contexts is a one-time cost of well under a dollar for all four papers.
+Building the index and all retrieval are free and run locally. Answering costs about $0.0007 per question with Claude Haiku. Generating the chunk contexts is a one-time cost of well under a dollar for all four papers.
 
 ## Author
 

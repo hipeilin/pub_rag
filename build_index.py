@@ -6,7 +6,8 @@ Steps: extract text -> clean -> detect sections -> chunk -> embed -> save JSON.
 Usage:
     python build_index.py                               # defaults: papers/ -> index.json
     python build_index.py papers/ index.json            # full run, explicit paths
-    python build_index.py papers/ index.json --no-embed # inspect chunks only
+    python build_index.py papers/ chunks.json --no-embed  # inspect chunks only (don't overwrite
+                                                          # index.json: ask.py needs embeddings)
     python build_index.py papers/ index_base.json --model BAAI/bge-base-en-v1.5
 
 Optional files in the papers folder: titles.json (titles, system names, aliases) and
@@ -14,7 +15,7 @@ cards.json (author-written summary and key-facts cards per paper, indexed as ext
 passages), and contexts.json (generated chunk contexts, see contextualize.py).
 
 Requirements:
-    pip install pymupdf sentence-transformers
+    pip install -r requirements.txt
 """
 
 import argparse

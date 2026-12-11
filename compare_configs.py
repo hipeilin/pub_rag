@@ -2,7 +2,7 @@
 compare_configs.py: answer the same questions with Claude Haiku under different
 retrieval settings, and save the results for judging.
 
-By default it compares the old setup with the new one:
+By default it compares the baseline setup with the improved one:
     baseline   embedding search only, 5 passages, no per-paper limit, no off-topic check
     improved   hybrid search (embeddings + BM25), 8 passages, max 3 per paper, off-topic check,
                separate searches in the papers the question names (by system name or alias),
@@ -10,8 +10,9 @@ By default it compares the old setup with the new one:
                for questions about several or all papers
 
 Usage:
-    python compare_configs.py                       # test_questions.txt, baseline vs improved
-    python compare_configs.py --file eval_questions.txt    # full evaluation set
+    python compare_configs.py                       # questions/smoke.txt, baseline vs improved
+    python compare_configs.py --file questions/dev.txt     # development set
+    python compare_configs.py --file questions/heldout_3.txt   # a held-out set
     python compare_configs.py --blind               # hide which setup produced which answer
     python compare_configs.py --only improved       # run one setup only
 
@@ -161,7 +162,7 @@ def main():
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--file", type=Path, default=HERE / "test_questions.txt")
+    p.add_argument("--file", type=Path, default=HERE / "questions" / "smoke.txt")
     p.add_argument("--only", choices=list(CONFIGS), help="run a single setup")
     p.add_argument("--blind", action="store_true", help="hide setup names while you judge")
     p.add_argument("--out-dir", type=Path, default=HERE / "results")

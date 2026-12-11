@@ -19,6 +19,8 @@ Usage:
     python contextualize.py --limit 5 --redo   # regenerate those, e.g. after changing the prompt
     python contextualize.py               # process all remaining chunks (asks to confirm)
     python build_index.py                 # then rebuild the index to use the contexts
+    python contextualize.py --prune       # remove contexts of chunks that no longer exist (free)
+    python contextualize.py --prune --dry-run   # only count what --prune would remove
 """
 
 import argparse
@@ -55,12 +57,25 @@ def main():
     p.add_argument("--limit", type=int, default=0, help="process at most this many chunks")
     p.add_argument("--yes", action="store_true", help="don't ask for confirmation")
     p.add_argument("--redo", action="store_true", help="regenerate contexts that already exist")
+    p.add_argument("--prune", action="store_true",
+                   help="remove contexts whose chunk no longer exists; no API calls, nothing generated")
     args = p.parse_args()
 
     out_file = args.papers / "contexts.json"
     contexts = json.loads(out_file.read_text(encoding="utf-8")) if out_file.exists() else {}
 
     records = B.build(args.papers, embed=False)["chunks"]
+    if args.prune:
+        # Contexts are keyed by chunk content, so a changed or removed chunk leaves its old
+        # entry behind. It is never used again, so dropping it changes no results.
+        current = {B.chunk_key(r) for r in records if r["section"] not in B.CARD_SECTIONS}
+        kept = {key: ctx for key, ctx in contexts.items() if key in current}
+        print(f"{len(contexts)} contexts: {len(kept)} kept, {len(contexts) - len(kept)} removed"
+              + (" (dry run, nothing written)" if args.dry_run else "") + ".")
+        if not args.dry_run and len(kept) < len(contexts):
+            out_file.write_text(json.dumps(kept, indent=1, ensure_ascii=False), encoding="utf-8")
+            print(f"Saved {out_file}")
+        return
     todo = [r for r in records if r["section"] not in B.CARD_SECTIONS
             and (args.redo or B.chunk_key(r) not in contexts)]
     if args.limit:

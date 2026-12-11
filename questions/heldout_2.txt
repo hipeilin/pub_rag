@@ -1,6 +1,5 @@
 # Held-out set 2: 6 questions written after the per-paper search and relevance check.
-# Final check: new questions written after the last fixes (prompt wording, per-paper
-# search for broad questions, per-paper relevance check). Not used for any tuning.
+# Not used for any tuning.
 # Three broad cross-paper questions test the new per-paper search; three single-paper
 # questions check that focused answers didn't get worse.
 # Run: python compare_configs.py --file questions/heldout_2.txt
