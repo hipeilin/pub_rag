@@ -26,8 +26,8 @@ from pathlib import Path
 
 import pymupdf
 
-# The same model exists for the browser as "Xenova/bge-small-en-v1.5"
-# (Transformers.js), so questions can later be embedded on the website.
+# The demo embeds questions with the same model on Cloudflare Workers AI
+# ("@cf/baai/bge-small-en-v1.5", with CLS pooling; see demo/README.md).
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 
 CHUNK_WORDS = 220    # target words per chunk

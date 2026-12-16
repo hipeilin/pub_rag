@@ -102,7 +102,7 @@ Key-phrase recall understates answer quality. In held-out set 3, the false-premi
 
 (Measured before the cards and contexts were added.)
 
-A larger embedding model helps when embeddings work alone, but not in the hybrid system, where BM25 already finds the exact terms. bge-small was kept: it is about three times smaller, which matters for running in a browser.
+A larger embedding model helps when embeddings work alone, but not in the hybrid system, where BM25 already finds the exact terms. bge-small was kept: it is about three times smaller and faster.
 
 ## Answering model
 

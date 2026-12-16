@@ -2,7 +2,7 @@
 
 A retrieval-augmented generation (RAG) system that answers questions about four research papers from my PhD in visual analytics, with citations to the passages it used. It was built and evaluated step by step: every retrieval component was added to fix a failure found in testing, and its contribution was measured with an ablation study and on held-out questions.
 
-> **Demo:** coming soon on [hipeilin.github.io](https://hipeilin.github.io)
+> **Demo:** [hipeilin.github.io/pub_rag](https://hipeilin.github.io/pub_rag/)
 
 ## The papers
 
@@ -74,6 +74,17 @@ python ask.py "..." --show-passages           # also print the retrieved passage
 
 `index.json` and `papers/contexts.json` are included, so you can ask questions without rebuilding or regenerating anything.
 
+## Public demo
+
+The [demo page](https://hipeilin.github.io/pub_rag/) answers questions with the same retrieval, prompt and model as `ask.py`.
+
+- The page (`docs/`, served by GitHub Pages) sends only the question to a Cloudflare Worker (`demo/worker/`).
+- The Worker embeds the question with the same bge-small model on Cloudflare Workers AI, runs the retrieval ported from `ask.py` to JavaScript, and asks Claude Haiku with the same system prompt and settings. Off-topic questions are answered without calling Claude.
+- **Same passages as `ask.py`:** a parity test runs 79 questions (the 64 distinct evaluation questions plus 15 edge cases) through both implementations, with the default settings and every ablation setup. All 553 retrievals return identical passages. The Workers AI embeddings match the local model's (cosine similarity above 0.99999) and give the same passages for every evaluation question.
+- **Safeguards:** requests are accepted only from the demo page; questions are limited to 300 characters; each visitor can ask 5 questions per minute and 30 per day, with a total cap per day; the Worker has its own API key with a monthly spend limit. Questions and IP addresses are not stored.
+
+How it is built, tested and deployed: [demo/README.md](demo/README.md).
+
 ## Project structure
 
 ```
@@ -85,7 +96,9 @@ python ask.py "..." --show-passages           # also print the retrieved passage
 ├── EVALUATION.md          detailed evaluation results
 ├── index.json             the search index
 ├── papers/                preprints, titles.json, cards.json, contexts.json
-└── questions/             evaluation question sets
+├── questions/             evaluation question sets
+├── demo/                  public demo: Cloudflare Worker and parity test
+└── docs/                  demo page (GitHub Pages)
 ```
 
 ## Evaluation
@@ -141,7 +154,7 @@ No invented facts were found in any of the 120 answers. Off-topic questions were
 
 BM25 and routing by name contribute most. The per-paper limit changes nothing on these questions, but it is kept as a safeguard for cross-paper questions phrased without the word "papers", which the question sets don't cover.
 
-**Embedding model.** Replacing bge-small with bge-base improved embedding-only search (0.618 to 0.721) but not the hybrid system (0.795 vs 0.779), because BM25 already catches the exact terms the larger model adds. bge-small was kept: it is about three times smaller, which matters for running in a browser. (Measured on an earlier version, before the cards and contexts.)
+**Embedding model.** Replacing bge-small with bge-base improved embedding-only search (0.618 to 0.721) but not the hybrid system (0.795 vs 0.779), because BM25 already catches the exact terms the larger model adds. bge-small was kept: it is about three times smaller and faster. (Measured on an earlier version, before the cards and contexts.)
 
 ### What the evaluation showed
 
@@ -162,11 +175,10 @@ BM25 and routing by name contribute most. The per-paper limit changes nothing on
 - **HyDE:** search with a hypothetical answer, to close the vocabulary gap for count questions.
 - **A reranker** for broad questions.
 - **A local open-weight model** compared with Haiku on the same question sets.
-- **The public demo:** a serverless function for the API call and a chat page on GitHub Pages.
 
 ## Costs
 
-Building the index and all retrieval are free and run locally. Answering costs about $0.0007 per question with Claude Haiku. Generating the chunk contexts is a one-time cost of well under a dollar for all four papers.
+Building the index and all retrieval are free and run locally. Answering costs about $0.0007 per question with Claude Haiku. Generating the chunk contexts is a one-time cost of well under a dollar for all four papers. The demo runs on Cloudflare's free plan; its only cost is the same Haiku cost per question.
 
 ## Author
 

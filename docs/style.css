@@ -69,7 +69,8 @@ h2 {
 
 a { color: var(--accent); }
 
-.lede { margin: 0 0 1.75rem; color: var(--muted); }
+.lede { margin: 0 0 .5rem; color: var(--muted); }
+.disclaimer { margin: 0 0 1.75rem; color: var(--muted); font-size: .85rem; }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
