@@ -1,0 +1,422 @@
+{
+ "dev-q01": {
+  "A": "new-baseline",
+  "C": "new-improved",
+  "B": "old-baseline",
+  "D": "old-improved"
+ },
+ "dev-q02": {
+  "A": "new-baseline",
+  "B": "new-improved",
+  "C": "old-baseline",
+  "D": "old-improved"
+ },
+ "dev-q03": {
+  "A": "new-baseline",
+  "B": "new-improved",
+  "D": "old-baseline",
+  "C": "old-improved"
+ },
+ "dev-q04": {
+  "C": "new-baseline",
+  "B": "new-improved",
+  "D": "old-baseline",
+  "A": "old-improved"
+ },
+ "dev-q05": {
+  "B": "new-baseline",
+  "C": "new-improved",
+  "A": "old-baseline",
+  "D": "old-improved"
+ },
+ "dev-q06": {
+  "D": "new-baseline",
+  "A": "new-improved",
+  "B": "old-baseline",
+  "C": "old-improved"
+ },
+ "dev-q07": {
+  "B": "new-baseline",
+  "A": "new-improved",
+  "D": "old-baseline",
+  "C": "old-improved"
+ },
+ "dev-q08": {
+  "B": "new-baseline",
+  "A": "new-improved",
+  "C": "old-baseline",
+  "D": "old-improved"
+ },
+ "dev-q09": {
+  "B": "new-baseline",
+  "C": "new-improved",
+  "A": "old-baseline",
+  "D": "old-improved"
+ },
+ "dev-q10": {
+  "D": "new-baseline",
+  "A": "new-improved",
+  "B": "old-baseline",
+  "C": "old-improved"
+ },
+ "dev-q11": {
+  "C": "new-baseline",
+  "D": "new-improved",
+  "B": "old-baseline",
+  "A": "old-improved"
+ },
+ "dev-q12": {
+  "D": "new-baseline",
+  "B": "new-improved",
+  "C": "old-baseline",
+  "A": "old-improved"
+ },
+ "dev-q13": {
+  "A": "new-baseline",
+  "B": "new-improved",
+  "D": "old-baseline",
+  "C": "old-improved"
+ },
+ "dev-q14": {
+  "C": "new-baseline",
+  "D": "new-improved",
+  "B": "old-baseline",
+  "A": "old-improved"
+ },
+ "dev-q15": {
+  "D": "new-baseline",
+  "B": "new-improved",
+  "C": "old-baseline",
+  "A": "old-improved"
+ },
+ "dev-q16": {
+  "A": "new-baseline",
+  "D": "new-improved",
+  "B": "old-baseline",
+  "C": "old-improved"
+ },
+ "dev-q17": {
+  "A": "new-baseline",
+  "D": "new-improved",
+  "B": "old-baseline",
+  "C": "old-improved"
+ },
+ "dev-q18": {
+  "A": "new-baseline",
+  "C": "new-improved",
+  "D": "old-baseline",
+  "B": "old-improved"
+ },
+ "dev-q19": {
+  "B": "new-baseline",
+  "A": "new-improved",
+  "C": "old-baseline",
+  "D": "old-improved"
+ },
+ "dev-q20": {
+  "D": "new-baseline",
+  "B": "new-improved",
+  "C": "old-baseline",
+  "A": "old-improved"
+ },
+ "dev-q21": {
+  "B": "new-baseline",
+  "C": "new-improved",
+  "D": "old-baseline",
+  "A": "old-improved"
+ },
+ "dev-q22": {
+  "C": "new-baseline",
+  "A": "new-improved",
+  "B": "old-baseline",
+  "D": "old-improved"
+ },
+ "dev-q23": {
+  "D": "new-baseline",
+  "B": "new-improved",
+  "C": "old-baseline",
+  "A": "old-improved"
+ },
+ "dev-q24": {
+  "C": "new-baseline",
+  "D": "new-improved",
+  "A": "old-baseline",
+  "B": "old-improved"
+ },
+ "dev-q25": {
+  "B": "new-baseline",
+  "D": "new-improved",
+  "A": "old-baseline",
+  "C": "old-improved"
+ },
+ "dev-q26": {
+  "C": "new-baseline",
+  "A": "new-improved",
+  "D": "old-baseline",
+  "B": "old-improved"
+ },
+ "dev-q27": {
+  "A": "new-baseline",
+  "C": "new-improved",
+  "D": "old-baseline",
+  "B": "old-improved"
+ },
+ "dev-q28": {
+  "D": "new-baseline",
+  "B": "new-improved",
+  "A": "old-baseline",
+  "C": "old-improved"
+ },
+ "dev-q29": {
+  "C": "new-baseline",
+  "B": "new-improved",
+  "A": "old-baseline",
+  "D": "old-improved"
+ },
+ "dev-q30": {
+  "C": "new-baseline",
+  "B": "new-improved",
+  "A": "old-baseline",
+  "D": "old-improved"
+ },
+ "heldout_1-q01": {
+  "D": "new-baseline",
+  "B": "new-improved",
+  "A": "old-baseline",
+  "C": "old-improved"
+ },
+ "heldout_1-q02": {
+  "C": "new-baseline",
+  "B": "new-improved",
+  "D": "old-baseline",
+  "A": "old-improved"
+ },
+ "heldout_1-q03": {
+  "D": "new-baseline",
+  "B": "new-improved",
+  "A": "old-baseline",
+  "C": "old-improved"
+ },
+ "heldout_1-q04": {
+  "B": "new-baseline",
+  "A": "new-improved",
+  "C": "old-baseline",
+  "D": "old-improved"
+ },
+ "heldout_1-q05": {
+  "A": "new-baseline",
+  "C": "new-improved",
+  "B": "old-baseline",
+  "D": "old-improved"
+ },
+ "heldout_1-q06": {
+  "D": "new-baseline",
+  "C": "new-improved",
+  "A": "old-baseline",
+  "B": "old-improved"
+ },
+ "heldout_1-q07": {
+  "A": "new-baseline",
+  "B": "new-improved",
+  "C": "old-baseline",
+  "D": "old-improved"
+ },
+ "heldout_1-q08": {
+  "A": "new-baseline",
+  "C": "new-improved",
+  "D": "old-baseline",
+  "B": "old-improved"
+ },
+ "heldout_1-q09": {
+  "C": "new-baseline",
+  "B": "new-improved",
+  "A": "old-baseline",
+  "D": "old-improved"
+ },
+ "heldout_1-q10": {
+  "B": "new-baseline",
+  "D": "new-improved",
+  "C": "old-baseline",
+  "A": "old-improved"
+ },
+ "heldout_1-q11": {
+  "B": "new-baseline",
+  "C": "new-improved",
+  "D": "old-baseline",
+  "A": "old-improved"
+ },
+ "heldout_1-q12": {
+  "D": "new-baseline",
+  "B": "new-improved",
+  "C": "old-baseline",
+  "A": "old-improved"
+ },
+ "heldout_2-q01": {
+  "D": "new-baseline",
+  "B": "new-improved",
+  "C": "old-baseline",
+  "A": "old-improved"
+ },
+ "heldout_2-q02": {
+  "C": "new-baseline",
+  "A": "new-improved",
+  "D": "old-baseline",
+  "B": "old-improved"
+ },
+ "heldout_2-q03": {
+  "A": "new-baseline",
+  "D": "new-improved",
+  "C": "old-baseline",
+  "B": "old-improved"
+ },
+ "heldout_2-q04": {
+  "C": "new-baseline",
+  "B": "new-improved",
+  "A": "old-baseline",
+  "D": "old-improved"
+ },
+ "heldout_2-q05": {
+  "D": "new-baseline",
+  "C": "new-improved",
+  "A": "old-baseline",
+  "B": "old-improved"
+ },
+ "heldout_2-q06": {
+  "C": "new-baseline",
+  "A": "new-improved",
+  "D": "old-baseline",
+  "B": "old-improved"
+ },
+ "heldout_3-q01": {
+  "C": "new-baseline",
+  "D": "new-improved",
+  "B": "old-baseline",
+  "A": "old-improved"
+ },
+ "heldout_3-q02": {
+  "C": "new-baseline",
+  "A": "new-improved",
+  "B": "old-baseline",
+  "D": "old-improved"
+ },
+ "heldout_3-q03": {
+  "B": "new-baseline",
+  "D": "new-improved",
+  "A": "old-baseline",
+  "C": "old-improved"
+ },
+ "heldout_3-q04": {
+  "D": "new-baseline",
+  "A": "new-improved",
+  "C": "old-baseline",
+  "B": "old-improved"
+ },
+ "heldout_3-q05": {
+  "A": "new-baseline",
+  "D": "new-improved",
+  "C": "old-baseline",
+  "B": "old-improved"
+ },
+ "heldout_3-q06": {
+  "D": "new-baseline",
+  "C": "new-improved",
+  "B": "old-baseline",
+  "A": "old-improved"
+ },
+ "heldout_3-q07": {
+  "C": "new-baseline",
+  "D": "new-improved",
+  "A": "old-baseline",
+  "B": "old-improved"
+ },
+ "heldout_3-q08": {
+  "B": "new-baseline",
+  "C": "new-improved",
+  "D": "old-baseline",
+  "A": "old-improved"
+ },
+ "heldout_3-q09": {
+  "B": "new-baseline",
+  "A": "new-improved",
+  "D": "old-baseline",
+  "C": "old-improved"
+ },
+ "heldout_3-q10": {
+  "B": "new-baseline",
+  "D": "new-improved",
+  "C": "old-baseline",
+  "A": "old-improved"
+ },
+ "heldout_3-q11": {
+  "B": "new-baseline",
+  "D": "new-improved",
+  "C": "old-baseline",
+  "A": "old-improved"
+ },
+ "heldout_3-q12": {
+  "B": "new-baseline",
+  "D": "new-improved",
+  "A": "old-baseline",
+  "C": "old-improved"
+ },
+ "everyday-q01": {
+  "B": "new-baseline",
+  "A": "new-improved",
+  "C": "old-improved"
+ },
+ "everyday-q02": {
+  "B": "new-baseline",
+  "C": "new-improved",
+  "A": "old-improved"
+ },
+ "everyday-q03": {
+  "A": "new-baseline",
+  "C": "new-improved",
+  "B": "old-improved"
+ },
+ "everyday-q04": {
+  "A": "new-baseline",
+  "C": "new-improved",
+  "B": "old-improved"
+ },
+ "everyday-q05": {
+  "B": "new-baseline",
+  "C": "new-improved",
+  "A": "old-improved"
+ },
+ "everyday-q06": {
+  "C": "new-baseline",
+  "B": "new-improved",
+  "A": "old-improved"
+ },
+ "everyday-q07": {
+  "A": "new-baseline",
+  "B": "new-improved",
+  "C": "old-improved"
+ },
+ "everyday-q08": {
+  "B": "new-baseline",
+  "C": "new-improved",
+  "A": "old-improved"
+ },
+ "everyday-q09": {
+  "C": "new-baseline",
+  "B": "new-improved",
+  "A": "old-improved"
+ },
+ "everyday-q10": {
+  "A": "new-baseline",
+  "B": "new-improved",
+  "C": "old-improved"
+ },
+ "everyday-q11": {
+  "A": "new-baseline",
+  "B": "new-improved",
+  "C": "old-improved"
+ },
+ "everyday-q12": {
+  "A": "new-baseline",
+  "C": "new-improved",
+  "B": "old-improved"
+ }
+}

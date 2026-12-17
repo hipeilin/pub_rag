@@ -35,7 +35,7 @@ browser renders the answer, citations and sources
 
 ## Same passages as `ask.py`
 
-The parity test runs every question in `questions/*.txt` (64 distinct questions) plus 15 edge cases through `ask.py` and the JavaScript port, with the default settings and every ablation setup of `eval_retrieval.py`. It checks three layers: the building blocks (tokenizer, stemmer, BM25 statistics, name routing), the selection logic on Python's own scores, and the full pipeline from the query embedding. The result is identical passages for all 553 retrievals and identical off-topic decisions; embedding scores differ by less than 2e-7.
+The parity test runs every question in `questions/*.txt` (76 distinct questions) plus 15 edge cases through `ask.py` and the JavaScript port, with the default settings and every ablation setup of `eval_retrieval.py`. It checks three layers: the building blocks (tokenizer, stemmer, BM25 statistics, name routing), the selection logic on Python's own scores, and the full pipeline from the query embedding. The result is identical passages for all 637 retrievals and identical off-topic decisions; embedding scores differ by less than 2e-7.
 
 Exact parity needed three details: scores rounded to float32 as NumPy does, ties broken in the same order as Python's sort and `Counter`, and Unicode-aware word boundaries in the name-routing patterns.
 
@@ -48,7 +48,7 @@ Re-run it after changing `ask.py`'s retrieval, `retrieval.js` or `index.json`.
 
 ### Workers AI embeddings
 
-The Worker embeds questions with Workers AI instead of the local sentence-transformers model. `compare_embeddings.mjs` measured the difference: with CLS pooling, the cosine similarity to the local embeddings is above 0.99999, and all 64 evaluation questions get the same passages. **The Worker must ask for `pooling: "cls"`.** Workers AI's default is mean pooling, which changes the passages for 36 of the 64 questions. The index did not need rebuilding.
+The Worker embeds questions with Workers AI instead of the local sentence-transformers model. `compare_embeddings.mjs` measured the difference: with CLS pooling, the cosine similarity to the local embeddings is above 0.99999, and all 64 evaluation questions measured get the same passages (the 12 everyday questions were added later and have not been measured). **The Worker must ask for `pooling: "cls"`.** Workers AI's default is mean pooling, which changes the passages for 36 of the 64 questions. The index did not need rebuilding.
 
 ```bash
 # needs CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN in the environment; results are cached

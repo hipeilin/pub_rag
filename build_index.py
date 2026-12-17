@@ -251,7 +251,7 @@ def build(paper_dir: Path, embed: bool, model_name: str = EMBED_MODEL) -> dict:
     # about similar systems apart.
     titles_file = paper_dir / "titles.json"
     titles = json.loads(titles_file.read_text(encoding="utf-8")) if titles_file.exists() else {}
-    # Optional papers/cards.json: author-checked cards per paper, each indexed as an extra
+    # Optional papers/cards.json: cards per paper, written from the papers, each indexed as an extra
     # passage. A "summary" card covers data, methods, evaluation and future work; a short
     # "key_facts" card lists the key numbers, so count questions can find them.
     cards_file = paper_dir / "cards.json"

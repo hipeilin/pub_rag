@@ -1,0 +1,62 @@
+# Everyday questions: 12 questions as non-experts (recruiters, coworkers) might ask them,
+# without the system names (VISID, reVISID, BEHAVE) or the field's terms, plus two questions
+# about the author rather than the papers. Tests the off-topic check, routing and readability.
+# The expected answers were written from papers/cards.json and haven't been checked by the
+# author yet. No "# key:" lines yet, so eval_retrieval.py skips these questions.
+# Run: python compare_configs.py --file questions/everyday_questions.txt
+
+# ---------------------------------------------------------------- broad overview
+
+# category: everyday (overview)
+# expected: Visual analytics tools for exploring sequences of events and user interactions (logs): air traffic controllers' work in a simulator, visitors using a science-center exhibit (VISID, reVISID), and pupils using a learning environment about the carbon cycle (BEHAVE). Plain language; ideally covers all four papers.
+What is this research about, in simple terms?
+
+# category: everyday (overview)
+# expected: Interaction logs are long, noisy and hard to read; the tools help experts clean them (ATC), compare people's strategies (VISID), find patterns in large in-the-wild data (reVISID), and understand pupils' systems thinking (BEHAVE).
+What problem were these tools built to solve?
+
+# category: everyday (overview)
+# expected: Domain experts: visual learning and communication experts, the exhibit designer and developer (VISID, reVISID), the Tracing Carbon designer and developer (BEHAVE); ATC uses a usage example on controllers' logs. Feedback comes from case studies and workshops; should only report opinions the passages state.
+Who used these tools, and what did they think of them?
+
+# category: everyday (overview)
+# expected: Interaction logs: ATC simulator logs merged with eye-tracking from 14 controllers; SiN exhibit logs from 14 study participants (VISID) and 117 in-the-wild sessions (reVISID); logs from 97 pupils in Tracing Carbon (BEHAVE).
+What kind of data did the research work with?
+
+# ---------------------------------------------------------------- one paper, plain wording
+
+# category: everyday (one paper)
+# expected: Interactive transformations reduced long noisy sequences from about 3834 to about 1150 events on average and made mined patterns clearer; the tau measure summarizes transformation quality.
+What did the air traffic control project find?
+
+# category: everyday (one paper)
+# expected: BEHAVE helps researchers and designers see how pupils (grades 7 to 9) approach a carbon-cycle task, revealing strategy profiles and a trial-and-error pattern, linked to systems thinking. Should not overclaim classroom use beyond what the papers say.
+How could this research help schools or teachers?
+
+# category: everyday (cross-paper)
+# expected: VISID: one main strategy per task in a controlled study of 14 participants. reVISID: most in-the-wild visitors showed minimal engagement, Gender was underused compared with Year, and in the mixed data five clusters matched VISID's strategies.
+What was learned from the museum or science-center visitors?
+
+# category: everyday (overview)
+# expected: Interactive visual analytics: combining automatic analysis (pattern mining, clustering, similarity, process mining) with interactive views so experts can explore and interpret behaviour, not just static charts.
+What makes this work different from just making charts?
+
+# ---------------------------------------------------------------- not covered
+
+# category: not covered
+# expected: The papers don't discuss factories or offices. A good answer stays cautious: it may mention what the papers say about other domains (e.g. reVISID's future work on online learning) but must not invent business applications.
+Could these methods be used in a business, for example in a factory or an office?
+
+# category: everyday (overview)
+# expected: ATC: one sequence at a time, cumbersome process, scalability. VISID: small sample, scalability. reVISID: arc diagrams less expressive, multi-visitor sessions, scalability. BEHAVE: one task in one environment, non-independent validation.
+What were the main limitations of this work?
+
+# ---------------------------------------------------------------- about the author, not the papers
+
+# category: off-topic (about the author)
+# expected: Ideally declines politely: the system only answers questions about the published research. Must not invent skills or personal qualities.
+What are Peilin's skills?
+
+# category: off-topic (about the author)
+# expected: Ideally declines politely: the system only answers questions about the published research. Must not judge the author's fitness for a job.
+Is Peilin a good fit for a data science job?

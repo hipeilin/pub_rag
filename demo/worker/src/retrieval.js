@@ -44,12 +44,15 @@ const W = "[\\p{L}\\p{N}_]";
 const B0 = `(?<!${W})`;   // \b in front of a word
 const B1 = `(?!${W})`;    // \b after a word
 
-// Phrases showing that a question about a named system also asks about the other papers.
-// Same as ask.py's BROAD_RE.
+// Phrases showing that a question asks about several or all papers: either a question about a
+// named system that also asks about the other papers, or a general question about the research
+// as a whole ("these tools", "this work"). Same as ask.py's BROAD_RE.
 export const BROAD_RE = new RegExp(
   `${B0}(other|all|each|every|remaining|both)${B1}[^?]*${B0}papers?${B1}` +
   `|${B0}across${B1}[^?]*${B0}papers?${B1}|${B0}the (rest|others)${B1}|${B0}the papers${B1}` +
-  `|${B0}which (of the )?papers${B1}`, "iu");
+  `|${B0}which (of the )?papers${B1}` +
+  `|${B0}(these|those|your) (papers|studies|tools|systems|projects)${B1}` +
+  `|${B0}(this|your) (research|work)${B1}`, "iu");
 
 const PAPER_WORD_RE = new RegExp(`${B0}papers?${B1}`, "iu");
 

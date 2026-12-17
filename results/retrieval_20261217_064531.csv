@@ -1,0 +1,379 @@
+﻿setup,file,category,question,score,passages,papers
+full,dev.txt,fact,How many air traffic controllers took part in the simulation experiment in the air traffic control paper?,1.0,8,1
+full,dev.txt,fact,What weights are assigned to the event type categories in the air traffic control paper?,1.0,8,1
+full,dev.txt,method,How is the composite event weight computed in the air traffic control paper?,1.0,8,1
+full,dev.txt,number,"What share of events in the air traffic control sequences are ""unknown"" events?",1.0,8,1
+full,dev.txt,number,How long were the air traffic control event sequences on average before and after transformation?,0.5,8,1
+full,dev.txt,fact,How many participants took part in the VISID study?,1.0,8,1
+full,dev.txt,fact,Which exploration strategy did participants mainly use for Task 3 in the VISID study?,1.0,8,1
+full,dev.txt,method,How does VISID make discrete interaction sequences suitable for dynamic time warping?,1.0,8,1
+full,dev.txt,method,How does VISID cluster interaction sequences?,1.0,8,2
+full,dev.txt,method,"Which variant of dynamic time warping does reVISID use, and why?",1.0,8,2
+full,dev.txt,method,Which linkage method does reVISID use for hierarchical clustering?,1.0,8,2
+full,dev.txt,fact,Which four event types does reVISID extract from the interaction logs?,1.0,8,2
+full,dev.txt,method,What process mining techniques does reVISID use?,0.5,8,1
+full,dev.txt,number,How many in-the-wild sessions were analyzed with reVISID?,1.0,8,1
+full,dev.txt,number,How many pupils' interaction logs does BEHAVE analyze?,1.0,8,1
+full,dev.txt,method,"What sliding window width does BEHAVE use, and how was it chosen?",1.0,8,2
+full,dev.txt,fact,What are the five ST-related events that BEHAVE derives?,1.0,8,1
+full,dev.txt,method,Which clustering algorithm does BEHAVE's Cluster Panel use?,1.0,8,1
+full,dev.txt,fact,Which strategy cluster had the highest correctness in the BEHAVE case study?,1.0,8,2
+full,dev.txt,comparison,What is the difference between VISID and reVISID?,0.5,8,2
+full,dev.txt,cross-paper,Which of the papers use dynamic time warping?,1.0,12,4
+full,dev.txt,cross-paper,How do the clustering approaches differ across the papers?,0.333,12,4
+full,dev.txt,cross-paper,Which learning or cognitive theories do the papers draw on?,1.0,9,3
+full,dev.txt,cross-paper (one system named),How does VISID's approach compare with the other papers?,0.667,12,4
+full,dev.txt,comparison,How do BEHAVE and reVISID differ in how they find recurring behavior patterns?,0.5,8,2
+full,dev.txt,false premise,Why did reVISID choose Ward's linkage for its hierarchical clustering?,1.0,8,2
+full,dev.txt,not covered,What accuracy did BEHAVE achieve on a benchmark dataset?,1.0,8,1
+full,heldout_1.txt,number,What duration threshold does the air traffic control paper use to filter out short look events?,1.0,8,1
+full,heldout_1.txt,method,What does the Interruptions View show in the air traffic control prototype?,1.0,8,1
+full,heldout_1.txt,number,"How many workshops were held during the design of VISID, and over what period?",1.0,8,1
+full,heldout_1.txt,fact,"Which strategy did VISID participants use for Task 1, and what went wrong for some of them?",1.0,8,1
+full,heldout_1.txt,method,How does reVISID check whether individual sequences conform to a process model?,1.0,8,1
+full,heldout_1.txt,fact,What did the experts conclude about how visitors used the Gender attribute in the reVISID case study?,1.0,8,2
+full,heldout_1.txt,number,What match-distance threshold does BEHAVE use for motif discovery?,1.0,8,1
+full,heldout_1.txt,cross-paper,Which of the papers report holding 12 workshops with domain experts?,1.0,12,4
+full,heldout_1.txt,cross-paper (one system named),How does BEHAVE's evaluation differ from the evaluations in the other papers?,0.25,9,3
+full,heldout_1.txt,false premise,Why does the air traffic control paper use dynamic time warping?,1.0,8,1
+full,heldout_2.txt,cross-paper,Which of the papers use data from the Sweden in Numbers exhibit?,1.0,6,2
+full,heldout_2.txt,cross-paper,What future work do the papers propose?,0.5,12,4
+full,heldout_2.txt,cross-paper (one system named),How does reVISID's dataset differ from the datasets used in the other papers?,0.25,6,2
+full,heldout_2.txt,method,"What does the action history in the air traffic control prototype record, and why?",1.0,8,1
+full,heldout_2.txt,fact,How were in-the-wild sessions defined in the reVISID study?,1.0,8,1
+full,heldout_2.txt,fact,Which pupils is the Tracing Carbon environment designed for?,1.0,8,1
+full,heldout_3.txt,cross-paper,"Which of the papers studied museum or science center visitors, and how?",0.5,9,3
+full,heldout_3.txt,cross-paper,Do any of the papers use eye-tracking data?,1.0,12,4
+full,heldout_3.txt,cross-paper,How do the different systems visualize a single user's sequence of actions?,0.75,8,4
+full,heldout_3.txt,number,How many associate professors took part in the VISID pilot study?,1.0,8,1
+full,heldout_3.txt,number,What was the median event duration in the air traffic control data before and after the transformations?,1.0,8,1
+full,heldout_3.txt,comparison,How does BEHAVE's clustering differ from VISID's?,1.0,8,2
+full,heldout_3.txt,comparison,How does reVISID's similarity measure differ from the one in VISID?,1.0,8,2
+full,heldout_3.txt,method,What does the Holistic View in VISID show?,1.0,8,1
+full,heldout_3.txt,method,What do the triangle glyphs in reVISID's Cluster Pane represent?,1.0,8,1
+full,heldout_3.txt,method,What is the difference between BEHAVE's sequential and durational modes?,1.0,8,1
+full,heldout_3.txt,false premise,Why did VISID use process mining to describe its clusters?,0.0,8,2
+no BM25,dev.txt,fact,How many air traffic controllers took part in the simulation experiment in the air traffic control paper?,1.0,8,1
+no BM25,dev.txt,fact,What weights are assigned to the event type categories in the air traffic control paper?,1.0,8,1
+no BM25,dev.txt,method,How is the composite event weight computed in the air traffic control paper?,1.0,8,1
+no BM25,dev.txt,number,"What share of events in the air traffic control sequences are ""unknown"" events?",1.0,8,1
+no BM25,dev.txt,number,How long were the air traffic control event sequences on average before and after transformation?,1.0,8,1
+no BM25,dev.txt,fact,How many participants took part in the VISID study?,1.0,8,1
+no BM25,dev.txt,fact,Which exploration strategy did participants mainly use for Task 3 in the VISID study?,1.0,8,1
+no BM25,dev.txt,method,How does VISID make discrete interaction sequences suitable for dynamic time warping?,1.0,8,1
+no BM25,dev.txt,method,How does VISID cluster interaction sequences?,1.0,8,2
+no BM25,dev.txt,method,"Which variant of dynamic time warping does reVISID use, and why?",0.0,8,2
+no BM25,dev.txt,method,Which linkage method does reVISID use for hierarchical clustering?,1.0,8,1
+no BM25,dev.txt,fact,Which four event types does reVISID extract from the interaction logs?,1.0,8,1
+no BM25,dev.txt,method,What process mining techniques does reVISID use?,0.0,8,1
+no BM25,dev.txt,number,How many in-the-wild sessions were analyzed with reVISID?,1.0,8,1
+no BM25,dev.txt,number,How many pupils' interaction logs does BEHAVE analyze?,1.0,8,1
+no BM25,dev.txt,method,"What sliding window width does BEHAVE use, and how was it chosen?",1.0,8,2
+no BM25,dev.txt,fact,What are the five ST-related events that BEHAVE derives?,0.0,8,2
+no BM25,dev.txt,method,Which clustering algorithm does BEHAVE's Cluster Panel use?,1.0,8,2
+no BM25,dev.txt,fact,Which strategy cluster had the highest correctness in the BEHAVE case study?,1.0,8,2
+no BM25,dev.txt,comparison,What is the difference between VISID and reVISID?,0.0,8,2
+no BM25,dev.txt,cross-paper,Which of the papers use dynamic time warping?,1.0,12,4
+no BM25,dev.txt,cross-paper,How do the clustering approaches differ across the papers?,0.667,12,4
+no BM25,dev.txt,cross-paper,Which learning or cognitive theories do the papers draw on?,1.0,9,3
+no BM25,dev.txt,cross-paper (one system named),How does VISID's approach compare with the other papers?,0.667,12,4
+no BM25,dev.txt,comparison,How do BEHAVE and reVISID differ in how they find recurring behavior patterns?,0.0,8,2
+no BM25,dev.txt,false premise,Why did reVISID choose Ward's linkage for its hierarchical clustering?,1.0,8,2
+no BM25,dev.txt,not covered,What accuracy did BEHAVE achieve on a benchmark dataset?,0.0,8,1
+no BM25,heldout_1.txt,number,What duration threshold does the air traffic control paper use to filter out short look events?,1.0,8,1
+no BM25,heldout_1.txt,method,What does the Interruptions View show in the air traffic control prototype?,1.0,8,1
+no BM25,heldout_1.txt,number,"How many workshops were held during the design of VISID, and over what period?",1.0,8,1
+no BM25,heldout_1.txt,fact,"Which strategy did VISID participants use for Task 1, and what went wrong for some of them?",1.0,8,1
+no BM25,heldout_1.txt,method,How does reVISID check whether individual sequences conform to a process model?,1.0,8,1
+no BM25,heldout_1.txt,fact,What did the experts conclude about how visitors used the Gender attribute in the reVISID case study?,1.0,8,1
+no BM25,heldout_1.txt,number,What match-distance threshold does BEHAVE use for motif discovery?,1.0,8,1
+no BM25,heldout_1.txt,cross-paper,Which of the papers report holding 12 workshops with domain experts?,0.0,12,4
+no BM25,heldout_1.txt,cross-paper (one system named),How does BEHAVE's evaluation differ from the evaluations in the other papers?,0.25,9,3
+no BM25,heldout_1.txt,false premise,Why does the air traffic control paper use dynamic time warping?,1.0,8,1
+no BM25,heldout_2.txt,cross-paper,Which of the papers use data from the Sweden in Numbers exhibit?,1.0,6,2
+no BM25,heldout_2.txt,cross-paper,What future work do the papers propose?,0.0,12,4
+no BM25,heldout_2.txt,cross-paper (one system named),How does reVISID's dataset differ from the datasets used in the other papers?,0.25,6,2
+no BM25,heldout_2.txt,method,"What does the action history in the air traffic control prototype record, and why?",1.0,8,1
+no BM25,heldout_2.txt,fact,How were in-the-wild sessions defined in the reVISID study?,1.0,8,1
+no BM25,heldout_2.txt,fact,Which pupils is the Tracing Carbon environment designed for?,1.0,8,1
+no BM25,heldout_3.txt,cross-paper,"Which of the papers studied museum or science center visitors, and how?",0.5,9,3
+no BM25,heldout_3.txt,cross-paper,Do any of the papers use eye-tracking data?,1.0,12,4
+no BM25,heldout_3.txt,cross-paper,How do the different systems visualize a single user's sequence of actions?,0.75,8,4
+no BM25,heldout_3.txt,number,How many associate professors took part in the VISID pilot study?,1.0,8,1
+no BM25,heldout_3.txt,number,What was the median event duration in the air traffic control data before and after the transformations?,1.0,8,1
+no BM25,heldout_3.txt,comparison,How does BEHAVE's clustering differ from VISID's?,1.0,8,3
+no BM25,heldout_3.txt,comparison,How does reVISID's similarity measure differ from the one in VISID?,0.5,8,2
+no BM25,heldout_3.txt,method,What does the Holistic View in VISID show?,1.0,8,1
+no BM25,heldout_3.txt,method,What do the triangle glyphs in reVISID's Cluster Pane represent?,1.0,8,1
+no BM25,heldout_3.txt,method,What is the difference between BEHAVE's sequential and durational modes?,1.0,8,1
+no BM25,heldout_3.txt,false premise,Why did VISID use process mining to describe its clusters?,0.0,8,2
+no paper limit,dev.txt,fact,How many air traffic controllers took part in the simulation experiment in the air traffic control paper?,1.0,8,1
+no paper limit,dev.txt,fact,What weights are assigned to the event type categories in the air traffic control paper?,1.0,8,1
+no paper limit,dev.txt,method,How is the composite event weight computed in the air traffic control paper?,1.0,8,1
+no paper limit,dev.txt,number,"What share of events in the air traffic control sequences are ""unknown"" events?",1.0,8,1
+no paper limit,dev.txt,number,How long were the air traffic control event sequences on average before and after transformation?,0.5,8,1
+no paper limit,dev.txt,fact,How many participants took part in the VISID study?,1.0,8,1
+no paper limit,dev.txt,fact,Which exploration strategy did participants mainly use for Task 3 in the VISID study?,1.0,8,1
+no paper limit,dev.txt,method,How does VISID make discrete interaction sequences suitable for dynamic time warping?,1.0,8,1
+no paper limit,dev.txt,method,How does VISID cluster interaction sequences?,1.0,8,2
+no paper limit,dev.txt,method,"Which variant of dynamic time warping does reVISID use, and why?",1.0,8,2
+no paper limit,dev.txt,method,Which linkage method does reVISID use for hierarchical clustering?,1.0,8,2
+no paper limit,dev.txt,fact,Which four event types does reVISID extract from the interaction logs?,1.0,8,2
+no paper limit,dev.txt,method,What process mining techniques does reVISID use?,0.5,8,1
+no paper limit,dev.txt,number,How many in-the-wild sessions were analyzed with reVISID?,1.0,8,1
+no paper limit,dev.txt,number,How many pupils' interaction logs does BEHAVE analyze?,1.0,8,1
+no paper limit,dev.txt,method,"What sliding window width does BEHAVE use, and how was it chosen?",1.0,8,2
+no paper limit,dev.txt,fact,What are the five ST-related events that BEHAVE derives?,1.0,8,1
+no paper limit,dev.txt,method,Which clustering algorithm does BEHAVE's Cluster Panel use?,1.0,8,1
+no paper limit,dev.txt,fact,Which strategy cluster had the highest correctness in the BEHAVE case study?,1.0,8,2
+no paper limit,dev.txt,comparison,What is the difference between VISID and reVISID?,0.5,8,2
+no paper limit,dev.txt,cross-paper,Which of the papers use dynamic time warping?,1.0,12,4
+no paper limit,dev.txt,cross-paper,How do the clustering approaches differ across the papers?,0.333,12,4
+no paper limit,dev.txt,cross-paper,Which learning or cognitive theories do the papers draw on?,1.0,9,3
+no paper limit,dev.txt,cross-paper (one system named),How does VISID's approach compare with the other papers?,0.667,12,4
+no paper limit,dev.txt,comparison,How do BEHAVE and reVISID differ in how they find recurring behavior patterns?,0.5,8,2
+no paper limit,dev.txt,false premise,Why did reVISID choose Ward's linkage for its hierarchical clustering?,1.0,8,2
+no paper limit,dev.txt,not covered,What accuracy did BEHAVE achieve on a benchmark dataset?,1.0,8,1
+no paper limit,heldout_1.txt,number,What duration threshold does the air traffic control paper use to filter out short look events?,1.0,8,1
+no paper limit,heldout_1.txt,method,What does the Interruptions View show in the air traffic control prototype?,1.0,8,1
+no paper limit,heldout_1.txt,number,"How many workshops were held during the design of VISID, and over what period?",1.0,8,1
+no paper limit,heldout_1.txt,fact,"Which strategy did VISID participants use for Task 1, and what went wrong for some of them?",1.0,8,1
+no paper limit,heldout_1.txt,method,How does reVISID check whether individual sequences conform to a process model?,1.0,8,1
+no paper limit,heldout_1.txt,fact,What did the experts conclude about how visitors used the Gender attribute in the reVISID case study?,1.0,8,2
+no paper limit,heldout_1.txt,number,What match-distance threshold does BEHAVE use for motif discovery?,1.0,8,1
+no paper limit,heldout_1.txt,cross-paper,Which of the papers report holding 12 workshops with domain experts?,1.0,12,4
+no paper limit,heldout_1.txt,cross-paper (one system named),How does BEHAVE's evaluation differ from the evaluations in the other papers?,0.25,9,3
+no paper limit,heldout_1.txt,false premise,Why does the air traffic control paper use dynamic time warping?,1.0,8,1
+no paper limit,heldout_2.txt,cross-paper,Which of the papers use data from the Sweden in Numbers exhibit?,1.0,6,2
+no paper limit,heldout_2.txt,cross-paper,What future work do the papers propose?,0.5,12,4
+no paper limit,heldout_2.txt,cross-paper (one system named),How does reVISID's dataset differ from the datasets used in the other papers?,0.25,6,2
+no paper limit,heldout_2.txt,method,"What does the action history in the air traffic control prototype record, and why?",1.0,8,1
+no paper limit,heldout_2.txt,fact,How were in-the-wild sessions defined in the reVISID study?,1.0,8,1
+no paper limit,heldout_2.txt,fact,Which pupils is the Tracing Carbon environment designed for?,1.0,8,1
+no paper limit,heldout_3.txt,cross-paper,"Which of the papers studied museum or science center visitors, and how?",0.5,9,3
+no paper limit,heldout_3.txt,cross-paper,Do any of the papers use eye-tracking data?,1.0,12,4
+no paper limit,heldout_3.txt,cross-paper,How do the different systems visualize a single user's sequence of actions?,0.75,8,3
+no paper limit,heldout_3.txt,number,How many associate professors took part in the VISID pilot study?,1.0,8,1
+no paper limit,heldout_3.txt,number,What was the median event duration in the air traffic control data before and after the transformations?,1.0,8,1
+no paper limit,heldout_3.txt,comparison,How does BEHAVE's clustering differ from VISID's?,1.0,8,2
+no paper limit,heldout_3.txt,comparison,How does reVISID's similarity measure differ from the one in VISID?,1.0,8,2
+no paper limit,heldout_3.txt,method,What does the Holistic View in VISID show?,1.0,8,1
+no paper limit,heldout_3.txt,method,What do the triangle glyphs in reVISID's Cluster Pane represent?,1.0,8,1
+no paper limit,heldout_3.txt,method,What is the difference between BEHAVE's sequential and durational modes?,1.0,8,1
+no paper limit,heldout_3.txt,false premise,Why did VISID use process mining to describe its clusters?,0.0,8,2
+no routing,dev.txt,fact,How many air traffic controllers took part in the simulation experiment in the air traffic control paper?,1.0,8,4
+no routing,dev.txt,fact,What weights are assigned to the event type categories in the air traffic control paper?,1.0,8,4
+no routing,dev.txt,method,How is the composite event weight computed in the air traffic control paper?,1.0,8,3
+no routing,dev.txt,number,"What share of events in the air traffic control sequences are ""unknown"" events?",1.0,8,3
+no routing,dev.txt,number,How long were the air traffic control event sequences on average before and after transformation?,0.5,8,3
+no routing,dev.txt,fact,How many participants took part in the VISID study?,1.0,8,4
+no routing,dev.txt,fact,Which exploration strategy did participants mainly use for Task 3 in the VISID study?,0.0,8,3
+no routing,dev.txt,method,How does VISID make discrete interaction sequences suitable for dynamic time warping?,1.0,8,4
+no routing,dev.txt,method,How does VISID cluster interaction sequences?,1.0,8,3
+no routing,dev.txt,method,"Which variant of dynamic time warping does reVISID use, and why?",1.0,8,3
+no routing,dev.txt,method,Which linkage method does reVISID use for hierarchical clustering?,1.0,8,4
+no routing,dev.txt,fact,Which four event types does reVISID extract from the interaction logs?,1.0,8,3
+no routing,dev.txt,method,What process mining techniques does reVISID use?,0.0,8,4
+no routing,dev.txt,number,How many in-the-wild sessions were analyzed with reVISID?,1.0,8,4
+no routing,dev.txt,number,How many pupils' interaction logs does BEHAVE analyze?,0.0,8,3
+no routing,dev.txt,method,"What sliding window width does BEHAVE use, and how was it chosen?",1.0,8,3
+no routing,dev.txt,fact,What are the five ST-related events that BEHAVE derives?,0.0,8,4
+no routing,dev.txt,method,Which clustering algorithm does BEHAVE's Cluster Panel use?,1.0,8,3
+no routing,dev.txt,fact,Which strategy cluster had the highest correctness in the BEHAVE case study?,1.0,8,3
+no routing,dev.txt,comparison,What is the difference between VISID and reVISID?,0.0,8,3
+no routing,dev.txt,cross-paper,Which of the papers use dynamic time warping?,1.0,12,4
+no routing,dev.txt,cross-paper,How do the clustering approaches differ across the papers?,0.333,12,4
+no routing,dev.txt,cross-paper,Which learning or cognitive theories do the papers draw on?,1.0,9,3
+no routing,dev.txt,cross-paper (one system named),How does VISID's approach compare with the other papers?,0.667,12,4
+no routing,dev.txt,comparison,How do BEHAVE and reVISID differ in how they find recurring behavior patterns?,0.0,8,3
+no routing,dev.txt,false premise,Why did reVISID choose Ward's linkage for its hierarchical clustering?,1.0,8,3
+no routing,dev.txt,not covered,What accuracy did BEHAVE achieve on a benchmark dataset?,1.0,8,4
+no routing,heldout_1.txt,number,What duration threshold does the air traffic control paper use to filter out short look events?,0.0,8,3
+no routing,heldout_1.txt,method,What does the Interruptions View show in the air traffic control prototype?,1.0,8,4
+no routing,heldout_1.txt,number,"How many workshops were held during the design of VISID, and over what period?",1.0,8,3
+no routing,heldout_1.txt,fact,"Which strategy did VISID participants use for Task 1, and what went wrong for some of them?",1.0,8,3
+no routing,heldout_1.txt,method,How does reVISID check whether individual sequences conform to a process model?,1.0,8,4
+no routing,heldout_1.txt,fact,What did the experts conclude about how visitors used the Gender attribute in the reVISID case study?,1.0,8,3
+no routing,heldout_1.txt,number,What match-distance threshold does BEHAVE use for motif discovery?,1.0,8,4
+no routing,heldout_1.txt,cross-paper,Which of the papers report holding 12 workshops with domain experts?,1.0,12,4
+no routing,heldout_1.txt,cross-paper (one system named),How does BEHAVE's evaluation differ from the evaluations in the other papers?,0.25,9,3
+no routing,heldout_1.txt,false premise,Why does the air traffic control paper use dynamic time warping?,1.0,8,3
+no routing,heldout_2.txt,cross-paper,Which of the papers use data from the Sweden in Numbers exhibit?,1.0,6,2
+no routing,heldout_2.txt,cross-paper,What future work do the papers propose?,0.5,12,4
+no routing,heldout_2.txt,cross-paper (one system named),How does reVISID's dataset differ from the datasets used in the other papers?,0.25,6,2
+no routing,heldout_2.txt,method,"What does the action history in the air traffic control prototype record, and why?",1.0,8,3
+no routing,heldout_2.txt,fact,How were in-the-wild sessions defined in the reVISID study?,1.0,8,4
+no routing,heldout_2.txt,fact,Which pupils is the Tracing Carbon environment designed for?,1.0,8,3
+no routing,heldout_3.txt,cross-paper,"Which of the papers studied museum or science center visitors, and how?",0.5,9,3
+no routing,heldout_3.txt,cross-paper,Do any of the papers use eye-tracking data?,1.0,12,4
+no routing,heldout_3.txt,cross-paper,How do the different systems visualize a single user's sequence of actions?,0.75,8,4
+no routing,heldout_3.txt,number,How many associate professors took part in the VISID pilot study?,1.0,8,4
+no routing,heldout_3.txt,number,What was the median event duration in the air traffic control data before and after the transformations?,1.0,8,3
+no routing,heldout_3.txt,comparison,How does BEHAVE's clustering differ from VISID's?,1.0,8,3
+no routing,heldout_3.txt,comparison,How does reVISID's similarity measure differ from the one in VISID?,0.5,8,3
+no routing,heldout_3.txt,method,What does the Holistic View in VISID show?,1.0,8,4
+no routing,heldout_3.txt,method,What do the triangle glyphs in reVISID's Cluster Pane represent?,1.0,8,3
+no routing,heldout_3.txt,method,What is the difference between BEHAVE's sequential and durational modes?,1.0,8,3
+no routing,heldout_3.txt,false premise,Why did VISID use process mining to describe its clusters?,0.0,8,3
+no overview cap,dev.txt,fact,How many air traffic controllers took part in the simulation experiment in the air traffic control paper?,1.0,8,1
+no overview cap,dev.txt,fact,What weights are assigned to the event type categories in the air traffic control paper?,1.0,8,1
+no overview cap,dev.txt,method,How is the composite event weight computed in the air traffic control paper?,1.0,8,1
+no overview cap,dev.txt,number,"What share of events in the air traffic control sequences are ""unknown"" events?",1.0,8,1
+no overview cap,dev.txt,number,How long were the air traffic control event sequences on average before and after transformation?,0.5,8,1
+no overview cap,dev.txt,fact,How many participants took part in the VISID study?,1.0,8,1
+no overview cap,dev.txt,fact,Which exploration strategy did participants mainly use for Task 3 in the VISID study?,1.0,8,1
+no overview cap,dev.txt,method,How does VISID make discrete interaction sequences suitable for dynamic time warping?,1.0,8,1
+no overview cap,dev.txt,method,How does VISID cluster interaction sequences?,1.0,8,2
+no overview cap,dev.txt,method,"Which variant of dynamic time warping does reVISID use, and why?",1.0,8,2
+no overview cap,dev.txt,method,Which linkage method does reVISID use for hierarchical clustering?,1.0,8,2
+no overview cap,dev.txt,fact,Which four event types does reVISID extract from the interaction logs?,1.0,8,2
+no overview cap,dev.txt,method,What process mining techniques does reVISID use?,0.0,8,1
+no overview cap,dev.txt,number,How many in-the-wild sessions were analyzed with reVISID?,1.0,8,1
+no overview cap,dev.txt,number,How many pupils' interaction logs does BEHAVE analyze?,1.0,8,1
+no overview cap,dev.txt,method,"What sliding window width does BEHAVE use, and how was it chosen?",1.0,8,2
+no overview cap,dev.txt,fact,What are the five ST-related events that BEHAVE derives?,1.0,8,1
+no overview cap,dev.txt,method,Which clustering algorithm does BEHAVE's Cluster Panel use?,1.0,8,1
+no overview cap,dev.txt,fact,Which strategy cluster had the highest correctness in the BEHAVE case study?,1.0,8,2
+no overview cap,dev.txt,comparison,What is the difference between VISID and reVISID?,0.5,8,2
+no overview cap,dev.txt,cross-paper,Which of the papers use dynamic time warping?,1.0,12,4
+no overview cap,dev.txt,cross-paper,How do the clustering approaches differ across the papers?,0.333,12,4
+no overview cap,dev.txt,cross-paper,Which learning or cognitive theories do the papers draw on?,1.0,9,3
+no overview cap,dev.txt,cross-paper (one system named),How does VISID's approach compare with the other papers?,0.667,12,4
+no overview cap,dev.txt,comparison,How do BEHAVE and reVISID differ in how they find recurring behavior patterns?,0.5,8,2
+no overview cap,dev.txt,false premise,Why did reVISID choose Ward's linkage for its hierarchical clustering?,1.0,8,2
+no overview cap,dev.txt,not covered,What accuracy did BEHAVE achieve on a benchmark dataset?,1.0,8,1
+no overview cap,heldout_1.txt,number,What duration threshold does the air traffic control paper use to filter out short look events?,1.0,8,1
+no overview cap,heldout_1.txt,method,What does the Interruptions View show in the air traffic control prototype?,1.0,8,1
+no overview cap,heldout_1.txt,number,"How many workshops were held during the design of VISID, and over what period?",1.0,8,1
+no overview cap,heldout_1.txt,fact,"Which strategy did VISID participants use for Task 1, and what went wrong for some of them?",1.0,8,1
+no overview cap,heldout_1.txt,method,How does reVISID check whether individual sequences conform to a process model?,1.0,8,1
+no overview cap,heldout_1.txt,fact,What did the experts conclude about how visitors used the Gender attribute in the reVISID case study?,1.0,8,2
+no overview cap,heldout_1.txt,number,What match-distance threshold does BEHAVE use for motif discovery?,1.0,8,1
+no overview cap,heldout_1.txt,cross-paper,Which of the papers report holding 12 workshops with domain experts?,1.0,12,4
+no overview cap,heldout_1.txt,cross-paper (one system named),How does BEHAVE's evaluation differ from the evaluations in the other papers?,0.25,9,3
+no overview cap,heldout_1.txt,false premise,Why does the air traffic control paper use dynamic time warping?,1.0,8,1
+no overview cap,heldout_2.txt,cross-paper,Which of the papers use data from the Sweden in Numbers exhibit?,1.0,6,2
+no overview cap,heldout_2.txt,cross-paper,What future work do the papers propose?,0.5,12,4
+no overview cap,heldout_2.txt,cross-paper (one system named),How does reVISID's dataset differ from the datasets used in the other papers?,0.25,6,2
+no overview cap,heldout_2.txt,method,"What does the action history in the air traffic control prototype record, and why?",1.0,8,1
+no overview cap,heldout_2.txt,fact,How were in-the-wild sessions defined in the reVISID study?,1.0,8,1
+no overview cap,heldout_2.txt,fact,Which pupils is the Tracing Carbon environment designed for?,1.0,8,1
+no overview cap,heldout_3.txt,cross-paper,"Which of the papers studied museum or science center visitors, and how?",0.5,9,3
+no overview cap,heldout_3.txt,cross-paper,Do any of the papers use eye-tracking data?,1.0,12,4
+no overview cap,heldout_3.txt,cross-paper,How do the different systems visualize a single user's sequence of actions?,0.75,8,4
+no overview cap,heldout_3.txt,number,How many associate professors took part in the VISID pilot study?,1.0,8,1
+no overview cap,heldout_3.txt,number,What was the median event duration in the air traffic control data before and after the transformations?,1.0,8,1
+no overview cap,heldout_3.txt,comparison,How does BEHAVE's clustering differ from VISID's?,1.0,8,2
+no overview cap,heldout_3.txt,comparison,How does reVISID's similarity measure differ from the one in VISID?,1.0,8,2
+no overview cap,heldout_3.txt,method,What does the Holistic View in VISID show?,1.0,8,1
+no overview cap,heldout_3.txt,method,What do the triangle glyphs in reVISID's Cluster Pane represent?,1.0,8,1
+no overview cap,heldout_3.txt,method,What is the difference between BEHAVE's sequential and durational modes?,1.0,8,1
+no overview cap,heldout_3.txt,false premise,Why did VISID use process mining to describe its clusters?,0.0,8,2
+no fan-out,dev.txt,fact,How many air traffic controllers took part in the simulation experiment in the air traffic control paper?,1.0,8,1
+no fan-out,dev.txt,fact,What weights are assigned to the event type categories in the air traffic control paper?,1.0,8,1
+no fan-out,dev.txt,method,How is the composite event weight computed in the air traffic control paper?,1.0,8,1
+no fan-out,dev.txt,number,"What share of events in the air traffic control sequences are ""unknown"" events?",1.0,8,1
+no fan-out,dev.txt,number,How long were the air traffic control event sequences on average before and after transformation?,0.5,8,1
+no fan-out,dev.txt,fact,How many participants took part in the VISID study?,1.0,8,1
+no fan-out,dev.txt,fact,Which exploration strategy did participants mainly use for Task 3 in the VISID study?,1.0,8,1
+no fan-out,dev.txt,method,How does VISID make discrete interaction sequences suitable for dynamic time warping?,1.0,8,1
+no fan-out,dev.txt,method,How does VISID cluster interaction sequences?,1.0,8,2
+no fan-out,dev.txt,method,"Which variant of dynamic time warping does reVISID use, and why?",1.0,8,2
+no fan-out,dev.txt,method,Which linkage method does reVISID use for hierarchical clustering?,1.0,8,2
+no fan-out,dev.txt,fact,Which four event types does reVISID extract from the interaction logs?,1.0,8,2
+no fan-out,dev.txt,method,What process mining techniques does reVISID use?,0.5,8,1
+no fan-out,dev.txt,number,How many in-the-wild sessions were analyzed with reVISID?,1.0,8,1
+no fan-out,dev.txt,number,How many pupils' interaction logs does BEHAVE analyze?,1.0,8,1
+no fan-out,dev.txt,method,"What sliding window width does BEHAVE use, and how was it chosen?",1.0,8,2
+no fan-out,dev.txt,fact,What are the five ST-related events that BEHAVE derives?,1.0,8,1
+no fan-out,dev.txt,method,Which clustering algorithm does BEHAVE's Cluster Panel use?,1.0,8,1
+no fan-out,dev.txt,fact,Which strategy cluster had the highest correctness in the BEHAVE case study?,1.0,8,2
+no fan-out,dev.txt,comparison,What is the difference between VISID and reVISID?,0.5,8,2
+no fan-out,dev.txt,cross-paper,Which of the papers use dynamic time warping?,0.5,8,4
+no fan-out,dev.txt,cross-paper,How do the clustering approaches differ across the papers?,0.0,8,3
+no fan-out,dev.txt,cross-paper,Which learning or cognitive theories do the papers draw on?,1.0,8,3
+no fan-out,dev.txt,cross-paper (one system named),How does VISID's approach compare with the other papers?,0.667,8,4
+no fan-out,dev.txt,comparison,How do BEHAVE and reVISID differ in how they find recurring behavior patterns?,0.5,8,2
+no fan-out,dev.txt,false premise,Why did reVISID choose Ward's linkage for its hierarchical clustering?,1.0,8,2
+no fan-out,dev.txt,not covered,What accuracy did BEHAVE achieve on a benchmark dataset?,1.0,8,1
+no fan-out,heldout_1.txt,number,What duration threshold does the air traffic control paper use to filter out short look events?,1.0,8,1
+no fan-out,heldout_1.txt,method,What does the Interruptions View show in the air traffic control prototype?,1.0,8,1
+no fan-out,heldout_1.txt,number,"How many workshops were held during the design of VISID, and over what period?",1.0,8,1
+no fan-out,heldout_1.txt,fact,"Which strategy did VISID participants use for Task 1, and what went wrong for some of them?",1.0,8,1
+no fan-out,heldout_1.txt,method,How does reVISID check whether individual sequences conform to a process model?,1.0,8,1
+no fan-out,heldout_1.txt,fact,What did the experts conclude about how visitors used the Gender attribute in the reVISID case study?,1.0,8,2
+no fan-out,heldout_1.txt,number,What match-distance threshold does BEHAVE use for motif discovery?,1.0,8,1
+no fan-out,heldout_1.txt,cross-paper,Which of the papers report holding 12 workshops with domain experts?,0.5,8,3
+no fan-out,heldout_1.txt,cross-paper (one system named),How does BEHAVE's evaluation differ from the evaluations in the other papers?,0.5,8,3
+no fan-out,heldout_1.txt,false premise,Why does the air traffic control paper use dynamic time warping?,1.0,8,1
+no fan-out,heldout_2.txt,cross-paper,Which of the papers use data from the Sweden in Numbers exhibit?,1.0,8,4
+no fan-out,heldout_2.txt,cross-paper,What future work do the papers propose?,0.25,8,4
+no fan-out,heldout_2.txt,cross-paper (one system named),How does reVISID's dataset differ from the datasets used in the other papers?,0.5,8,4
+no fan-out,heldout_2.txt,method,"What does the action history in the air traffic control prototype record, and why?",1.0,8,1
+no fan-out,heldout_2.txt,fact,How were in-the-wild sessions defined in the reVISID study?,1.0,8,1
+no fan-out,heldout_2.txt,fact,Which pupils is the Tracing Carbon environment designed for?,1.0,8,1
+no fan-out,heldout_3.txt,cross-paper,"Which of the papers studied museum or science center visitors, and how?",0.5,8,3
+no fan-out,heldout_3.txt,cross-paper,Do any of the papers use eye-tracking data?,1.0,8,3
+no fan-out,heldout_3.txt,cross-paper,How do the different systems visualize a single user's sequence of actions?,0.75,8,4
+no fan-out,heldout_3.txt,number,How many associate professors took part in the VISID pilot study?,1.0,8,1
+no fan-out,heldout_3.txt,number,What was the median event duration in the air traffic control data before and after the transformations?,1.0,8,1
+no fan-out,heldout_3.txt,comparison,How does BEHAVE's clustering differ from VISID's?,1.0,8,2
+no fan-out,heldout_3.txt,comparison,How does reVISID's similarity measure differ from the one in VISID?,1.0,8,2
+no fan-out,heldout_3.txt,method,What does the Holistic View in VISID show?,1.0,8,1
+no fan-out,heldout_3.txt,method,What do the triangle glyphs in reVISID's Cluster Pane represent?,1.0,8,1
+no fan-out,heldout_3.txt,method,What is the difference between BEHAVE's sequential and durational modes?,1.0,8,1
+no fan-out,heldout_3.txt,false premise,Why did VISID use process mining to describe its clusters?,0.0,8,2
+baseline,dev.txt,fact,How many air traffic controllers took part in the simulation experiment in the air traffic control paper?,1.0,5,1
+baseline,dev.txt,fact,What weights are assigned to the event type categories in the air traffic control paper?,1.0,5,1
+baseline,dev.txt,method,How is the composite event weight computed in the air traffic control paper?,1.0,5,1
+baseline,dev.txt,number,"What share of events in the air traffic control sequences are ""unknown"" events?",1.0,5,1
+baseline,dev.txt,number,How long were the air traffic control event sequences on average before and after transformation?,0.5,5,1
+baseline,dev.txt,fact,How many participants took part in the VISID study?,0.0,5,1
+baseline,dev.txt,fact,Which exploration strategy did participants mainly use for Task 3 in the VISID study?,0.0,5,1
+baseline,dev.txt,method,How does VISID make discrete interaction sequences suitable for dynamic time warping?,1.0,5,1
+baseline,dev.txt,method,How does VISID cluster interaction sequences?,1.0,5,2
+baseline,dev.txt,method,"Which variant of dynamic time warping does reVISID use, and why?",0.0,5,1
+baseline,dev.txt,method,Which linkage method does reVISID use for hierarchical clustering?,1.0,5,1
+baseline,dev.txt,fact,Which four event types does reVISID extract from the interaction logs?,1.0,5,1
+baseline,dev.txt,method,What process mining techniques does reVISID use?,0.0,5,1
+baseline,dev.txt,number,How many in-the-wild sessions were analyzed with reVISID?,1.0,5,1
+baseline,dev.txt,number,How many pupils' interaction logs does BEHAVE analyze?,1.0,5,1
+baseline,dev.txt,method,"What sliding window width does BEHAVE use, and how was it chosen?",1.0,5,1
+baseline,dev.txt,fact,What are the five ST-related events that BEHAVE derives?,0.0,5,1
+baseline,dev.txt,method,Which clustering algorithm does BEHAVE's Cluster Panel use?,1.0,5,1
+baseline,dev.txt,fact,Which strategy cluster had the highest correctness in the BEHAVE case study?,1.0,5,1
+baseline,dev.txt,comparison,What is the difference between VISID and reVISID?,0.0,5,2
+baseline,dev.txt,cross-paper,Which of the papers use dynamic time warping?,0.0,5,3
+baseline,dev.txt,cross-paper,How do the clustering approaches differ across the papers?,0.333,5,1
+baseline,dev.txt,cross-paper,Which learning or cognitive theories do the papers draw on?,0.667,5,2
+baseline,dev.txt,cross-paper (one system named),How does VISID's approach compare with the other papers?,0.333,5,1
+baseline,dev.txt,comparison,How do BEHAVE and reVISID differ in how they find recurring behavior patterns?,0.0,5,2
+baseline,dev.txt,false premise,Why did reVISID choose Ward's linkage for its hierarchical clustering?,1.0,5,2
+baseline,dev.txt,not covered,What accuracy did BEHAVE achieve on a benchmark dataset?,0.0,5,1
+baseline,heldout_1.txt,number,What duration threshold does the air traffic control paper use to filter out short look events?,1.0,5,1
+baseline,heldout_1.txt,method,What does the Interruptions View show in the air traffic control prototype?,1.0,5,1
+baseline,heldout_1.txt,number,"How many workshops were held during the design of VISID, and over what period?",1.0,5,1
+baseline,heldout_1.txt,fact,"Which strategy did VISID participants use for Task 1, and what went wrong for some of them?",1.0,5,1
+baseline,heldout_1.txt,method,How does reVISID check whether individual sequences conform to a process model?,1.0,5,1
+baseline,heldout_1.txt,fact,What did the experts conclude about how visitors used the Gender attribute in the reVISID case study?,1.0,5,1
+baseline,heldout_1.txt,number,What match-distance threshold does BEHAVE use for motif discovery?,1.0,5,1
+baseline,heldout_1.txt,cross-paper,Which of the papers report holding 12 workshops with domain experts?,0.0,5,1
+baseline,heldout_1.txt,cross-paper (one system named),How does BEHAVE's evaluation differ from the evaluations in the other papers?,0.0,5,1
+baseline,heldout_1.txt,false premise,Why does the air traffic control paper use dynamic time warping?,1.0,5,1
+baseline,heldout_2.txt,cross-paper,Which of the papers use data from the Sweden in Numbers exhibit?,1.0,5,2
+baseline,heldout_2.txt,cross-paper,What future work do the papers propose?,0.0,5,2
+baseline,heldout_2.txt,cross-paper (one system named),How does reVISID's dataset differ from the datasets used in the other papers?,0.25,5,1
+baseline,heldout_2.txt,method,"What does the action history in the air traffic control prototype record, and why?",1.0,5,1
+baseline,heldout_2.txt,fact,How were in-the-wild sessions defined in the reVISID study?,1.0,5,1
+baseline,heldout_2.txt,fact,Which pupils is the Tracing Carbon environment designed for?,1.0,5,1
+baseline,heldout_3.txt,cross-paper,"Which of the papers studied museum or science center visitors, and how?",0.5,5,2
+baseline,heldout_3.txt,cross-paper,Do any of the papers use eye-tracking data?,0.333,5,1
+baseline,heldout_3.txt,cross-paper,How do the different systems visualize a single user's sequence of actions?,0.5,5,2
+baseline,heldout_3.txt,number,How many associate professors took part in the VISID pilot study?,0.0,5,1
+baseline,heldout_3.txt,number,What was the median event duration in the air traffic control data before and after the transformations?,1.0,5,1
+baseline,heldout_3.txt,comparison,How does BEHAVE's clustering differ from VISID's?,0.5,5,2
+baseline,heldout_3.txt,comparison,How does reVISID's similarity measure differ from the one in VISID?,0.5,5,2
+baseline,heldout_3.txt,method,What does the Holistic View in VISID show?,1.0,5,1
+baseline,heldout_3.txt,method,What do the triangle glyphs in reVISID's Cluster Pane represent?,1.0,5,1
+baseline,heldout_3.txt,method,What is the difference between BEHAVE's sequential and durational modes?,1.0,5,1
+baseline,heldout_3.txt,false premise,Why did VISID use process mining to describe its clusters?,0.0,5,1

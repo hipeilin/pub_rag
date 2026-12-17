@@ -38,7 +38,7 @@ Sources:
 1. Extracts text from the PDFs with PyMuPDF and cleans it: removes page furniture, the copyright notice, author footnotes and reference lists, and repairs words hyphenated across line breaks (keeping real hyphens such as "eye-tracking").
 2. Detects section headings for both IEEE templates and splits each section into overlapping chunks of about 220 words.
 3. Tags every chunk with its paper's system name (VISID, reVISID, BEHAVE), so search can tell papers about similar systems apart.
-4. Adds two author-checked cards per paper (`papers/cards.json`): a summary card and a short key-facts card with the main numbers.
+4. Adds two summary cards per paper, written from the papers (`papers/cards.json`): a summary card and a short key-facts card with the main numbers.
 5. Adds a one-sentence generated context to each chunk (`contextualize.py`, see below).
 6. Embeds everything with [BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5).
 
@@ -50,14 +50,14 @@ Claude Haiku reads each paper and writes one sentence per chunk saying what the 
 
 - **Hybrid search:** embedding similarity and BM25 keyword search, merged with reciprocal rank fusion.
 - **Routing by name:** questions that name a system or an alias (e.g. "air traffic control", "Tracing Carbon") search that paper on its own. Comparison questions first take passages in which one paper mentions the other.
-- **Per-paper search for broad questions** ("which of the papers...", "the other papers"): each relevant paper contributes its best passages, after a relative relevance check.
+- **Per-paper search for broad questions** ("which of the papers...", "the other papers", and general questions such as "these tools" or "this research"): each relevant paper contributes its best passages, after a relative relevance check.
 - **Overview cap:** at most two passages from abstracts, introductions, related work and conclusions, so detail passages aren't crowded out.
 - **Per-paper limit:** at most three passages from a paper the question doesn't name.
 - **Off-topic threshold:** questions with no passage above a similarity of 0.55, and no reference to the papers, are answered without calling the API.
 
 **Generation**
 
-Claude Haiku (`claude-haiku-5-5`) answers from the retrieved passages only, cites each claim, refers to papers by name, and says "the retrieved passages don't mention X" instead of claiming a paper lacks something.
+Claude Haiku (`claude-haiku-5-5`) answers from the retrieved passages only, cites each claim, refers to papers by name, and says "the retrieved passages don't mention X" instead of claiming a paper lacks something. The system prompt lists the four papers with a one-line plain description each, asks for plain language (abbreviations spelled out, technical terms briefly explained) so that readers outside the field can follow, and declines questions about the authors themselves, such as their skills or suitability for a job. Haiku thinks before answering (adaptive thinking, on by default); the thinking is not shown but counts toward the output limit of 4,000 tokens.
 
 ## Quick start
 
@@ -80,7 +80,7 @@ The [demo page](https://hipeilin.github.io/pub_rag/) answers questions with the 
 
 - The page (`docs/`, served by GitHub Pages) sends only the question to a Cloudflare Worker (`demo/worker/`).
 - The Worker embeds the question with the same bge-small model on Cloudflare Workers AI, runs the retrieval ported from `ask.py` to JavaScript, and asks Claude Haiku with the same system prompt and settings. Off-topic questions are answered without calling Claude.
-- **Same passages as `ask.py`:** a parity test runs 79 questions (the 64 distinct evaluation questions plus 15 edge cases) through both implementations, with the default settings and every ablation setup. All 553 retrievals return identical passages. The Workers AI embeddings match the local model's (cosine similarity above 0.99999) and give the same passages for every evaluation question.
+- **Same passages as `ask.py`:** a parity test runs 91 questions (the 76 distinct evaluation questions plus 15 edge cases) through both implementations, with the default settings and every ablation setup. All 637 retrievals return identical passages. The Workers AI embeddings match the local model's (cosine similarity above 0.99999) and gave the same passages for all 64 evaluation questions measured (the everyday set was added later and hasn't been measured on Workers AI).
 - **Safeguards:** requests are accepted only from the demo page; questions are limited to 300 characters; each visitor can ask 5 questions per minute and 30 per day, with a total cap per day; the Worker has its own API key with a monthly spend limit. Questions and IP addresses are not stored.
 
 How it is built, tested and deployed: [demo/README.md](demo/README.md).
@@ -114,12 +114,13 @@ The full write-up, including every held-out question with its score and the list
 | `heldout_1.txt` | 12 | Held out, written after the first retrieval fixes |
 | `heldout_2.txt` | 6 | Held out, written after the per-paper search |
 | `heldout_3.txt` | 12 | Held out, written after the cards and contextual retrieval |
+| `everyday_questions.txt` | 12 | Plain-language questions from people who don't know the research (recruiters, coworkers), including two about the author rather than the papers |
 
 Each question has an expected answer and a category: facts, numbers, methods, comparisons, cross-paper questions, false premises ("Why did VISID use process mining?", when it doesn't), questions the papers don't cover, and off-topic questions. Most also have key phrases that the answer passage must contain.
 
 ### Methods
 
-- **Answer quality** (`compare_configs.py`): the baseline and the improved system answer the same questions, and each answer is scored 0–2 against the expected answer (2 = correct and complete, 1 = partly correct, 0 = wrong or missing), with a separate check for invented facts.
+- **Answer quality** (`compare_configs.py`): the baseline and the improved system answer the same questions, and each answer is scored 0–2 against the expected answer (2 = correct and complete, 1 = partly correct, 0 = wrong or missing), with a separate check for claims the passages don't support and a 0–2 readability score for readers outside the field. The scoring was done by Claude models, not by hand: each grader saw the answers shuffled under random labels, without knowing which setup wrote which, and every claim flagged as unsupported was then checked against what the answering model actually saw. The scores are saved per answer in `results/blind_scores_20261217.json`.
 - **Retrieval** (`eval_retrieval.py`): checks whether the retrieved passages contain the key phrases, with no API calls. It also runs an ablation: the full system with one component switched off at a time.
 
 The **baseline** is the first version of the system: embedding search only, 5 passages, none of the retrieval components above.
@@ -132,13 +133,14 @@ All results below come from the final system.
 
 | Question set | Questions | Baseline | Improved | Fully correct (baseline / improved) |
 |---|---|---|---|---|
-| Development set | 30 | 43 / 60 | 57 / 60 | 19 / 27 |
-| Held-out set 1 | 12 | 20 / 24 | 23 / 24 | 10 / 11 |
+| Development set | 30 | 46 / 60 | 59 / 60 | 19 / 29 |
+| Held-out set 1 | 12 | 21 / 24 | 23 / 24 | 10 / 11 |
 | Held-out set 2 | 6 | 10 / 12 | 10 / 12 | 4 / 4 |
-| Held-out set 3 | 12 | 15 / 24 | 23 / 24 | 5 / 11 |
-| **All held-out sets** | **30** | **45 / 60** | **56 / 60** | **19 / 26** |
+| Held-out set 3 | 12 | 16 / 24 | 22 / 24 | 5 / 10 |
+| **All held-out sets** | **30** | **47 / 60** | **55 / 60** | **19 / 25** |
+| Everyday questions | 12 | 14 / 24 | 21 / 24 | 4 / 9 |
 
-No invented facts were found in any of the 120 answers. Off-topic questions were rejected without an API call. The improved system costs about $0.0007 per question, the baseline about $0.0005.
+Readability of the improved answers rose from 1.2 to 1.7 (out of 2) after the plain-language rule was added, with accuracy unchanged on the development and held-out sets (114 / 120 before, 114 / 120 after). In the improved system's 72 answers, checking every flagged claim against the passages found three problems: one wording error ("fell" for an increase, with the right numbers), one misattribution (a need for scaffolding credited to reVISID's approach rather than the exhibit), and one correct detail from outside the passages ("PM4Py, a Python toolkit"). Off-topic questions were rejected without an API call. The improved system costs about $0.0008 per question, the baseline about $0.0006.
 
 **Retrieval ablation** (54 questions with key phrases, from all four sets)
 
@@ -152,7 +154,7 @@ No invented facts were found in any of the 120 answers. Off-topic questions were
 | without per-paper limit | 0.875 | 42 |
 | Baseline | 0.637 | 30 |
 
-BM25 and routing by name contribute most. The per-paper limit changes nothing on these questions, but it is kept as a safeguard for cross-paper questions phrased without the word "papers", which the question sets don't cover.
+BM25 and routing by name contribute most. The per-paper limit changes nothing on these questions, but it is kept as a safeguard for cross-paper questions phrased in ways the broad-question detection doesn't catch. (The everyday set has no key phrases, so it isn't part of this test.)
 
 **Embedding model.** Replacing bge-small with bge-base improved embedding-only search (0.618 to 0.721) but not the hybrid system (0.795 vs 0.779), because BM25 already catches the exact terms the larger model adds. bge-small was kept: it is about three times smaller and faster. (Measured on an earlier version, before the cards and contexts.)
 
@@ -161,13 +163,15 @@ BM25 and routing by name contribute most. The per-paper limit changes nothing on
 - **Retrieval mattered more than the model.** Nearly every failure in testing traced back to which passages were retrieved, not to how Haiku answered. In an early comparison on seven questions, made with a script that is no longer part of the project, Haiku answered as accurately as Sonnet at about a twentieth of the cost.
 - **Tagging chunks with their system name** fixed questions that plain embeddings got wrong, because "VISID" and "reVISID" look almost identical to an embedding model.
 - **Key-phrase recall understates answer quality.** Several questions scored low in the retrieval test but were answered correctly from other passages that said the same thing.
+- **People outside the field ask differently.** Plain-language questions ("What did the air traffic control project find?", "What were the main limitations of this work?") don't use the system names and rarely say "papers", so they missed the per-paper search and often drew on only two or three papers. Treating "these tools" and "this research" as broad questions, listing the papers in the prompt, and asking for plain language raised the everyday set from 19 to 21 of 24 and made the answers much easier to read.
 - **RAG surfaced errors in the papers themselves.** Inconsistent answers led to several contradictions in the published papers (a reversed similarity scale, wrong years, a wrong aircraft ID), which were corrected in the preprints.
 
 ## Limitations
 
 - **Broad questions needing one specific fact from every paper** are sometimes answered partially, when a paper's relevant passage isn't among its top three, or when a paper falls just below the per-paper relevance check. In the final run, "How does reVISID's dataset differ from the datasets used in the other papers?" covered only two of the four papers for this reason.
 - **Count questions** depend on the key-facts cards; a number that only appears deep in a passage about something else can still be missed.
-- **The evaluation is small and was scored by the author.** The held-out sets total 30 questions, and the cards were written by the same person who wrote the questions.
+- **The evaluation is small and was scored by models, not people.** The held-out sets total 30 questions, and each setup was run once. Claude models graded Claude Haiku's answers, blind to the setup, so the scores may share the answering model's blind spots. The everyday set's expected answers have not yet been checked by the author.
+- **Plain-language definitions can go beyond the passages.** To explain technical terms, Haiku sometimes adds a short general definition (for example, what complete-linkage clustering does) that the retrieved passages don't contain. Those checked were correct, but they have no citation.
 - **The collection is small.** Four papers (about 60,000 tokens) would fit into a single prompt. RAG is used here because it gives cited passages, costs less per question, and the same design scales to much larger collections.
 
 ## Possible next steps
@@ -178,7 +182,7 @@ BM25 and routing by name contribute most. The per-paper limit changes nothing on
 
 ## Costs
 
-Building the index and all retrieval are free and run locally. Answering costs about $0.0007 per question with Claude Haiku. Generating the chunk contexts is a one-time cost of well under a dollar for all four papers. The demo runs on Cloudflare's free plan; its only cost is the same Haiku cost per question.
+Building the index and all retrieval are free and run locally. Answering costs about $0.0008 per question with Claude Haiku; most of the output tokens are Haiku's hidden thinking. Generating the chunk contexts is a one-time cost of well under a dollar for all four papers. The demo runs on Cloudflare's free plan; its only cost is the same Haiku cost per question.
 
 ## Author
 

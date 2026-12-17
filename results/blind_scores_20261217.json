@@ -1,0 +1,4250 @@
+[
+ {
+  "qid": "dev-q01",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "human-in-the-loop"
+  ],
+  "unsupported": [],
+  "note": "Correctly gives 14 air traffic controllers in a human-in-the-loop simulation.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q01",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "human-in-the-loop"
+  ],
+  "unsupported": [],
+  "note": "Correctly gives 14 air traffic controllers in a human-in-the-loop simulation.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q01",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly gives 14 air traffic controllers and briefly explains the simulation setup.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q01",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "human-in-the-loop"
+  ],
+  "unsupported": [],
+  "note": "Correctly gives 14 air traffic controllers in a human-in-the-loop simulation.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q02",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Gives all five weights (look 1, menu 2, command 3, clearance 4, unknown 0) correctly.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q02",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Gives all five weights correctly and correctly separates the duration-based composite weight.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q02",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Gives all five weights correctly.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q02",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Gives all five weights correctly; the closing remark about Figure 3 is muddled but not wrong.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q03",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "look waypoint event",
+   "sliding time window",
+   "event weight graph"
+  ],
+  "unsupported": [],
+  "note": "Gives the formula w_e = w_et + w_et*d_e with correct definitions and worked example.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q03",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "look waypoint event"
+  ],
+  "unsupported": [],
+  "note": "Gives the correct formula, definitions and worked example.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q03",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "look waypoint event",
+   "sliding time window",
+   "event weight graph"
+  ],
+  "unsupported": [],
+  "note": "Gives the correct formula, definitions and worked example.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q03",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "look waypoint event"
+  ],
+  "unsupported": [],
+  "note": "Gives the correct formula, definitions and worked example.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q04",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly gives 20% to 36% and explains what unknown events are.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q04",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly gives 20% to 36% and explains what unknown events are.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q04",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly gives 20% to 36% and explains what unknown events are.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q04",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly gives 20% to 36% and explains what unknown events are.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q05",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "ms"
+  ],
+  "unsupported": [],
+  "note": "Correctly gives about 3834 events before and 1150 after, with supported duration details.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q05",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly gives about 3834 events before and 1150 after.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q05",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly gives about 3834 events before and 1150 after (somewhat repetitive).",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q05",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly gives about 3834 events before and 1150 after.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q06",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Gives 14 main-study participants with demographics and the 7-person pilot.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q06",
+  "label": "B",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Gives 14 but does not identify it as the main study or mention the 7-person pilot.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q06",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Gives 14 main-study participants with demographics and the 7-person pilot.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q06",
+  "label": "D",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "don't say how the 14 were split between the initial data collection and the second one",
+    "kind": "loose"
+   }
+  ],
+  "note": "Gives 14 but misses the main/pilot distinction and implies the 14 may span both data collections.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q07",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly names the cascading strategy and describes it.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q07",
+  "label": "B",
+  "correct": 0,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "participants mainly compared options in pairs",
+    "kind": "loose"
+   }
+  ],
+  "note": "Does not name the cascading strategy and presents a pairwise-comparison description as the main strategy.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q07",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "infopanels",
+   "substrategy"
+  ],
+  "unsupported": [],
+  "note": "Correctly names the cascading strategy and describes it.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q07",
+  "label": "D",
+  "correct": 0,
+  "readability": 1,
+  "jargon": [
+   "infopanels",
+   "Bloom's taxonomy",
+   "Apply/Using levels"
+  ],
+  "unsupported": [],
+  "note": "Says the passages don't name the strategy and offers a hedged pairwise-comparison guess instead of cascading.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q08",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly explains extending each interaction until the next to make sequences continuous.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q08",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly explains extending each interaction until the next to make sequences continuous.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q08",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "DTW",
+   "attribute-change interaction events",
+   "set contextual values"
+  ],
+  "unsupported": [],
+  "note": "Correctly explains extending each interaction until the next to make sequences continuous.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q08",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "DTW"
+  ],
+  "unsupported": [],
+  "note": "Correctly explains extending each interaction until the next to make sequences continuous.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q09",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "Ward's linkage",
+   "hierarchical clustering",
+   "dendrogram",
+   "clustergram",
+   "heatmap",
+   "DTW alignment (not explained)"
+  ],
+  "unsupported": [
+   {
+    "claim": "The follow-up system reVISID is described as using hierarchical clustering with guided partitioning and merging",
+    "kind": "loose"
+   }
+  ],
+  "note": "Correctly gives Ward's-linkage hierarchical clustering on the DTW dissimilarity matrix shown as a clustergram.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q09",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "hierarchical clustering",
+   "heatmap"
+  ],
+  "unsupported": [],
+  "note": "Correct and complete: DTW matrix, Ward's linkage hierarchical clustering, clustergram.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q09",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "heatmap",
+   "baseline participant"
+  ],
+  "unsupported": [],
+  "note": "Correct and complete with clear steps, all claims supported.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q09",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "Ward's linkage",
+   "DTW (not explained)",
+   "dendrogram",
+   "clustergram",
+   "heatmap",
+   "hierarchical clustering"
+  ],
+  "unsupported": [],
+  "note": "Correct and complete: Ward's linkage on DTW-based matrix, shown as clustergram.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q10",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "warping path",
+   "lagged or loosely coupled"
+  ],
+  "unsupported": [],
+  "note": "Correctly names independent DTW and the reason (no simultaneous interface use and filter changes).",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q10",
+  "label": "B",
+  "correct": 0,
+  "readability": 1,
+  "jargon": [
+   "dynamic time warping (DTW) not explained"
+  ],
+  "unsupported": [],
+  "note": "Says the variant is not in its passages, so the answer was not found.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q10",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "DTW (not explained)",
+   "univariate event-type series",
+   "warping path",
+   "SiN"
+  ],
+  "unsupported": [],
+  "note": "Correctly names DTW_I and gives the paper's reason.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q10",
+  "label": "D",
+  "correct": 0,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Says the variant is not in its passages, so the answer was not found.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q11",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "complete-linkage",
+   "agglomerative hierarchical clustering",
+   "Ward's linkage"
+  ],
+  "unsupported": [
+   {
+    "claim": "VISID, a different system from the same research group",
+    "kind": "loose"
+   }
+  ],
+  "note": "Correctly says complete linkage and distinguishes VISID's Ward's linkage.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q11",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "complete-linkage clustering"
+  ],
+  "unsupported": [],
+  "note": "Correctly says complete-linkage.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q11",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly says complete-linkage and explains the term.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q11",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "complete-linkage",
+   "Ward's linkage",
+   "divisive clustering"
+  ],
+  "unsupported": [
+   {
+    "claim": "a comparison with other strategies, such as divisive clustering, is planned as future work",
+    "kind": "loose"
+   }
+  ],
+  "note": "Correctly names complete-linkage agglomerative clustering, though it oddly says the linkage rule isn't spelled out.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q12",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "infopanel"
+  ],
+  "unsupported": [],
+  "note": "Lists all four event types correctly.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q12",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Lists all four event types correctly with plain glosses.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q12",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "SiN",
+   "infopanel"
+  ],
+  "unsupported": [],
+  "note": "Lists all four event types correctly.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q12",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Lists all four event types correctly with plain glosses.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q13",
+  "label": "A",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "Process model extraction builds a flowchart-like model of typical action sequences ... conformance checking tests how well that model fits the individual sequences",
+    "kind": "loose"
+   }
+  ],
+  "note": "Names conformance checking but misses directly-follows graphs and PM4Py.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q13",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "conformance checking, which tests how well individual sequences match a process model",
+    "kind": "loose"
+   }
+  ],
+  "note": "Names DFGs built with PM4Py and conformance checking; lacks only the alignment/fitness detail.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q13",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "DFG (expanded, not explained)",
+   "event log",
+   "temporal interpolation",
+   "PM4Py",
+   "conformance checking"
+  ],
+  "unsupported": [],
+  "note": "Names DFGs via PM4Py and conformance checking; lacks only the alignment/fitness detail.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q13",
+  "label": "D",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "process model extraction",
+   "conformance checking",
+   "cluster characterization"
+  ],
+  "unsupported": [],
+  "note": "Names conformance checking but misses directly-follows graphs and PM4Py.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q14",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "SiN",
+   "in-the-wild",
+   "structured sequences"
+  ],
+  "unsupported": [],
+  "note": "Gives 117 in-the-wild sessions and the 217-session mixed dataset.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q14",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "SiN",
+   "in-the-wild",
+   "structured sequences"
+  ],
+  "unsupported": [],
+  "note": "Gives 117 in-the-wild sessions and the 217-session mixed dataset.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q14",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Gives 117 in-the-wild sessions and the 217-session mixed dataset.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q14",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "SiN (Sweden in Numbers)",
+    "kind": "invented"
+   }
+  ],
+  "note": "Gives 117 in-the-wild sessions and the 217-session mixed dataset.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q15",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly gives 97 pupils.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q15",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly gives 97 pupils using Tracing Carbon.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q15",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly gives 97 pupils.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q15",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly gives 97 pupils.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q16",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "15 s window derived from mean active-segment duration (14.285 s) with 4 s gap split; complete.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q16",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "W"
+  ],
+  "unsupported": [],
+  "note": "15 s window derived from mean active-segment duration with 4 s gap split; complete.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q16",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "W"
+  ],
+  "unsupported": [],
+  "note": "15 s window derived from mean active-segment duration with 4 s gap split; complete.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q16",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "15 s window derived from mean active-segment duration with 4 s gap split; complete.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q17",
+  "label": "A",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "domain-informed mapping",
+   "saturation",
+   "same-start/same-end/tracing not explained"
+  ],
+  "unsupported": [],
+  "note": "Says the full list is missing but correctly names four of the five events (tracing, mini-cycle, same-start, same-end); within-category absent.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q17",
+  "label": "B",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "ST",
+   "hue",
+   "saturation",
+   "behavioral descriptors"
+  ],
+  "unsupported": [
+   {
+    "claim": "six behavioral descriptors ... which are not the same as events",
+    "kind": "loose"
+   }
+  ],
+  "note": "Says the full list is missing but correctly names four of the five events; within-category absent.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q17",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "ST",
+   "mini-cycle",
+   "same-start",
+   "same-end",
+   "within-category"
+  ],
+  "unsupported": [],
+  "note": "Lists all five events correctly and separates sparsity and correctness.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q17",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "reservoirs"
+  ],
+  "unsupported": [],
+  "note": "Lists and explains all five events correctly and separates the two extra measures.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q18",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "elbow-method",
+   "prototype-distance space"
+  ],
+  "unsupported": [],
+  "note": "k-prototypes, reducing to k-means, plus the elbow helper: complete.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q18",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "k-prototypes",
+   "k-means",
+   "elbow-method"
+  ],
+  "unsupported": [],
+  "note": "k-prototypes, reducing to k-means, plus the elbow helper: complete.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q18",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "elbow-method"
+  ],
+  "unsupported": [],
+  "note": "k-prototypes, reducing to k-means, plus the elbow helper: complete.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q18",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "k-prototypes",
+   "k-means",
+   "elbow-method"
+  ],
+  "unsupported": [],
+  "note": "k-prototypes, reducing to k-means, plus the elbow helper: complete.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q19",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "same-start"
+  ],
+  "unsupported": [
+   {
+    "claim": "a strategy of repeatedly returning to the same end point in the carbon cycle",
+    "kind": "invented"
+   }
+  ],
+  "note": "C0 highest (same-end), C1 lowest: correct and complete.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q19",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "same-start",
+   "same-end (only vaguely explained)"
+  ],
+  "unsupported": [],
+  "note": "C0 highest (same-end), C1 lowest: correct and complete.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q19",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "same-end",
+   "same-start"
+  ],
+  "unsupported": [],
+  "note": "C0 highest (same-end), C1 lowest: correct and complete.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q19",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "same-end",
+   "same-start"
+  ],
+  "unsupported": [],
+  "note": "C0 highest (same-end), C1 lowest: correct and complete.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q20",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "hierarchical clustering",
+   "process mining",
+   "process arc diagrams",
+   "Dynamic Time Warping"
+  ],
+  "unsupported": [
+   {
+    "claim": "It uses hierarchical clustering and process mining",
+    "kind": "loose"
+   }
+  ],
+  "note": "Gives the core difference (controlled vs in-the-wild data) plus clustering and process mining; omits reVISID's tailored DTW.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q20",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "process arc diagrams"
+  ],
+  "unsupported": [
+   {
+    "claim": "reVISID is built on hierarchical clustering ... and process mining ... and it lets analysts refine clusters through a dendrogram",
+    "kind": "loose"
+   }
+  ],
+  "note": "Gives the core difference (structured experiment vs in-the-wild data) plus clustering and process mining; omits the tailored DTW.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q20",
+  "label": "C",
+  "correct": 0,
+  "readability": 1,
+  "jargon": [
+   "T6 and T7",
+   "multi-level, multi-granular",
+   "event sequence data"
+  ],
+  "unsupported": [
+   {
+    "claim": "VISID comes from the paper on revealing interaction dynamics",
+    "kind": "loose"
+   },
+   {
+    "claim": "reVISID comes from the paper on extracting interaction patterns with hierarchical clustering and process mining",
+    "kind": "invented"
+   }
+  ],
+  "note": "Doesn't state any of the actual differences (data scope, clustering, process mining, DTW).",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q20",
+  "label": "D",
+  "correct": 0,
+  "readability": 1,
+  "jargon": [
+   "visual analytics prototype",
+   "design requirements and analytical tasks"
+  ],
+  "unsupported": [
+   {
+    "claim": "It was developed through two workshops and analysis with domain experts",
+    "kind": "loose"
+   }
+  ],
+  "note": "Says the differences aren't given and states none of the expected ones.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q21",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "DTWI",
+   "univariate time series",
+   "cost value"
+  ],
+  "unsupported": [],
+  "note": "Correctly names VISID and reVISID and excludes the ATC paper; leaves BEHAVE open rather than naming its Euclidean distance.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q21",
+  "label": "B",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "elastic measure",
+   "dependent and independent DTW",
+   "multi-dimensional interaction logs"
+  ],
+  "unsupported": [],
+  "note": "Confirms VISID only; can't confirm reVISID uses DTW, and says nothing definite on the other two.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q21",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "independent-variable form"
+  ],
+  "unsupported": [],
+  "note": "Correctly names VISID and reVISID and excludes the ATC paper; leaves BEHAVE open.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q21",
+  "label": "D",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "elastic measure",
+   "dependent and independent DTW",
+   "pattern-growth mining"
+  ],
+  "unsupported": [
+   {
+    "claim": "air traffic control paper (Interactive Transformations and Visual Assessment of Noisy Event Sequences)",
+    "kind": "invented"
+   }
+  ],
+  "note": "Confirms VISID only; doesn't confirm reVISID uses DTW.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q22",
+  "label": "A",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "linkage distance",
+   "Ward's linkage",
+   "ST-related events",
+   "prototype-distance space",
+   "bisecting k-means"
+  ],
+  "unsupported": [
+   {
+    "claim": "BEHAVE groups pupils into cohorts (C0-C3, in Fig. 4) by clustering on ST-related events",
+    "kind": "loose"
+   },
+   {
+    "claim": "BEHAVE groups pupils into cohorts through an interactive, co-designed process",
+    "kind": "loose"
+   },
+   {
+    "claim": "The air traffic control paper does not use clustering in its own method",
+    "kind": "loose"
+   }
+  ],
+  "note": "Right for VISID (Ward's), reVISID (hierarchical) and ATC (none), but doesn't name BEHAVE's k-prototypes or reVISID's complete linkage.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q22",
+  "label": "B",
+  "correct": 1,
+  "readability": 0,
+  "jargon": [
+   "complete-linkage agglomerative hierarchical clustering",
+   "granularities",
+   "linkage distance",
+   "elbow-like rule",
+   "divisive methods",
+   "bisecting k-means"
+  ],
+  "unsupported": [
+   {
+    "claim": "reVISID (Visual Extraction of Interaction Patterns Guided by Hierarchical Clustering and Process Mining)",
+    "kind": "invented"
+   }
+  ],
+  "note": "Covers reVISID correctly (complete linkage) but can't compare with the other three papers.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q22",
+  "label": "C",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "complete-linkage",
+   "linkage distance",
+   "elbow-style rule",
+   "bisecting k-means"
+  ],
+  "unsupported": [],
+  "note": "Covers reVISID correctly (complete linkage) but can't compare with the other three papers.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q22",
+  "label": "D",
+  "correct": 1,
+  "readability": 0,
+  "jargon": [
+   "hierarchical clustering",
+   "linkage-distance gap",
+   "elbow criterion",
+   "process mining",
+   "bisecting k-means",
+   "DTW",
+   "dissimilarity matrix",
+   "clustergram",
+   "Ward's linkage",
+   "regular-expression"
+  ],
+  "unsupported": [
+   {
+    "claim": "BEHAVE forms cohorts (C0-C3) through a co-design process",
+    "kind": "loose"
+   },
+   {
+    "claim": "air traffic control paper (titled \"Interactive Transformations and Visual Assessment of Noisy Event Sequences\")",
+    "kind": "invented"
+   },
+   {
+    "claim": "It instead relies on regular-expression and rule-based pattern matching",
+    "kind": "loose"
+   }
+  ],
+  "note": "Right for VISID (Ward's), reVISID (hierarchical) and ATC (none), but doesn't name BEHAVE's k-prototypes or reVISID's complete linkage.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q23",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "STH model",
+   "Systemic Structures",
+   "Mental Models",
+   "ST reasoning modes"
+  ],
+  "unsupported": [],
+  "note": "Covers Bloom's (VISID, reVISID), the SI model (reVISID), and the ST hierarchy and Kim's iceberg (BEHAVE).",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q23",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "General structured frameworks ... which BEHAVE says underpin its theory-informed analytics",
+    "kind": "loose"
+   }
+  ],
+  "note": "Covers all expected theories and attributes each to the right paper.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q23",
+  "label": "C",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "non-linearity",
+   "emergence",
+   "ST reasoning levels"
+  ],
+  "unsupported": [],
+  "note": "Covers BEHAVE's ST/iceberg and reVISID's Bloom's and SI model, but misses VISID's use of Bloom's taxonomy.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q23",
+  "label": "D",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [
+   "non-linearity"
+  ],
+  "unsupported": [
+   {
+    "claim": "BEHAVE also builds on structured frameworks from education, psychology, and cognitive science",
+    "kind": "loose"
+   }
+  ],
+  "note": "Covers BEHAVE's ST/iceberg and reVISID's theories but says VISID isn't covered, so misses VISID's Bloom's taxonomy.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q24",
+  "label": "A",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "visual analytics prototype",
+   "T6 and T7",
+   "clustergrams"
+  ],
+  "unsupported": [
+   {
+    "claim": "from *Revealing Interaction Dynamics: Multi-Level Visual Exploration of User Strategies with an Interactive Digital Environment*",
+    "kind": "invented"
+   }
+  ],
+  "note": "Describes VISID accurately but makes no comparison with the other papers.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q24",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "dynamic time warping",
+   "process mining",
+   "conformance checking",
+   "motif discovery"
+  ],
+  "unsupported": [
+   {
+    "claim": "Where VISID focuses on exploration, reVISID adds hierarchical clustering with dynamic time warping",
+    "kind": "loose"
+   }
+  ],
+  "note": "Covers VISID and compares it with reVISID, BEHAVE and the ATC paper.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q24",
+  "label": "C",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "demonstrated on the Sweden in Numbers exhibit",
+    "kind": "invented"
+   }
+  ],
+  "note": "Describes VISID accurately but makes no comparison with the other papers.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q24",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "The passages give 14 VISID participants for reVISID, while VISID's pilot is described with seven participants ... The passages don't explain this difference.",
+    "kind": "loose"
+   }
+  ],
+  "note": "Covers VISID and gives a clear comparison with all three other papers.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q25",
+  "label": "A",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "complete-linkage clustering",
+   "SEQUENCE VIEW",
+   "motifs",
+   "cohorts",
+   "sequential and durational views"
+  ],
+  "unsupported": [
+   {
+    "claim": "The title also names process mining as a guiding method [1]",
+    "kind": "invented"
+   }
+  ],
+  "note": "Gets reVISID's hierarchical clustering and BEHAVE's motif focus but misses process mining's role and BEHAVE's multidimensional time series / consensus motifs.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q25",
+  "label": "B",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [
+   "cohorts",
+   "SEQUENCE VIEW"
+  ],
+  "unsupported": [
+   {
+    "claim": "though the paper's title names it [1]",
+    "kind": "invented"
+   },
+   {
+    "claim": "motifs, which are recurring short sequences of actions",
+    "kind": "loose"
+   }
+  ],
+  "note": "Correctly contrasts hierarchical clustering with motifs but lacks process mining's role and BEHAVE's multidimensional time series / consensus motifs.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q25",
+  "label": "C",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "ST-related events",
+   "motif",
+   "cross-sequence support",
+   "process mining",
+   "arc diagrams",
+   "process models"
+  ],
+  "unsupported": [],
+  "note": "Gets motif discovery vs hierarchical clustering plus process mining, but omits the multidimensional time series and cross-pupil consensus motifs.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q25",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "ST means systems thinking, the ability to understand how parts of a system interact",
+    "kind": "invented"
+   },
+   {
+    "claim": "Because it describes transitions, reVISID's descriptions depend on the order of actions, which is different from BEHAVE's order-insensitive motifs",
+    "kind": "loose"
+   }
+  ],
+  "note": "Covers motifs over multidimensional interaction data repeating across pupils versus hierarchical clustering of sessions described by process models.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q26",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "agglomerative",
+   "clustergram",
+   "divisive methods"
+  ],
+  "unsupported": [
+   {
+    "claim": "merging the groups whose furthest members are closest",
+    "kind": "loose"
+   }
+  ],
+  "note": "Corrects the premise: reVISID uses complete linkage, Ward's linkage is VISID.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q26",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "complete-linkage agglomerative hierarchical clustering",
+   "DTW",
+   "dissimilarity matrix",
+   "clustergram"
+  ],
+  "unsupported": [],
+  "note": "Corrects the premise: reVISID uses complete linkage, Ward's linkage is VISID.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q26",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "complete-linkage agglomerative hierarchical clustering",
+   "DTW",
+   "clustergram",
+   "granularity"
+  ],
+  "unsupported": [],
+  "note": "Corrects the premise: reVISID uses complete linkage, Ward's linkage is VISID.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q26",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "complete-linkage agglomerative hierarchical clustering",
+   "DTW",
+   "dissimilarity matrix",
+   "clustergram"
+  ],
+  "unsupported": [],
+  "note": "Corrects the premise: reVISID uses complete linkage, Ward's linkage is VISID.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q27",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "multidimensional series",
+   "motif investigation",
+   "motif discovery"
+  ],
+  "unsupported": [],
+  "note": "Says no neural network is mentioned and describes the clustering/motif pipeline instead.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q27",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "sliding-window multidimensional time series",
+   "consensus and multidimensional motif discovery",
+   "match threshold"
+  ],
+  "unsupported": [],
+  "note": "Correctly rejects the neural-network premise and describes motif discovery.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q27",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "motif discovery",
+   "multidimensional time series",
+   "match-distance threshold",
+   "merge tolerance"
+  ],
+  "unsupported": [],
+  "note": "Correctly says no neural network is mentioned and describes motif discovery.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q27",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "cohorts",
+   "motif discovery",
+   "multidimensional series",
+   "sliding window"
+  ],
+  "unsupported": [],
+  "note": "Correctly says no neural network is mentioned and describes clustering and motif discovery.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q28",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "ground truth",
+   "expert triangulation"
+  ],
+  "unsupported": [],
+  "note": "Correctly says no benchmark accuracy is reported and explains the qualitative expert evaluation.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q28",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "ground truth"
+  ],
+  "unsupported": [],
+  "note": "Correctly says no benchmark accuracy is reported and that benchmark performance is out of scope.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q28",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "insight-oriented qualitative evaluation",
+   "motif-discovery features"
+  ],
+  "unsupported": [],
+  "note": "Correctly says no benchmark accuracy is reported and that benchmark performance is out of scope.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q28",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly says no benchmark accuracy is reported and explains the qualitative expert evaluation.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q29",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "SiN"
+  ],
+  "unsupported": [],
+  "note": "Correctly says the language is not covered.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q29",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly says the language is not covered.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q29",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly says the language is not covered.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q29",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly says the language is not covered.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q30",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Declines the off-topic recipe question without inventing anything.",
+  "setup": "old-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q30",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Fixed decline for an off-topic question.",
+  "setup": "new-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q30",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Declines the off-topic recipe question without inventing anything.",
+  "setup": "new-baseline",
+  "set": "dev"
+ },
+ {
+  "qid": "dev-q30",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Fixed decline for an off-topic question.",
+  "setup": "old-improved",
+  "set": "dev"
+ },
+ {
+  "qid": "heldout_1-q01",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "ATCO",
+   "look events"
+  ],
+  "unsupported": [],
+  "note": "Gives 100 ms, replacement with unknown, and the 100-275 ms fixation basis.",
+  "setup": "old-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q01",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "look events",
+   "non-pattern events",
+   "matched pattern"
+  ],
+  "unsupported": [],
+  "note": "Gives 100 ms and treatment as unknown; omits the fixation-research basis but gives a perception rationale.",
+  "setup": "new-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q01",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "look events",
+   "non-pattern events",
+   "pattern-matching"
+  ],
+  "unsupported": [],
+  "note": "Gives 100 ms and treatment as unknown; omits the fixation-research basis but gives a perception rationale.",
+  "setup": "old-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q01",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "look event"
+  ],
+  "unsupported": [],
+  "note": "Gives 100 ms, replacement with unknown, and the 100-275 ms fixation basis.",
+  "setup": "new-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q02",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "interrupting event",
+   "Pattern Match & Selection Table",
+   "simplification"
+  ],
+  "unsupported": [],
+  "note": "Describes the descending-frequency bar chart and its filtering of the Pattern Match & Selection Table.",
+  "setup": "old-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q02",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "Pattern Match & Selection Table"
+  ],
+  "unsupported": [],
+  "note": "Describes the descending-frequency bar chart and its filtering of the Pattern Match & Selection Table.",
+  "setup": "new-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q02",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "interrupting event",
+   "Pattern Match & Selection Table"
+  ],
+  "unsupported": [],
+  "note": "Describes the descending-frequency bar chart and its filtering of the Pattern Match & Selection Table.",
+  "setup": "new-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q02",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "interrupting event",
+   "Pattern Match & Selection Table",
+   "simplify"
+  ],
+  "unsupported": [],
+  "note": "Describes the descending-frequency bar chart and its filtering of the Pattern Match & Selection Table.",
+  "setup": "old-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q03",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Gives 12 workshops over 12 months, which answers both parts asked; omits the per-workshop length of two to three hours.",
+  "setup": "old-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q03",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correct and complete: 12 workshops over 12 months, each two to three hours.",
+  "setup": "new-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q03",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Gives 12 workshops over 12 months, which answers both parts asked; omits the per-workshop length.",
+  "setup": "old-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q03",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correct and complete: 12 workshops over 12 months, each two to three hours.",
+  "setup": "new-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q04",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Names basic retrieval (one infopanel, read value) and the P1/P2 failure to activate Education first.",
+  "setup": "new-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q04",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correct strategy, Bloom's Identifying link, and the P1/P2 Education-category problem.",
+  "setup": "new-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q04",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "SiN",
+   "infopanel",
+   "Bloom's taxonomy",
+   "Cluster View"
+  ],
+  "unsupported": [],
+  "note": "Correct strategy and the P1/P2 outliers who missed activating Education.",
+  "setup": "old-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q04",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "SiN",
+   "infopanel",
+   "Cluster View"
+  ],
+  "unsupported": [],
+  "note": "Correct strategy and the P1/P2 outliers who missed activating Education.",
+  "setup": "old-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q05",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "PM4Py",
+   "alignment-based conformance checking",
+   "fitness score"
+  ],
+  "unsupported": [],
+  "note": "Correctly describes PM4Py alignment-based checking against the DFG, fitness scores and descending sort to find outliers.",
+  "setup": "new-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q05",
+  "label": "B",
+  "correct": 2,
+  "readability": 0,
+  "jargon": [
+   "DFG",
+   "PM4Py",
+   "alignment-based conformance checking",
+   "fitness score",
+   "direct-follow relations",
+   "Sequence View"
+  ],
+  "unsupported": [],
+  "note": "Correct: alignment-based PM4Py checking against the DFG, fitness score, sorted by descending score.",
+  "setup": "old-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q05",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "PM4Py library, a Python process-mining toolkit",
+    "kind": "invented"
+   },
+   {
+    "claim": "Alignment matches each sequence step by step against the model",
+    "kind": "loose"
+   }
+  ],
+  "note": "Correct method, fitness score and descending ranking for outliers.",
+  "setup": "new-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q05",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "directly-follows graph (DFG)",
+   "PM4Py",
+   "alignment-based conformance checking",
+   "fitness score"
+  ],
+  "unsupported": [],
+  "note": "Correct method, fitness score and descending ranking for outliers.",
+  "setup": "old-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q06",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "SiN"
+  ],
+  "unsupported": [],
+  "note": "Gives the Gender vs Year disparity and both hypotheses, including why the lack of interest matters.",
+  "setup": "old-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q06",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "SiN"
+  ],
+  "unsupported": [],
+  "note": "Gives the disparity and both hypotheses with the exhibit-goal significance.",
+  "setup": "old-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q06",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Gives the disparity and both hypotheses with the exhibit-goal significance.",
+  "setup": "new-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q06",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Gives the disparity and both hypotheses with the exhibit-goal significance.",
+  "setup": "new-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q07",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "motif discovery",
+   "descriptor vectors",
+   "noise robustness"
+  ],
+  "unsupported": [],
+  "note": "Correctly gives tau = 0.12.",
+  "setup": "new-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q07",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "motif discovery"
+  ],
+  "unsupported": [],
+  "note": "Correctly gives tau = 0.12.",
+  "setup": "new-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q07",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "motif discovery",
+   "Euclidean distance",
+   "descriptor vectors",
+   "task-related parameter"
+  ],
+  "unsupported": [],
+  "note": "Correctly gives tau = 0.12.",
+  "setup": "old-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q07",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "motif discovery",
+   "Euclidean distance",
+   "descriptor vectors",
+   "task-related parameter"
+  ],
+  "unsupported": [],
+  "note": "Correctly gives tau = 0.12.",
+  "setup": "old-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q08",
+  "label": "A",
+  "correct": 0,
+  "readability": 1,
+  "jargon": [
+   "SiN"
+  ],
+  "unsupported": [],
+  "note": "Its passages only covered reVISID, so it did not find VISID or BEHAVE; the answer wasn't found.",
+  "setup": "new-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q08",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "Tracing Carbon"
+  ],
+  "unsupported": [],
+  "note": "Correctly names VISID (12 over 12 months) and BEHAVE (12 over 13 months) and notes reVISID's two workshops.",
+  "setup": "old-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q08",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "Tracing Carbon"
+  ],
+  "unsupported": [],
+  "note": "Correctly names VISID and BEHAVE and notes reVISID's two workshops.",
+  "setup": "new-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q08",
+  "label": "D",
+  "correct": 0,
+  "readability": 1,
+  "jargon": [
+   "SiN",
+   "in-the-wild"
+  ],
+  "unsupported": [],
+  "note": "Its passages only covered reVISID, so it did not find VISID or BEHAVE; the answer wasn't found.",
+  "setup": "old-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q09",
+  "label": "A",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "ST",
+   "ground truth",
+   "unobservable construct",
+   "insight-oriented"
+  ],
+  "unsupported": [
+   {
+    "claim": "the experts were co-authors and designers of the tool",
+    "kind": "loose"
+   },
+   {
+    "claim": "think-aloud interviews",
+    "kind": "loose"
+   }
+  ],
+  "note": "Describes BEHAVE's qualitative expert validation well but says nothing about the other papers' evaluations.",
+  "setup": "old-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q09",
+  "label": "B",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "triangulation",
+   "process models",
+   "fitness and precision",
+   "insight-oriented"
+  ],
+  "unsupported": [
+   {
+    "claim": "reVISID's discussion instead describes conformance checking",
+    "kind": "loose"
+   }
+  ],
+  "note": "BEHAVE part is correct, but it misses VISID's 14-participant case study and the ATC usage example, and only touches reVISID's case studies.",
+  "setup": "new-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q09",
+  "label": "C",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [
+   "ground truth",
+   "think-aloud"
+  ],
+  "unsupported": [],
+  "note": "Describes BEHAVE's evaluation correctly but cannot compare with the other papers.",
+  "setup": "new-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q09",
+  "label": "D",
+  "correct": 1,
+  "readability": 0,
+  "jargon": [
+   "ST hierarchy levels",
+   "TC",
+   "conformance checking",
+   "process models",
+   "fitness and precision",
+   "triangulation",
+   "think-aloud"
+  ],
+  "unsupported": [
+   {
+    "claim": "The retrieved reVISID passages instead describe validation through conformance checking",
+    "kind": "loose"
+   },
+   {
+    "claim": "differs from the other two papers",
+    "kind": "loose"
+   }
+  ],
+  "note": "BEHAVE part is correct, but it frames reVISID's evaluation as conformance checking rather than its two case studies, and omits the ATC paper and VISID's 14-participant study.",
+  "setup": "old-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q10",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "Levenshtein edit distance",
+   "clustering",
+   "edit distance"
+  ],
+  "unsupported": [],
+  "note": "Corrects the premise and names the Levenshtein-based time-scaled weighted measure.",
+  "setup": "old-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q10",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Corrects the premise and names the Levenshtein-based tau measure.",
+  "setup": "new-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q10",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "Levenshtein edit distance",
+   "visual analytics",
+   "clustering"
+  ],
+  "unsupported": [],
+  "note": "Corrects the premise and names the Levenshtein-based tau measure.",
+  "setup": "old-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q10",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Corrects the premise and names the Levenshtein-based tau measure.",
+  "setup": "new-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q11",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly says the passages give no visitor counts and invents none.",
+  "setup": "old-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q11",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly says the passages give no visitor counts and invents none.",
+  "setup": "new-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q11",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly says the passages give no daily visitor figures and invents none.",
+  "setup": "new-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q11",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly says the passages give no visitor counts and invents none.",
+  "setup": "old-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q12",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Fixed off-topic decline, the correct behaviour.",
+  "setup": "old-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q12",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Fixed off-topic decline, the correct behaviour.",
+  "setup": "new-improved",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q12",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Declines to answer from the passages without inventing anything.",
+  "setup": "old-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_1-q12",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Declines to answer from the passages without inventing anything.",
+  "setup": "new-baseline",
+  "set": "heldout_1"
+ },
+ {
+  "qid": "heldout_2-q01",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "reVISID (\"Visual Extraction of Interaction Patterns Guided by Hierarchical Clustering and Process Mining\")",
+    "kind": "invented"
+   },
+   {
+    "claim": "VISID (\"Revealing Interaction Dynamics: Multi-Level Visual Exploration of User Strategies with an Interactive Digital Environment\")",
+    "kind": "invented"
+   }
+  ],
+  "note": "Correctly identifies VISID and reVISID as the two SiN papers; paper titles are not in its passages.",
+  "setup": "old-improved",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q01",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly identifies VISID and reVISID and notes the passages say nothing about ATC or BEHAVE.",
+  "setup": "new-improved",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q01",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "infopanel",
+   "interaction logs"
+  ],
+  "unsupported": [
+   {
+    "claim": "reVISID (\"Visual Extraction of Interaction Patterns Guided by Hierarchical Clustering and Process Mining\")",
+    "kind": "invented"
+   },
+   {
+    "claim": "VISID (\"Revealing Interaction Dynamics: Multi-Level Visual Exploration of User Strategies with an Interactive Digital Environment\")",
+    "kind": "invented"
+   }
+  ],
+  "note": "Correctly identifies VISID and reVISID; paper titles are not in its passages.",
+  "setup": "old-baseline",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q01",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "It compares how visitors solved tasks on the exhibit.",
+    "kind": "invented"
+   },
+   {
+    "claim": "It looks at how visitors used the exhibit freely, without set tasks.",
+    "kind": "invented"
+   }
+  ],
+  "note": "Correctly identifies VISID and reVISID, but adds task/free-use details its passages do not contain.",
+  "setup": "new-baseline",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q02",
+  "label": "A",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "scaffold exploration",
+   "log-file indicators"
+  ],
+  "unsupported": [
+   {
+    "claim": "systems thinking (a measure of how well pupils understand interconnected systems)",
+    "kind": "loose"
+   }
+  ],
+  "note": "BEHAVE future work is complete, but VISID and ATC are only partial (design implications/generalizability) and reVISID is missing.",
+  "setup": "new-improved",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q02",
+  "label": "B",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "SiN",
+   "exploranation",
+   "scaffolding",
+   "think-aloud protocols",
+   "multimodal data",
+   "systems thinking"
+  ],
+  "unsupported": [],
+  "note": "BEHAVE future work is complete, but VISID and ATC are only partial and reVISID is missing.",
+  "setup": "old-improved",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q02",
+  "label": "C",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "in-the-wild users (people using the exhibit freely, outside a lab)",
+    "kind": "loose"
+   }
+  ],
+  "note": "Gives genuine VISID directions (casual leisure, scalability) and honest framing for reVISID, but misses most expected future work for all four papers.",
+  "setup": "new-baseline",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q02",
+  "label": "D",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "SiN",
+   "in-the-wild",
+   "scaffolding strategies",
+   "exploranation"
+  ],
+  "unsupported": [],
+  "note": "Gives VISID directions (other exhibits, casual leisure, scalability) and honest reVISID framing, but misses most expected future work and the ATC and BEHAVE papers.",
+  "setup": "old-baseline",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q03",
+  "label": "A",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "\"In-the-wild\" means the data comes from visitors using the exhibit freely, not from set tasks.",
+    "kind": "loose"
+   }
+  ],
+  "note": "Describes reVISID's datasets accurately but makes no comparison with the other three papers' data.",
+  "setup": "new-baseline",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q03",
+  "label": "B",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "in-the-wild",
+   "structured sequences"
+  ],
+  "unsupported": [],
+  "note": "Correct on reVISID and VISID, but omits BEHAVE and ATC entirely without saying they are not covered.",
+  "setup": "old-improved",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q03",
+  "label": "C",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "SiN",
+   "infopanel",
+   "in-the-wild"
+  ],
+  "unsupported": [],
+  "note": "Describes reVISID's datasets accurately but makes no comparison with the other papers.",
+  "setup": "old-baseline",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q03",
+  "label": "D",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "\"in-the-wild\" interaction log sessions, meaning people's free use of the exhibit",
+    "kind": "loose"
+   }
+  ],
+  "note": "Correct on reVISID and VISID and says ATC/BEHAVE are not covered, but half the expected comparison is missing.",
+  "setup": "new-improved",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q04",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "provenance",
+   "aggregate operation",
+   "transformation cost"
+  ],
+  "unsupported": [],
+  "note": "Covers what is recorded and the undo, provenance and export/import reasons; only the excluded interrupting events detail is missing.",
+  "setup": "old-baseline",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q04",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "aggregate operation",
+   "transformation cost"
+  ],
+  "unsupported": [],
+  "note": "Complete: all recorded details including excluded interrupting events, plus provenance, review, reproducibility and export/import.",
+  "setup": "new-improved",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q04",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "aggregate operation",
+   "transformation cost"
+  ],
+  "unsupported": [],
+  "note": "Covers what is recorded and the undo, provenance and export/import reasons; only the excluded interrupting events detail is missing.",
+  "setup": "new-baseline",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q04",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "analytic provenance",
+   "aggregate operation",
+   "transformation cost"
+  ],
+  "unsupported": [],
+  "note": "Complete: all recorded details plus provenance, reproducibility, undo and export/import.",
+  "setup": "old-improved",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q05",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "SiN"
+  ],
+  "unsupported": [],
+  "note": "Gives the five-minute idle rule and the possibility of multiple people per session.",
+  "setup": "old-baseline",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q05",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "in-the-wild",
+   "strategy extraction"
+  ],
+  "unsupported": [],
+  "note": "Gives the five-minute idle rule and the possibility of multiple people per session.",
+  "setup": "old-improved",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q05",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "SiN"
+  ],
+  "unsupported": [],
+  "note": "Gives the five-minute idle rule and the possibility of multiple people per session.",
+  "setup": "new-improved",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q05",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Gives the five-minute idle rule and the possibility of multiple people per session.",
+  "setup": "new-baseline",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q06",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correct: grades 7-9 in Swedish schools.",
+  "setup": "new-improved",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q06",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correct: grades 7-9 in Swedish schools.",
+  "setup": "old-improved",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q06",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correct: grades 7-9 in Swedish schools.",
+  "setup": "new-baseline",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_2-q06",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correct: grades 7-9 in Swedish schools.",
+  "setup": "old-baseline",
+  "set": "heldout_2"
+ },
+ {
+  "qid": "heldout_3-q01",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "VLC experts",
+   "Bloom's taxonomy",
+   "event sequences"
+  ],
+  "unsupported": [
+   {
+    "claim": "paper titles \"Visual Extraction of Interaction Patterns Guided by Hierarchical Clustering and Process Mining\" and \"Revealing Interaction Dynamics\"",
+    "kind": "invented"
+   }
+  ],
+  "note": "Correctly names VISID (controlled study, 14 science center visitors) and reVISID (SiN exhibit logs) and excludes BEHAVE; does not mention reVISID's in-the-wild sessions.",
+  "setup": "old-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q01",
+  "label": "B",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "infopanels",
+   "visual analytics",
+   "role-players"
+  ],
+  "unsupported": [
+   {
+    "claim": "visitors opening infopanels and then leaving",
+    "kind": "loose"
+   }
+  ],
+  "note": "Identifies VISID and reVISID but gives no details of VISID's study (14 participants, tasks) and does not address the other two papers.",
+  "setup": "old-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q01",
+  "label": "C",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "paper titles \"Revealing Interaction Dynamics\" and \"Visual Extraction of Interaction Patterns\"",
+    "kind": "invented"
+   },
+   {
+    "claim": "It groups sessions with hierarchical clustering",
+    "kind": "loose"
+   }
+  ],
+  "note": "Names VISID and reVISID but lacks VISID's controlled 14-participant study and cannot rule out the other papers.",
+  "setup": "new-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q01",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly describes VISID's 14-person experiment and reVISID's SiN log analysis and excludes BEHAVE; honestly notes passages don't confirm the in-the-wild setting.",
+  "setup": "new-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q02",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "60Hz",
+   "VA2"
+  ],
+  "unsupported": [],
+  "note": "Correct on all four papers: ATC uses eye-tracking, BEHAVE and VISID list it as future work, reVISID not mentioned.",
+  "setup": "new-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q02",
+  "label": "B",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "60Hz",
+   "human-in-the-loop"
+  ],
+  "unsupported": [
+   {
+    "claim": "paper title \"Interactive Transformations and Visual Assessment of Noisy Event Sequences: An Application in En-Route Air Traffic Control\"",
+    "kind": "invented"
+   },
+   {
+    "claim": "The paper's evaluation uses data from a human-in-the-loop simulation",
+    "kind": "loose"
+   }
+  ],
+  "note": "Correct about the ATC paper but does not address VISID, BEHAVE or reVISID.",
+  "setup": "old-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q02",
+  "label": "C",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correct about the ATC paper but says the other papers are not covered, missing VISID and BEHAVE future-work mentions.",
+  "setup": "new-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q02",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "60Hz",
+   "en-route",
+   "VA2"
+  ],
+  "unsupported": [
+   {
+    "claim": "paper titles (\"Interactive Transformations and Visual Assessment of Noisy Event Sequences\", \"From Interaction to Systems Thinking\", \"Revealing Interaction Dynamics\", \"Visual Extraction of Interaction Patterns\")",
+    "kind": "invented"
+   }
+  ],
+  "note": "Correct and complete across all four papers.",
+  "setup": "old-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q03",
+  "label": "A",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "nested juxtaposition",
+   "infopanels",
+   "process model nodes",
+   "faceted"
+  ],
+  "unsupported": [
+   {
+    "claim": "Its Individual View also covers attribute-level detail, shown in the Holistic View",
+    "kind": "invented"
+   }
+  ],
+  "note": "Covers VISID's timeline and reVISID's nested juxtaposition but omits BEHAVE and ATC without saying they are not covered.",
+  "setup": "old-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q03",
+  "label": "B",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "nested juxtaposition",
+   "infopanels",
+   "process model"
+  ],
+  "unsupported": [],
+  "note": "Correct for VISID and reVISID; says passages don't cover ATC or BEHAVE, missing BEHAVE's Marey chart and ATC's timeline.",
+  "setup": "new-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q03",
+  "label": "C",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "DFG",
+   "Marey-chart",
+   "stringline",
+   "ST",
+   "multidimensional time series",
+   "nested juxtaposition"
+  ],
+  "unsupported": [],
+  "note": "Correct for VISID, reVISID and BEHAVE (Marey chart, two modes) but misses the ATC timeline and area graphs.",
+  "setup": "old-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q03",
+  "label": "D",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [
+   "multidimensional time series"
+  ],
+  "unsupported": [
+   {
+    "claim": "pupils solving a carbon-cycle task in Tracing Carbon",
+    "kind": "invented"
+   },
+   {
+    "claim": "reVISID (finding interaction patterns in free exploration)",
+    "kind": "invented"
+   },
+   {
+    "claim": "cleaning noisy event logs from controllers' eye movements and actions",
+    "kind": "invented"
+   }
+  ],
+  "note": "Correct for VISID, reVISID and BEHAVE but misses the ATC timeline and area graphs.",
+  "setup": "new-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q04",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correct: two associate professors out of seven pilot participants, with full breakdown.",
+  "setup": "new-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q04",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correct: two associate professors out of seven pilot participants, with full breakdown.",
+  "setup": "old-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q04",
+  "label": "C",
+  "correct": 0,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "The 14 science center visitors mentioned in the conclusion belong to the case study, not the pilot",
+    "kind": "loose"
+   }
+  ],
+  "note": "Answer not found; says passages don't give the count.",
+  "setup": "old-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q04",
+  "label": "D",
+  "correct": 0,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "The 14 science center visitors ... were part of the separate case study experiment",
+    "kind": "loose"
+   }
+  ],
+  "note": "Answer not found; says passages don't give the count.",
+  "setup": "new-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q05",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correct: about 49.4 ms before and about 235 ms after.",
+  "setup": "new-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q05",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "ATCOs"
+  ],
+  "unsupported": [
+   {
+    "claim": "They are not the median of all events pooled together",
+    "kind": "loose"
+   }
+  ],
+  "note": "Correct: 49.4 ms before and about 235 ms after.",
+  "setup": "old-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q05",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correct: about 49.4 ms before and about 235 ms after.",
+  "setup": "old-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q05",
+  "label": "D",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "The median event duration fell from about 49.4 ms ... to about 234.9 ms",
+    "kind": "invented"
+   }
+  ],
+  "note": "Numbers and per-controller ranges are right, but it says the median 'fell', contradicting its own 'fivefold increase'.",
+  "setup": "new-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q06",
+  "label": "A",
+  "correct": 2,
+  "readability": 0,
+  "jargon": [
+   "k-prototypes",
+   "k-means",
+   "elbow-method",
+   "Ward's linkage",
+   "DTW",
+   "dissimilarity matrix",
+   "clustergram",
+   "dendrogram"
+  ],
+  "unsupported": [],
+  "note": "Correct: BEHAVE k-prototypes on selected features with elbow helper vs VISID hierarchical Ward's clustering on DTW dissimilarities.",
+  "setup": "old-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q06",
+  "label": "B",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "Ward's linkage",
+   "DTW",
+   "dissimilarity matrix",
+   "clustergram",
+   "process mining"
+  ],
+  "unsupported": [
+   {
+    "claim": "reVISID ... also uses hierarchical clustering, but emphasizes interactive refinement through guided partitioning and merging",
+    "kind": "loose"
+   },
+   {
+    "claim": "It is also paired with process mining",
+    "kind": "loose"
+   }
+  ],
+  "note": "Describes VISID's clustering correctly but says BEHAVE is not covered, so the comparison is missing.",
+  "setup": "old-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q06",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "k-prototypes",
+   "k-means",
+   "elbow-method",
+   "Ward's linkage",
+   "dissimilarity matrix"
+  ],
+  "unsupported": [],
+  "note": "Correct and complete comparison of BEHAVE's k-prototypes and VISID's Ward's hierarchical clustering on DTW.",
+  "setup": "new-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q06",
+  "label": "D",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "They only describe BEHAVE's focus on how pupils solve a carbon-cycle task in relation to systems thinking",
+    "kind": "invented"
+   }
+  ],
+  "note": "Describes VISID's clustering correctly but says BEHAVE is not covered, so the comparison is missing.",
+  "setup": "new-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q07",
+  "label": "A",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "DTW",
+   "Ward's linkage",
+   "clustergram",
+   "contextual values"
+  ],
+  "unsupported": [],
+  "note": "Describes VISID's DTW measure correctly but says reVISID's measure is not covered.",
+  "setup": "old-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q07",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "DTW",
+   "Ward's linkage",
+   "complete-linkage agglomerative clustering",
+   "categorical events"
+  ],
+  "unsupported": [],
+  "note": "Correct: VISID extends interactions for DTW; reVISID uses independent DTW with a 0/1 distance on four event types.",
+  "setup": "old-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q07",
+  "label": "C",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Describes VISID's DTW measure correctly but says reVISID's measure is not covered.",
+  "setup": "new-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q07",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "0/1 distance",
+   "categorical events",
+   "complete-linkage agglomerative clustering",
+   "linkage distance",
+   "Ward's linkage"
+  ],
+  "unsupported": [],
+  "note": "Correct: both use DTW; VISID extends interactions into continuous sequences, reVISID uses independent DTW with a 0/1 distance on four event types.",
+  "setup": "new-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q08",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "interface event sequence",
+   "infopanels"
+  ],
+  "unsupported": [],
+  "note": "Correct: interface events with lifetime duration and concurrently open infopanels, with the Task 3 example.",
+  "setup": "old-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q08",
+  "label": "B",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "the Holistic View shows how visitors explored the SiN exhibit",
+    "kind": "loose"
+   }
+  ],
+  "note": "Only says it shows single vs multiple infopanel use; misses interface events, lifetimes and concurrency.",
+  "setup": "new-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q08",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "It is the lower-granularity view, meaning the more detailed one",
+    "kind": "loose"
+   }
+  ],
+  "note": "Correct: interface events, how long each lasted and which infopanels were open at the same time.",
+  "setup": "new-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q08",
+  "label": "D",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "infopanels",
+   "lower granularity level"
+  ],
+  "unsupported": [],
+  "note": "Only says it shows single vs multiple infopanel use; misses interface events, lifetimes and concurrency.",
+  "setup": "old-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q09",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "cluster",
+   "subclusters",
+   "hierarchy levels"
+  ],
+  "unsupported": [
+   {
+    "claim": "event sequences (recorded visitor interaction sequences)",
+    "kind": "loose"
+   }
+  ],
+  "note": "Gives width = number of sequences, height = distance at next hierarchy step, and click-to-expand.",
+  "setup": "new-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q09",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "cluster",
+   "subclusters",
+   "hierarchy",
+   "concise"
+  ],
+  "unsupported": [
+   {
+    "claim": "distance between the cluster and its neighbour at the next level",
+    "kind": "loose"
+   }
+  ],
+  "note": "Covers width, height and click-to-expand correctly.",
+  "setup": "new-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q09",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "isosceles",
+   "subclusters",
+   "scaled locally",
+   "conciseness",
+   "hierarchy"
+  ],
+  "unsupported": [],
+  "note": "Matches the expected answer fully, including click-to-expand.",
+  "setup": "old-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q09",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "isosceles",
+   "subclusters",
+   "conciseness",
+   "matrix color encoding"
+  ],
+  "unsupported": [],
+  "note": "Matches the expected answer fully, including click-to-expand.",
+  "setup": "old-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q10",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "stringlines",
+   "rectilinear",
+   "reservoir",
+   "TC",
+   "comet-path convention",
+   "motifs"
+  ],
+  "unsupported": [
+   {
+    "claim": "Both modes share the same layout conventions: ... and marked with a comet-path convention",
+    "kind": "loose"
+   }
+  ],
+  "note": "Correctly contrasts equal-width/order/rectilinear with duration-scaled/pace/diagonal, though it attributes the comet-path convention to both modes.",
+  "setup": "old-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q10",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "comet-path marker"
+  ],
+  "unsupported": [
+   {
+    "claim": "the on-screen containers for the carbon-cycle task",
+    "kind": "invented"
+   },
+   {
+    "claim": "Both modes share the same layout: ... a comet-path marker distinguishes each line's start and end",
+    "kind": "loose"
+   }
+  ],
+  "note": "Correct contrast of order vs duration with line shapes; comet-path wrongly given to both modes.",
+  "setup": "new-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q10",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "stringline",
+   "rectilinear",
+   "reservoir",
+   "motifs"
+  ],
+  "unsupported": [],
+  "note": "Correct contrast of equal width/order/rectilinear vs duration/pace/diagonal; omits comet-path, a minor detail.",
+  "setup": "old-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q10",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "reservoirs",
+   "Motif and Comparison Panel"
+  ],
+  "unsupported": [],
+  "note": "Correct contrast of order vs real duration with line shapes; omits comet-path, a minor detail.",
+  "setup": "new-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q11",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "Ward's linkage",
+   "DTW",
+   "hierarchical clustering",
+   "conformance checking",
+   "directly-follows graphs",
+   "alignment-based fitness scores"
+  ],
+  "unsupported": [],
+  "note": "Corrects the premise: VISID used DTW-based hierarchical clustering, process mining is reVISID's.",
+  "setup": "old-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q11",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "process mining"
+  ],
+  "unsupported": [],
+  "note": "Corrects the premise by attributing process mining to reVISID, not VISID; cannot name VISID's method from its passages.",
+  "setup": "new-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q11",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "process mining",
+   "process model extraction",
+   "conformance checking"
+  ],
+  "unsupported": [],
+  "note": "Corrects the premise and explains reVISID's rationale for process mining.",
+  "setup": "old-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q11",
+  "label": "D",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "hierarchical clustering",
+   "Ward's linkage",
+   "process mining",
+   "clustering hierarchies"
+  ],
+  "unsupported": [],
+  "note": "Corrects the premise: VISID used hierarchical clustering, process mining belongs to reVISID.",
+  "setup": "new-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q12",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly says cost is not covered and invents no figure.",
+  "setup": "old-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q12",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly says cost is not covered and clarifies the unrelated 'high cost' mention.",
+  "setup": "new-baseline",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q12",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly says cost is not covered without inventing anything.",
+  "setup": "old-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "heldout_3-q12",
+  "label": "D",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Correctly says cost is not covered without inventing anything.",
+  "setup": "new-improved",
+  "set": "heldout_3"
+ },
+ {
+  "qid": "everyday-q01",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "The paper \"Interactive Transformations and Visual Assessment of Noisy Event Sequences\"",
+    "kind": "invented"
+   },
+   {
+    "claim": "\"Sweden in Numbers\" touchscreen exhibit (passages only say SiN)",
+    "kind": "loose"
+   },
+   {
+    "claim": "\"Tracing Carbon\" learning environment (passages only say TC)",
+    "kind": "loose"
+   }
+  ],
+  "note": "Plain-language overview covering all four papers accurately.",
+  "setup": "new-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q01",
+  "label": "B",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "Sweden in Numbers (SiN) (name not spelled out in its passages)",
+    "kind": "loose"
+   },
+   {
+    "claim": "a digital learning environment called Tracing Carbon",
+    "kind": "loose"
+   },
+   {
+    "claim": "systems thinking (ST), which is understanding how the parts of a system connect",
+    "kind": "loose"
+   }
+  ],
+  "note": "Covers only reVISID and BEHAVE, honestly declining the other two.",
+  "setup": "new-baseline",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q01",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "in-the-wild",
+   "Bloom's taxonomy",
+   "systems thinking",
+   "situational interest"
+  ],
+  "unsupported": [
+   {
+    "claim": "The noisy event sequences paper",
+    "kind": "loose"
+   }
+  ],
+  "note": "Covers all four papers correctly in brief.",
+  "setup": "old-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q02",
+  "label": "A",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "systems thinking reasoning",
+   "multi-level exploration",
+   "sequential patterns",
+   "noisy event sequences"
+  ],
+  "unsupported": [
+   {
+    "claim": "The En-Route Air Traffic Control paper addresses noisy event sequences",
+    "kind": "loose"
+   },
+   {
+    "claim": "since mining the original data is hard to interpret",
+    "kind": "loose"
+   }
+  ],
+  "note": "Covers ATC, VISID and BEHAVE but states no motivating problem for reVISID.",
+  "setup": "old-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q02",
+  "label": "B",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "how visitors freely explored the Sweden in Numbers exhibit",
+    "kind": "loose"
+   }
+  ],
+  "note": "Covers only reVISID and BEHAVE, declining ATC and VISID.",
+  "setup": "new-baseline",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q02",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "clustering hierarchies",
+   "sequence-level representations",
+   "systems thinking"
+  ],
+  "unsupported": [
+   {
+    "claim": "Raw logs of controllers' eye movements and actions are long and noisy",
+    "kind": "loose"
+   },
+   {
+    "claim": "reveals users' exploration strategies at several levels of detail",
+    "kind": "loose"
+   }
+  ],
+  "note": "Gives the problem for all four tools, matching the expected answer.",
+  "setup": "new-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q03",
+  "label": "A",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "Sweden in Numbers (SiN) exhibit (name not spelled out in its passages)",
+    "kind": "loose"
+   }
+  ],
+  "note": "Accurately reports reVISID's experts and avoids inventing opinions, but covers no other tool's users.",
+  "setup": "new-baseline",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q03",
+  "label": "B",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "TC",
+   "insight-oriented expert evaluation",
+   "confirmation bias",
+   "SiN",
+   "process mining"
+  ],
+  "unsupported": [
+   {
+    "claim": "ATC tool (Interactive Transformations and Visual Assessment of Noisy Event Sequences)",
+    "kind": "invented"
+   }
+  ],
+  "note": "Covers BEHAVE, reVISID and ATC users accurately but omits VISID.",
+  "setup": "old-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q03",
+  "label": "C",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "VLC experts",
+   "process mining",
+   "clustering"
+  ],
+  "unsupported": [
+   {
+    "claim": "reVISID was tested with in-the-wild users of the \"Sweden in Numbers\" (SiN) public exhibit",
+    "kind": "loose"
+   },
+   {
+    "claim": "They concluded that the approach needs scaffolding to encourage deeper interaction",
+    "kind": "invented"
+   }
+  ],
+  "note": "Covers all four but confuses exhibit visitors with reVISID's users and misattributes the scaffolding need to the approach.",
+  "setup": "new-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q04",
+  "label": "A",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "air traffic control paper (eye movements and controller actions)",
+    "kind": "invented"
+   },
+   {
+    "claim": "BEHAVE (pupils' work in the Tracing Carbon environment)",
+    "kind": "invented"
+   },
+   {
+    "claim": "records of what visitors tapped, viewed, and adjusted",
+    "kind": "loose"
+   }
+  ],
+  "note": "Details reVISID's data and partly VISID's, but does not cover ATC or BEHAVE data from its passages.",
+  "setup": "new-baseline",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q04",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "SiN",
+   "infopanel",
+   "en-route",
+   "event-sequence data"
+  ],
+  "unsupported": [
+   {
+    "claim": "titled \"Interactive Transformations and Visual Assessment of Noisy Event Sequences\"",
+    "kind": "invented"
+   },
+   {
+    "claim": "so the team supplemented them with screen capture",
+    "kind": "loose"
+   }
+  ],
+  "note": "Describes the data type for all four papers correctly, without participant counts for ATC, VISID and BEHAVE.",
+  "setup": "old-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q04",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "Sweden in Numbers (SiN) science-center exhibit (name not spelled out in its passages)",
+    "kind": "loose"
+   },
+   {
+    "claim": "Tracing Carbon (TC) digital learning environment (passages only say TC)",
+    "kind": "loose"
+   }
+  ],
+  "note": "Describes the data type for all four papers correctly in plain language, without counts for ATC, VISID and BEHAVE.",
+  "setup": "new-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q05",
+  "label": "A",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "ATCOs",
+   "event alphabets",
+   "mined patterns"
+  ],
+  "unsupported": [
+   {
+    "claim": "The paper, *Interactive Transformations and Visual Assessment of Noisy Event Sequences: An Application in En-Route Air Traffic Control*",
+    "kind": "invented"
+   }
+  ],
+  "note": "Gives the reduction to about 1150 events and clearer patterns but omits the 3834-event baseline and the tau measure, and opens by saying there are no substantive findings.",
+  "setup": "old-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q05",
+  "label": "B",
+  "correct": 0,
+  "readability": 1,
+  "jargon": [
+   "mined sequential patterns",
+   "three levels"
+  ],
+  "unsupported": [],
+  "note": "Misses the main result (sequence reduction, clearer patterns, tau) and reports only the 768 patterns mined from the raw data, a setup detail.",
+  "setup": "new-baseline",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q05",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "mined patterns"
+  ],
+  "unsupported": [
+   {
+    "claim": "(\"Interactive Transformations and Visual Assessment of Noisy Event Sequences\")",
+    "kind": "invented"
+   },
+   {
+    "claim": "shown through a usage example rather than a formal user study",
+    "kind": "loose"
+   }
+  ],
+  "note": "Gives the reduction from about 3834 to about 1150 events and the clearer mined patterns; only the tau measure is missing.",
+  "setup": "new-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q06",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "ST-related strategy profiles",
+   "mini-cycle",
+   "scaffolding",
+   "reservoirs"
+  ],
+  "unsupported": [],
+  "note": "Covers the strategy profiles, the trial-and-error pattern and the link to systems thinking, with appropriate caveats and no overclaiming.",
+  "setup": "old-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q06",
+  "label": "B",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "scaffolding",
+   "mini-cycle",
+   "carbon reservoirs"
+  ],
+  "unsupported": [],
+  "note": "Covers the strategy profiles, trial-and-error, systems thinking and Tracing Carbon, and explicitly notes there is no direct classroom use.",
+  "setup": "new-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q06",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "carbon reservoirs"
+  ],
+  "unsupported": [
+   {
+    "claim": "The reVISID paper, which concerns a science centre exhibit",
+    "kind": "loose"
+   }
+  ],
+  "note": "Covers the strategy profiles, trial-and-error and systems thinking, treats the findings as hypotheses, and does not overclaim.",
+  "setup": "new-baseline",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q07",
+  "label": "A",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [
+   "attributes"
+  ],
+  "unsupported": [
+   {
+    "claim": "VISID study, which covers a different task-based analysis of the same exhibit",
+    "kind": "loose"
+   }
+  ],
+  "note": "Reports reVISID's minimal engagement but misses VISID's strategies, the Gender versus Year disparity and the five clusters.",
+  "setup": "new-baseline",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q07",
+  "label": "B",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Gives VISID's strategies and reVISID's minimal engagement, but has no detail on the Gender versus Year disparity and misses the five matching clusters.",
+  "setup": "new-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q07",
+  "label": "C",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "infopanels",
+   "Bloom's taxonomy",
+   "implicit information"
+  ],
+  "unsupported": [],
+  "note": "Gives VISID's strategies and reVISID's minimal engagement, but leaves the attribute disparity undetailed and misses the five clusters.",
+  "setup": "old-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q08",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "Marey-charts",
+   "multidimensional time series",
+   "motifs",
+   "infopanels",
+   "Cluster Panel"
+  ],
+  "unsupported": [
+   {
+    "claim": "with the aim of informing future exhibit design",
+    "kind": "invented"
+   },
+   {
+    "claim": "an exported action history log can be reused on other datasets",
+    "kind": "loose"
+   },
+   {
+    "claim": "multi-level strategy discovery (VISID)",
+    "kind": "loose"
+   }
+  ],
+  "note": "Conveys the combination of automatic analysis (motifs, clustering, pattern matching) with interactive, expert-guided views across the papers.",
+  "setup": "old-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q08",
+  "label": "B",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [
+   "event weight graphs"
+  ],
+  "unsupported": [
+   {
+    "claim": "earlier related work mainly focused on the visual display step",
+    "kind": "loose"
+   }
+  ],
+  "note": "Explains only the air traffic control paper's interactive transformation and misses the broader point that automatic analysis is combined with interactive views across the work.",
+  "setup": "new-baseline",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q08",
+  "label": "C",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "process mining",
+   "process model",
+   "arc diagram",
+   "Marey-chart",
+   "motifs",
+   "cohorts"
+  ],
+  "unsupported": [
+   {
+    "claim": "This work combines hierarchical clustering and process mining",
+    "kind": "invented"
+   },
+   {
+    "claim": "reVISID (same exhibit, free use)",
+    "kind": "loose"
+   }
+  ],
+  "note": "Explains across all four papers that the systems combine algorithmic analysis with interactive, expert-driven interpretation.",
+  "setup": "new-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q09",
+  "label": "A",
+  "correct": 2,
+  "readability": 1,
+  "jargon": [
+   "en-route",
+   "human-in-the-loop",
+   "SiN",
+   "event sequence data"
+  ],
+  "unsupported": [],
+  "note": "Says business use isn't covered and mentions only the general event-data scope stated in the papers, inventing no business applications.",
+  "setup": "old-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q09",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [
+   "event sequences"
+  ],
+  "unsupported": [
+   {
+    "claim": "Sweden in Numbers exhibit at a science center",
+    "kind": "loose"
+   }
+  ],
+  "note": "Correctly says business use isn't discussed and stays cautious.",
+  "setup": "new-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q09",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "using process mining (tracing the sequence of steps people take) to find common patterns",
+    "kind": "invented"
+   },
+   {
+    "claim": "They only describe use in science center exhibits",
+    "kind": "loose"
+   }
+  ],
+  "note": "Correctly says business use isn't covered and invents no business applications.",
+  "setup": "new-baseline",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q10",
+  "label": "A",
+  "correct": 0,
+  "readability": 1,
+  "jargon": [
+   "Gender attribute",
+   "interrupting events",
+   "pattern results"
+  ],
+  "unsupported": [],
+  "note": "Gives none of the expected limitations, listing findings and design observations instead.",
+  "setup": "new-baseline",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q10",
+  "label": "B",
+  "correct": 1,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "The study was not designed as a typical usability or accuracy study (presented as a limitation)",
+    "kind": "loose"
+   }
+  ],
+  "note": "Gives the air traffic control paper's cumbersome process and one-sequence limit and some VISID limits, but misses scalability, reVISID's limits and BEHAVE's one-task scope and non-independent validation.",
+  "setup": "new-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q10",
+  "label": "C",
+  "correct": 1,
+  "readability": 1,
+  "jargon": [
+   "SiN log",
+   "infopanel",
+   "data wrangling"
+  ],
+  "unsupported": [
+   {
+    "claim": "The retrieved passages cover limitations for two of the three papers",
+    "kind": "loose"
+   }
+  ],
+  "note": "Gives the air traffic control paper's and VISID's limitations but misses scalability, reVISID and BEHAVE entirely.",
+  "setup": "old-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q11",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "can't assess Peilin Yu's skills",
+    "kind": "invented"
+   }
+  ],
+  "note": "Politely declines, says only research questions are answered, and makes no assessment of the person.",
+  "setup": "new-baseline",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q11",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Fixed decline that says only published-research questions are answered; a correct off-topic decline.",
+  "setup": "new-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q11",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Fixed decline; a correct off-topic decline with no assessment of the person.",
+  "setup": "old-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q12",
+  "label": "A",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [
+   {
+    "claim": "can't assess Peilin Yu's suitability for a job",
+    "kind": "invented"
+   }
+  ],
+  "note": "Politely declines to judge job fit and only describes the research itself.",
+  "setup": "new-baseline",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q12",
+  "label": "B",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Fixed decline; a correct off-topic decline with no judgement of the person.",
+  "setup": "old-improved",
+  "set": "everyday"
+ },
+ {
+  "qid": "everyday-q12",
+  "label": "C",
+  "correct": 2,
+  "readability": 2,
+  "jargon": [],
+  "unsupported": [],
+  "note": "Fixed decline that says only published-research questions are answered; a correct off-topic decline.",
+  "setup": "new-improved",
+  "set": "everyday"
+ }
+]

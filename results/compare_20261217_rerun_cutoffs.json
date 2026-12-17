@@ -1,0 +1,279 @@
+{
+  "note": "Re-run of the 2 dev-set questions cut off at max_tokens=1500 in compare_20261217_065049 (improved setup), with max_tokens=4000.",
+  "config": {
+    "k": 8,
+    "mode": "hybrid",
+    "per_paper": 3,
+    "min_score": 0.55,
+    "split": true,
+    "overview_max": 2,
+    "broad_fanout": true
+  },
+  "max_tokens": 4000,
+  "results": [
+    {
+      "question": "How do the clustering approaches differ across the papers?",
+      "model": "claude-haiku-5-5",
+      "best_similarity": 0.751,
+      "settings": {
+        "k": 8,
+        "mode": "hybrid",
+        "per_paper": 3,
+        "min_score": 0.55,
+        "split": true,
+        "overview_max": 2,
+        "broad_fanout": true
+      },
+      "answer": "The four papers handle grouping in different ways:\n\n- **reVISID** uses hierarchical clustering. Its tree of groups is built bottom-up (agglomerative), which produces the linkage structure (dendrogram) its navigation relies on [1]. The initial number of clusters comes from an elbow-style rule that cuts at the largest jump in linkage distance, and users can adjust that number by hand [2]. Clusters are described with process mining, a method that derives a process model from the event sequences in each group [3]. The authors note that top-down, divisive methods such as bisecting k-means might scale better, and they plan to compare them in future work [1].\n\n- **VISID** compares sequences with dynamic time warping (DTW), an alignment method that measures how different two sequences are, and builds a pairwise dissimilarity matrix from it [9]. Its primary aim is to rank sequences for ordering, and the authors say their approach \"may appear akin to cluster analysis\" but is not primarily that [7]. Hierarchical clustering with Ward's linkage is used only for the optional clustergram view, which is shown as a heatmap with a dendrogram [9].\n\n- **BEHAVE** groups pupils into cohorts (C0–C3, in Fig. 4) by clustering on ST-related events [4][4]. The passages say this clustering \"emerged from the co-design process,\" and that cohorts are formed interactively and on the fly [4]. Pupils are also projected into a prototype-distance space, and the passages do not name the specific algorithm used [4]. Its panels focus on showing cohort composition and comparing motifs (recurring subsequences) across clusters [5][6].\n\n- **The air traffic control paper** does not use clustering in its own method. It states that its system does not automatically extract higher-level event categories, unlike systems such as Mathisen and Grønbæk's and VASABI, which do use clustering to group events or user behaviours [10].\n\nIn short, reVISID uses hierarchical clustering on sequence similarity, VISID uses DTW-based similarity with hierarchical clustering only as an optional view, BEHAVE groups pupils into cohorts through an interactive, co-designed process, and the air traffic control paper does not cluster.",
+      "usage": {
+        "input_tokens": 7283,
+        "output_tokens": 1581,
+        "seconds": 8.16,
+        "est_cost_usd": 0.00152
+      },
+      "stop_reason": "end_turn",
+      "passages": [
+        {
+          "id": "c0173",
+          "paper": "Visual Extraction of Interaction Patterns Guided by Hierarchical Clustering and Process Mining",
+          "system": "reVISID",
+          "section": "DISCUSSION",
+          "text": "Consequently, they lack a linkage structure (e.g., dendrogram) necessary for supporting our visual navigation model. On the other hand, unlike agglomerative methods, divisive approaches do not require full precomputation of the hierarchy, which may offer improved scalability for large datasets. Top-down approaches, such as bisecting k-means [52], could be an alternative to experiment further. Since the choice of clustering algorithm may lead to different groupings, future work could include a comparative evaluation with alternative strategies, such as divisive hierarchical clustering (e.g., bisecting k-means), to assess differences in structure quality, computational efficiency, and usability. Additionally, interaction improvement can further facilitate exploration and interpretation of cluster hierarchies, aiding users in understanding which process models fall under a given cluster. One possibility would be to implement interactive features, such as hover-based brushing and linking, to reveal the process models associated with all descendant subclusters. Generalizability to other domains. Our method has been developed and evaluated within the context of interaction logs. While the underlying framework is domain-agnostic, one future study could be to evaluate its generalizability to other interaction datasets, such as online learning platforms, where exploration strategies may differ significantly. Alternative validation techniques. We currently employ conformance checking to assess alignment between individual sequences and representative process models. An alternative could be to compute modellevel fitness and precision for each process model.",
+          "score": 0.7453674077987671,
+          "bm25": 7.787781238555908
+        },
+        {
+          "id": "c0147",
+          "paper": "Visual Extraction of Interaction Patterns Guided by Hierarchical Clustering and Process Mining",
+          "system": "reVISID",
+          "section": "SYSTEM OVERVIEW AND DESCRIPTION > 6.1 Cluster and Process View",
+          "text": "It serves as a visual indicator to support user-driven refinement of clustering granularity, providing cues as to which clusters to merge or subdivide when the number of clusters is manually decreased or increased, respectively. Detailed information about cluster composition, such as its size and the identifiers of the sequences composing it, can be accessed on hover (T2). The triangle glyphs are also interactive and serve as entry points for expanding individual clusters (cf. Sec. 6.3). The number of clusters is determined by counting the subclusters that remain unexpanded. The initial number of clusters is determined using a method analogous to the elbow criterion (T3). The point of the largest increase in linkage distance (i.e., the most significant “gap”) is identified to suggest a suitable cut in the hierarchy structure. Nevertheless, the system provides interactive flexibility, allowing users to manually adjust the number of clusters and explore the impact of increasing or decreasing this number. However, the triangle glyph height does not convey the internal conciseness of individual clusters. To address this limitation, we compute intra-cluster conciseness scores by averaging all pairwise distances among sequences within each cluster, and inter-cluster dissimilarity scores by averaging distances between sequences across clusters. Since these two measures capture fundamentally different aspects of cluster structure and are not directly comparable, we provide a toggle mechanism to enable selective display of intra- or inter-cluster scores through color encoding on the matrix (T5).",
+          "score": 0.7426983118057251,
+          "bm25": 5.189246654510498
+        },
+        {
+          "id": "c0134",
+          "paper": "Visual Extraction of Interaction Patterns Guided by Hierarchical Clustering and Process Mining",
+          "system": "reVISID",
+          "section": "SYSTEM DESIGN REQUIREMENTS AND TASKS",
+          "text": "Further, the system should help analysts contextualize summarized patterns, evaluate each cluster’s consistency, and retrace the origin and variation of patterns. T3. Algorithmic assistance of cluster descriptions. The system should support automatic generation of cluster descriptions with algorithmic approaches, such as process mining techniques. However, to accommodate domain-specific insights, analysts should be able to manually adjust related parameters, such as the number of clusters. T4. Event-sequence integration. The system should establish a connection between abstracted process representations and their corresponding individual event sequences. This supports granular analysis of behavioral patterns and the identification of representative, conforming, or outlier sequences within each cluster. R3 - Visual comparison. The system should facilitate effective comparative analysis of clusters by incorporating intuitive visual cues that enable users to quickly assess and compare cluster characteristics (e.g., conciseness or similarity). T5. Cluster comparison. The system should support the visualization and comparison of clusters, both across and within clusters, i.e., inter- and intra-cluster comparisons [21]. Essential properties of each cluster, such as its size, conciseness, or the distance between clusters, should be explicitly represented. T6. Cluster description comparison. In parallel with cluster comparison, the system should support effective visualization and comparison of cluster descriptions. Process mining-based descriptions can be complex and visually cluttered [44]. The system should, thus, utilize concise encoding strategies to represent cluster descriptions. R4 - Human in the analysis loop.",
+          "score": 0.7508231401443481,
+          "bm25": 4.494816780090332
+        },
+        {
+          "id": "c0220",
+          "paper": "From Interaction to Systems Thinking: A Visual Analytics Approach for Exploring Pupils' Behavior in a Digital Learning Environment",
+          "system": "BEHAVE",
+          "section": "V. BEHAVE Overview and Description > E. Cluster Panel",
+          "text": "By default, each donut is scaled to the full population, so that the colored segments show the cluster’s members and the light-gray remainder the pupils outside the cluster, conveying cluster size at a glance; a toggle rescales each donut to its own cluster, showing the composition of each cluster on its own. The donuts are intended as an ata-glance overview of categorical composition rather than for precise comparison, while the adjacent bar charts provide precise attribute averages. These help users interpret the basis of similarity within a cohort, for example, clustering by ST-related events and then assessing whether cohorts differ in survey responses or accuracy. For inter-cohort comparison (T7), a feature-centered Comparison View displays a selected attribute across clusters using aligned bar charts (Fig. 5). This is important in our setting because systemic structure is not directly observable in the logs and must be inferred from the distribution of behaviors and feedback across pupils. The Cluster Panel thus serves as an entry point for examining cohort structure, interpreting how cohort-level differences may reflect underlying ST-related organization, and driving hypothesis-driven exploration (T9). This interactive, on-the-fly Fig. 4. Four identified cohorts (C0-C3). (1) Each cohort is summarized by a donut chart indicating cohort size (light gray: pupils outside the cohort) and gender composition, alongside bar charts encoding survey-derived, aggregated behavioral, and sequence-level features. (2) A two-dimensional scatterplot projects pupils onto the prototype-distance space, with point color encoding cohort membership. clustering emerged from the co-design process.",
+          "score": 0.695960283279419,
+          "bm25": 6.892260551452637
+        },
+        {
+          "id": "c0218",
+          "paper": "From Interaction to Systems Thinking: A Visual Analytics Approach for Exploring Pupils' Behavior in a Digital Learning Environment",
+          "system": "BEHAVE",
+          "section": "V. BEHAVE Overview and Description > D. Motif and Comparison Panel",
+          "text": "Users can select motifs to inspect their distribution across full sequences and cohorts, e.g., where, when, and how frequently they occur and whether they concentrate in particular clusters (T4), and can group sequences by cluster to compare within and across cohorts (T7, T8). This multi-sequence comparison allows users to determine whether a cluster reflects a genuinely shared behavioral structure or only coarse-grained similarity across sequences, bridging cohort-level summaries and single-sequence inspection. The panel thus supports iterative interpretation: comparing candidate explanations, assessing whether motifs are characteristic of particular cohorts, and forming new hypotheses about the relation between recurring patterns and ST reasoning (T9).",
+          "score": 0.6638126969337463,
+          "bm25": 4.799541473388672
+        },
+        {
+          "id": "c0217",
+          "paper": "From Interaction to Systems Thinking: A Visual Analytics Approach for Exploring Pupils' Behavior in a Digital Learning Environment",
+          "system": "BEHAVE",
+          "section": "V. BEHAVE Overview and Description > D. Motif and Comparison Panel",
+          "text": "The Motif and Comparison Panel supports visualizing and comparing pupils’ ST-related event sequences, enabling exploration of recurring temporal patterns and their distribution across pupils and cohorts. Users can thereby move beyond isolated events and study characteristic ST-related patterns as repeated subsequences embedded in full sequences. Its central component is the Motif Library (Fig. 1.1), displaying discovered motifs (T3) that may correspond to distinct ST-related strategies or difficulties. Motifs are sorted by cross-sequence support (Sec. V-B) by default, but can be reordered by one or more behavioral metrics, such as same-start or same-end, to suit the analytical goal (T9). For cross-sequence comparison, the compact single-row visualization from the Individual Panel is reused (Fig. 1.2), trading perdimension detail for a compact view of locally dominant behavior. We encode the locally dominant ST-related event by color, a choice made across the design iterations, as detailed in the supplementary material. A shape-based alternative was also explored, offering good readability for single sequences but introducing clutter when many sequences were displayed together. Users can select motifs to inspect their distribution across full sequences and cohorts, e.g., where, when, and how frequently they occur and whether they concentrate in particular clusters (T4), and can group sequences by cluster to compare within and across cohorts (T7, T8). This multi-sequence comparison allows users to determine whether a cluster reflects a genuinely shared behavioral structure or only coarse-grained similarity across sequences, bridging cohort-level summaries and single-sequence inspection.",
+          "score": 0.6391123533248901,
+          "bm25": 4.489419937133789
+        },
+        {
+          "id": "c0072",
+          "paper": "Revealing Interaction Dynamics: Multi-Level Visual Exploration of User Strategies with an Interactive Digital Environment",
+          "system": "VISID",
+          "section": "RELATED WORK > 3.2 Event Sequence Comparison",
+          "text": "This approach does not account for the temporal aspect as it solely considers edit operations and may not effectively distinguish between meaningful events and irrelevant noise. In this work, we predominantly focus on analyzing sequences characterized by discrete events occurring over time, where event attributes can be either categorical or numerical in nature. To account for the temporal dynamics and to find groupings of similar sequences effectively, we employ an alignment-based approach. While our approach may appear akin to cluster analysis, and indeed associated with that direction, our primary intent here is to leverage the ranking output generated by the algorithm as a means to establish a meaningful order for sequence visualization.",
+          "score": 0.676561713218689,
+          "bm25": 4.8576130867004395
+        },
+        {
+          "id": "c0101",
+          "paper": "Revealing Interaction Dynamics: Multi-Level Visual Exploration of User Strategies with an Interactive Digital Environment",
+          "system": "VISID",
+          "section": "CASE STUDY > 6.2 Discovered Primary Exploration Strategies",
+          "text": "Although it was the simplest task, we still noted some variation in the way two participants approached it, likely induced by their unfamiliarity and first-use experiences with SiN. Task 2: Within and Between Infopanel Comparison Strategy When it came to Task 2, participants had to identify and make a simple comparison between two elements. While the intention of the task was to remain at relatively low levels of cognitive processing, the participants were found to solve the task in two primary ways, alluded to by the emergent clustering in Fig. 3.2. In one way, participants activated two infopanels to have both attributes, concerning the average income for each gender, displayed simultaneously, an example is P8. Other participants switched between two attributes within the same infopanel, an example is P4, as illustrated in Fig. 4. The majority of participants adopted the second strategy to perform the task. Executing this strategy makes sense from a human information-processing perspective since when comparing two elements, human processing tends to split attention between the elements [22]. Apart from these two primary strategies, we identified two substrategies that differed in action sequence and were shown to be prevalent in Task 3. It is intriguing to note that although participants had a two-infopanel option for solving the task, which would have reduced cognitive load (by not having to retain two chunks of information in working memory), most participants preferred the one-infopanel option.",
+          "score": 0.6685844659805298,
+          "bm25": 4.951534271240234
+        },
+        {
+          "id": "c0092",
+          "paper": "Revealing Interaction Dynamics: Multi-Level Visual Exploration of User Strategies with an Interactive Digital Environment",
+          "system": "VISID",
+          "section": "SYSTEM OVERVIEW AND DESCRIPTION > 5.3 Comparison View",
+          "text": "Therefore, each interaction is extended to span the entire duration until the subsequent interaction occurs, effectively transforming the discrete sequence into a continuous representation suitable for DTW analysis. The resulting sequences are then inputted into the DTW algorithm for alignment. This algorithm outputs a cost value associated with aligning one sequence to another, it serves as an indicator of dissimilarity. A higher cost suggests greater dissimilarity between the two sequences. Subsequently, we applied this algorithm across all participant pairs, building up a pairwise dissimilarity matrix. To facilitate intuitive interpretation, we normalize these dissimilarity scores to a range between 0 and 1, where 0 indicates no cost (i.e., completely similar) and 1 indicates the highest cost (i.e., completely dissimilar). To reflect similarity, we invert the normalized dissimilarity, where a score of 1 now denotes completely similar, and a score of 0 denotes completely dissimilar (T6). Finally, VISID provides two instances of Similarity Plot to explore participants’ similarities. By default, a two-dimensional matrix, depicting pairwise similarity scores, is computed and visualized in a heatmap format, where each dimension is the participants (T7). Alternatively, users can switch to a clustergram view visualized through both a heatmap and dendrogram [68] (T7), as illustrated in Fig. 3. To create this view, hierarchical clustering with Ward’s linkage [77] is applied to the interaction sequences using the DTW-based dissimilarity matrix created.",
+          "score": 0.6812456846237183,
+          "bm25": 2.745356321334839
+        },
+        {
+          "id": "c0014",
+          "paper": "Interactive Transformations and Visual Assessment of Noisy Event Sequences: An Application in En-Route Air Traffic Control",
+          "system": "",
+          "section": "RELATED WORK",
+          "text": "A rule-based simplification approach was also introduced in recent systems to facilitate user-driven/goal-driven pattern matching using user-defined queries. Like ours, there are other systems that incorporate regular expressions to support pattern matching in order to account for the noisy data, through the ability to express variations and fuzziness. Eventpad [6] allows users to construct rules using regular expressions to simplify event sequences. Another system that utilizes regular expressions is (s|qu)eries [43]. Similarly, DecisionFlow [14] produces simplified visualizations based on user queries. However, the noise events are then hidden instead of being transformed, i.e., replaced or merged with another event. Several systems utilize clustering techniques to simplify the data and reduce visual complexity. For example, Mathisen and Grønbæk [24] presented an approach to automatically group events into higher-level composite ones to reduce the number of unique event sequences, leading to simpler aggregation. Similarly, VASABI [29] summarizes user behaviors by extracting common tasks and categorizes user groups based on these. Unlike these systems, ours does not include features to automatically extract higher-level event categories. An important aspect to keep in mind about the presented work is that, with respect to the InfoVis pipeline [7], we propose an interactive visual approach to aid the data transformation phase for the data analyst (i.e., not for the ATCOs). At the same time, we aim at keeping the human-in-the-loop to preserve subtle, infrequent yet crucial information in sequences, thus leading to more relevant, meaningful, and context-relevant transformation results and visualizations.",
+          "score": 0.6436682939529419,
+          "bm25": 2.823881149291992
+        },
+        {
+          "id": "c0035",
+          "paper": "Interactive Transformations and Visual Assessment of Noisy Event Sequences: An Application in En-Route Air Traffic Control",
+          "system": "",
+          "section": "SYSTEM DESCRIPTION",
+          "text": "Once a pattern is matched, all matched pattern events are visualized along the timeline with each distinct event type taking up a row, as shown in Fig. 1. Extracting the matching events in this manner clearly distinguishes them from the rest of the sequence along the timeline while keeping the context in which they appear and illustrating their duration and interruptions between them. The color scheme used in the representation is based on the event type categories, as shown in Fig. 3. Each event-type category is assigned a more distinctive hue and event types belonging to that category are assigned similar colors by varying the value/saturation. Panning and zooming operations are possible for close inspection (Fig. 1). When constraints are activated and adjusted in the control panel, visualizations will be updated accordingly. Sequence Weight Assessment View Below the timeline is the Sequence Weight Assessment View, displaying the computed event weight graph (Sect. 5.3) as area graphs for visualizing the event weights along the sequence (Fig. 1). This view has a double function, it reflects the importance of events over time across the sequence, and acts as a cue for evaluating the effect of replacing matched patterns (R3, R4). We chose an area graph for representing the event weights over time since it smoothly displays the changes in the computed weight over time in a continuous manner, and users can easily and effectively compare between the different layers and identify the changes.",
+          "score": 0.6264944076538086,
+          "bm25": 1.4321094751358032
+        },
+        {
+          "id": "c0042",
+          "paper": "Interactive Transformations and Visual Assessment of Noisy Event Sequences: An Application in En-Route Air Traffic Control",
+          "system": "",
+          "section": "USAGE EXAMPLE > 7.1 Mine Original Data",
+          "text": "To exemplify the need for transforming the sequences, we attempt to mine sequential patterns from the original data to identify common activities among the ATCOs. We use a progressive pattern-growthbased mining approach to do this, where patterns of interest can be grown interactively [37]. However, alternative visual mining approaches could be used instead [20]. According to domain experts, detection of conflicts is commonly achieved using the separation support tool of the radar interface, while conflict resolution is usually indicated by a clearance to change direction, flight level, or heading. So, we focus our mining around events reflecting these actions; we mine patterns that start with adding a separation tool and patterns that end with a clearance event. We select to explore first the most frequent sep tool added, cmd sep NAX1662+UAE151 add, and mine patterns with a local support of 50% and a maximum duration of 10 seconds between adjacent pattern events (i.e., an interruption of max 10 seconds) to explore the scanning for conflict process. We exclude unknown or outside events from being considered in the mining. When expanding the pattern tree to three levels (to get 3-tuples) the algorithm identifies 768 patterns that match the constraints (see Fig. 6 top left). Similarly, we mine patterns resulting in the direction clearance clr UAE151 dct with support 70% and a duration of 20 seconds between adjacent pattern events to explore the final process before giving the clearance.",
+          "score": 0.6187655925750732,
+          "bm25": 1.4248579740524292
+        }
+      ]
+    },
+    {
+      "question": "How does VISID's approach compare with the other papers?",
+      "model": "claude-haiku-5-5",
+      "best_similarity": 0.727,
+      "settings": {
+        "k": 8,
+        "mode": "hybrid",
+        "per_paper": 3,
+        "min_score": 0.55,
+        "split": true,
+        "overview_max": 2,
+        "broad_fanout": true
+      },
+      "answer": "VISID is a visual analytics prototype (visual analytics combines interactive charts with computer analysis) for exploring event sequences, the logs of timed actions, at several levels of detail. It was built with a user-centered design approach and tested on a case study with the Sweden in Numbers (SiN) exhibit [1]. Its tasks were four questions with set answers plus one open-ended exploration task, and its analysis links user strategies to Bloom's taxonomy, a framework of thinking levels [2][3].\n\n- **reVISID** is the follow-up to VISID that uses the same exhibit. It widens the scope to unstructured, in-the-wild visitor data, which is noisier and less predictable [4][5]. It adds hierarchical clustering (grouping similar sequences) and process mining, which describes each group's typical steps and checks how well sequences fit them [4]. Its mixed dataset includes 14 VISID participants, and five of its clusters matched strategies found in VISID [4]. The passages give 14 VISID participants for reVISID, while VISID's pilot is described with seven participants [3][4]. The passages don't explain this difference.\n\n- **BEHAVE** targets a different setting: pupils solving a carbon-cycle task in Tracing Carbon, analysed through systems thinking (ST) [7][9]. It organises exploration into events, recurring patterns, and underlying structures [9]. It finds cross-pupil \"motifs\" (recurring behaviour patterns) and groups sequences into clusters [7][9]. Experts said it reproduced known strategies and added detail about how they vary across cohorts [8]. It is evaluated qualitatively, with insight rather than benchmark performance as the goal [9].\n\n- **The air traffic control paper** works on a different problem: cleaning up very long, noisy logs from air traffic controllers, which combine eye-tracking with simulator actions [12]. It lets users transform one sequence at a time, matching and replacing event patterns step by step, with cues showing what information each step may lose [10][12]. It uses no clustering or dynamic time warping (a way to compare sequences that stretch differently over time) [12]. It focuses on the data transformation step rather than the visual display, which separates it from earlier simplification tools [11].\n\nIn short, VISID is the exhibit-focused, task-based study. reVISID extends it to free, messy visitor data with automated grouping. BEHAVE applies a similar multi-level idea to school learning with a systems-thinking lens. The air traffic control paper focuses on preparing noisy logs step by step. The passages don't include a direct head-to-head evaluation of these approaches.",
+      "usage": {
+        "input_tokens": 6778,
+        "output_tokens": 1928,
+        "seconds": 9.26,
+        "est_cost_usd": 0.00164
+      },
+      "stop_reason": "end_turn",
+      "passages": [
+        {
+          "id": "c0063",
+          "paper": "Revealing Interaction Dynamics: Multi-Level Visual Exploration of User Strategies with an Interactive Digital Environment",
+          "system": "VISID",
+          "section": "INTRODUCTION",
+          "text": "We propose a VA prototype system, named VISID (VISualization of Interaction Dynamics), which supports multi-level and multi-granular exploration of event sequence data built from a user-centered design approach. • Application scenario. We collect a real-world dataset and perform a case study to demonstrate the usefulness and applicability of the proposed approach. Finally, we discuss various aspects, including generalizability, limitations, and future work from a multidisciplinary collaboration.",
+          "score": 0.7082617878913879,
+          "bm25": 7.194630146026611
+        },
+        {
+          "id": "c0104",
+          "paper": "Revealing Interaction Dynamics: Multi-Level Visual Exploration of User Strategies with an Interactive Digital Environment",
+          "system": "VISID",
+          "section": "CASE STUDY > 6.2 Discovered Primary Exploration Strategies",
+          "text": "The interaction sequence shows the interaction with the different Municipalities through the cascading corresponding infopanels and their colors, and the background color reflects the statistical categories of the active infopanels. reduced cognitive load, i.e., successively comparing two infopanels at a time and keeping the one with higher income. Overall, the exposed strategy is in line with comparing processes but is manifested in a more complex way, since the participant has to compare several attributes and draw a sequence of conclusions to make a general inference. Hence, this revealed strategy aligns more with the “Apply” dimension of Bloom’s taxonomy, i.e., using comparison to reach a general verdict. Task 4: Nested-Loop Strategy Task 4 was designed with the intention for participants to engage in higher-level cognitive processes than simple comparisons, such as differentiating between two non-explicit elements. In this regard, the task required cognitive operations (e.g., arithmetical calculations) that were not visually provided by SiN. A few strategies were discovered for solving this task. The primary one was to keep one attribute fixed while changing the other, for example, for each Gender, varying the Year; or vice-versa. It is interesting that while six participants chose to interact with one infopanel to solve the task, having more than one infopanel would have been less demanding on working memory. One possible explanation for this is that participants preferred to rely on working memory processing rather than offloading this processing demand onto the visual affordances of SiN.",
+          "score": 0.7011793255805969,
+          "bm25": 6.76063871383667
+        },
+        {
+          "id": "c0077",
+          "paper": "Revealing Interaction Dynamics: Multi-Level Visual Exploration of User Strategies with an Interactive Digital Environment",
+          "system": "VISID",
+          "section": "SYSTEM DESIGN METHODOLOGY AND OVERVIEW > 4.1 Data Collection Tasks and Pilot Data",
+          "text": "The formulated tasks and their relation to Bloom’s revised taxonomy are presented in Tab. 1. Here, the cognitive dimension column corresponds to the cognitive domain levels in Bloom’s taxonomy [2], while the cognitive strategy column refers to cognitive learning processes that demonstrate the levels in the context of performing the designed tasks. Cognitive processes associated with performing each specific task are described in Sec. 6.2. Four questions have a distinct solution provided in the SiN interface and are predicted to require cognitive skills such as identifying, comparing, or using information, whereas the final task is of an open-ended and explorative nature that might involve higher-order cognitive skills such as testing or hypothesizing. We recruited seven participants for the pilot data collection, including one master’s student, three postdocs, one Ph.D. student, and two associate professors. Of these, four were experts/knowledgeable in visualization, and the other three were acquainted/familiar. The pilot study aimed to test the formulation and application of the designed tasks and the logging functionalities of SiN, but most importantly to collect a pilot dataset that would guide the design of VISID. During this phase, we discovered that certain logging functionalities were missing from the SiN exhibit and could be improved compared to the initial version. These missing log entries were discussed during subsequent workshops, their importance concerning their effect on the feasible interaction analysis was assessed, and those crucial for the design and development of VISID were addressed by the involved engineer.",
+          "score": 0.6915007829666138,
+          "bm25": 7.1085710525512695
+        },
+        {
+          "id": "c0177",
+          "paper": "Visual Extraction of Interaction Patterns Guided by Hierarchical Clustering and Process Mining",
+          "system": "reVISID",
+          "section": "Summary card",
+          "text": "Summary of the reVISID paper (IEEE TVCG). Data: an in-the-wild dataset of 117 sessions from the Sweden in Numbers (SiN) exhibit, collected from October 2024 to February 2025; a session ends after five minutes without interaction and may include several visitors. A mixed dataset of 217 sessions combines these with 100 structured sequences from 20 individuals solving five tasks each (the 14 VISID participants plus 6 recruited later). Methods: logs are reduced to four event types (Open infopanel, Revisit infopanel, Year Change, Gender Change). Sequence similarity uses independent dynamic time warping (DTW) with a custom 0/1 distance for categorical events. Sequences are grouped with complete-linkage agglomerative hierarchical clustering, with an initial cut at the largest gap in linkage distance. Clusters are described with process mining: directly-follows graphs (DFGs) built with the PM4Py library, shown as arc diagrams, plus alignment-based conformance checking that gives each sequence a fitness score. The interface has a Cluster and Process View (Cluster Pane, Process Description Pane, Process Merging Pane) and a Sequence View. Evaluation: two case studies in two workshops, one with the SiN design experts (the exhibit designer and a developer) and one with two visual learning and communication experts. Findings: most in-the-wild visitors showed minimal engagement, and the Gender attribute was underused compared with Year; in the mixed data, five clusters matched strategies from VISID. The results were reflected on with Bloom's taxonomy and the three-factor situational interest model. Limitations and future work: arc diagrams are less expressive than Petri nets, divisive clustering such as bisecting k-means, other domains such as online learning, model-level fitness and precision, a follow-up after adding an onboarding guide, segmenting multi-visitor sessions, scalability, and DTW normalization.",
+          "score": 0.601454496383667,
+          "bm25": 6.657585620880127
+        },
+        {
+          "id": "c0122",
+          "paper": "Visual Extraction of Interaction Patterns Guided by Hierarchical Clustering and Process Mining",
+          "system": "reVISID",
+          "section": "INTRODUCTION",
+          "text": "In our current work, we analyze similar interaction log data from the same exhibition setting while broadening the scope to include uncontrolled, unstructured, in-the-wild interaction data. This extended scope introduces new analytical challenges related to data scale, variability, noise, and lack of predefined user exploration profiles. To address these, a more flexible approach that integrates robust sequence similarity measures and interactive tools to manage irregular and noisy interactions is needed. To this end, we introduce a VA approach designed to facilitate the exploration, guided navigation, and analysis of unstructured interaction data. Our approach integrates process mining with interactive visualization to support analysts in navigating large, complex clustering hierarchies and in identifying and validating user exploration strategies. The design and development of our approach are guided by prior collaborations with domain experts, during which we systematically characterized the data and elicited domain-specific requirements. To formalize our findings, we defined a set of analytical goals and tasks, which serve as the foundation for our visualization and computational techniques. The contributions of this work are summarized as follows: • A novel visual analytics approach. A VA workflow tailored for stepwise, interactive exploration and navigation of hierarchical clustering structures. • Process mining integration. A process mining-driven approach for automated cluster characterization and evaluation based on process model extraction and conformance checking. • Tailored similarity measure.",
+          "score": 0.6246758103370667,
+          "bm25": 3.106055974960327
+        },
+        {
+          "id": "c0158",
+          "paper": "Visual Extraction of Interaction Patterns Guided by Hierarchical Clustering and Process Mining",
+          "system": "reVISID",
+          "section": "CASE STUDIES",
+          "text": "We conducted two workshops and analyzed the data with several domain experts, including the exhibit designer, developer, and our coauthors and visual learning and communication (VLC) experts, to demonstrate the applicability and usefulness of reVISID.",
+          "score": 0.6206668615341187,
+          "bm25": 2.99483323097229
+        },
+        {
+          "id": "c0218",
+          "paper": "From Interaction to Systems Thinking: A Visual Analytics Approach for Exploring Pupils' Behavior in a Digital Learning Environment",
+          "system": "BEHAVE",
+          "section": "V. BEHAVE Overview and Description > D. Motif and Comparison Panel",
+          "text": "Users can select motifs to inspect their distribution across full sequences and cohorts, e.g., where, when, and how frequently they occur and whether they concentrate in particular clusters (T4), and can group sequences by cluster to compare within and across cohorts (T7, T8). This multi-sequence comparison allows users to determine whether a cluster reflects a genuinely shared behavioral structure or only coarse-grained similarity across sequences, bridging cohort-level summaries and single-sequence inspection. The panel thus supports iterative interpretation: comparing candidate explanations, assessing whether motifs are characteristic of particular cohorts, and forming new hypotheses about the relation between recurring patterns and ST reasoning (T9).",
+          "score": 0.6092814803123474,
+          "bm25": 3.5695807933807373
+        },
+        {
+          "id": "c0234",
+          "paper": "From Interaction to Systems Thinking: A Visual Analytics Approach for Exploring Pupils' Behavior in a Digital Learning Environment",
+          "system": "BEHAVE",
+          "section": "VII. Expert Validation",
+          "text": "This framing is important for interpreting the contribution of the present work. BEHAVE is not a replacement for prior analyses, but a visual analytical medium that exposes both known and previously inaccessible patterns at the motif, cohort, and individual levels, while supporting the formulation of more fine-grained hypotheses about systems-thinking-related behavior. Reproducing established findings. In previous work, the Exhausting Options strategy was defined as repeatedly drawing arrows from one reservoir to several others, whereas Focused Completion was defined as repeatedly drawing arrows from several reservoirs to one reservoir [82]. The experts recognized these same strategies in BEHAVE, where they are formalized as the ST-related event dimensions same-start and same-end, respectively, and appear as clearly separate profiles in the Cluster Panel and Comparison View. Likewise, the experts identified the previously reported Tracing and Minimal Sub- Cycle strategies as directly represented, appearing as recurring motifs rather than only as overall averages. Beyond confirming their presence, the experts observed that the cluster information in BEHAVE reveals how these strategies are distributed across different cohorts (e.g., Fig. 5), a level of detail not perceivable in the previous analysis. Extending established findings. Beyond confirmation, the experts judged that BEHAVE improves the precision of prior observations on task difficulty and problem-solving approaches. The prior study [82] showed that pupils made more errors on more complex arrow-drawing tasks and suggested that strategies such as Exhausting options might reflect a more mechanical or trial-and-error approach as task demands increase.",
+          "score": 0.6067407131195068,
+          "bm25": 3.1434121131896973
+        },
+        {
+          "id": "c0184",
+          "paper": "From Interaction to Systems Thinking: A Visual Analytics Approach for Exploring Pupils' Behavior in a Digital Learning Environment",
+          "system": "BEHAVE",
+          "section": "I. Introduction",
+          "text": "The first sequence in the Comparison Panel corresponds to the sequence displayed in the Individual Panel, as indicated by the annotated arrow on the right. system BEHAVE (Behavioral Exploration and Hierarchical Analytics in Visual Environments) (Fig. 1). Following a design study methodology [12], BEHAVE was developed through an iterative co-design process with domain experts and evaluated using a case study and structured expert validation based on interaction log data from pupils solving a task in TC. Because the goal is to support open-ended, exploratory hypothesis generation about how pupils’ behaviors relate to ST reasoning, and benchmark task performance is outside its scope, we adopted an insight-oriented qualitative evaluation approach appropriate for this class of tool [13]. While we demonstrate the approach on TC, the underlying workflow, which combines theory-informed behavioral abstractions with multi-level sequence analysis, is not specific to this environment and can be transferred to other contexts where interactions can be mapped to a reasoning framework. The contributions are summarized as follows: • ST-grounded VA approach. We introduce a VA approach that structures exploration of pupil interaction logs into three ST-related levels: events, recurring patterns, and underlying structures, using ST both as a design lens and an interpretive framework. • Tailored motif discovery. We transform discrete interaction sequences into multidimensional time series and identify cross-pupil consensus motifs as candidate recurring behavioral patterns. • Interactive system.",
+          "score": 0.6031373143196106,
+          "bm25": 5.359541893005371
+        },
+        {
+          "id": "c0017",
+          "paper": "Interactive Transformations and Visual Assessment of Noisy Event Sequences: An Application in En-Route Air Traffic Control",
+          "system": "",
+          "section": "SYSTEM DESIGN OVERVIEW & REQUIREMENTS",
+          "text": "However, these operations alone do not guarantee the resulting sequence is meaningful or relevant. Instead of arriving at an end result with low quality directly, we take on a more transparent approach, which allows users to tune the data transformation and evaluate each operation. Calculating a score, after the data transformation process is completed, presents only an overarching metric. The score may not represent the process accurately and can be time-consuming (i.e., restarting multiple data transformation processes and establishing low-quality results). The aim here is to enable informed data transformation operations, by evaluating the effect of the transformation in a step-wise manner. R3. Cues concerning the data transformation cost/quality. The system should provide cues for each data transformation operation step concerning the potential loss of key information, in order for users to evaluate the result of their chosen transformation. There are at least two comparison objectives, one is to evaluate the current sequence against the original one, and the other one is to evaluate the current sequence against the previous transformation, which complements the step-wise data transformation process. R4. Cues concerning the matched pattern. Another aspect to facilitate and make the exploration process more effective is to keep users informed concerning the matched pattern and the sequence itself. We employ Shneiderman’s Visual Information- Seeking Mantra [33] when designing the system.",
+          "score": 0.5902076363563538,
+          "bm25": 4.758347511291504
+        },
+        {
+          "id": "c0013",
+          "paper": "Interactive Transformations and Visual Assessment of Noisy Event Sequences: An Application in En-Route Air Traffic Control",
+          "system": "",
+          "section": "RELATED WORK",
+          "text": "EventFlow has been extended [25] to address the problem of data simplification and proposes different metrics to quantify the level of simplification achieved. The quality metrics proposed for EventFlow aim to point out potential interesting parts of the data that can then be used to produce more meaningful visual structures with lower visual complexity. Similar to the approach presented here, the work described in [8] also considers explicitly the problem of information loss. The latter proposes a minimum description length-based method to find a suitable data overview visualization of the data balancing the visualization’s level of complexity and information loss. However, there is an important distinction between [8, 25] and our work in this paper. The quality assessment methods we propose aim to keep users informed of whether important information is lost during a simplification operation, besides showing the level of simplifications achieved. Using the quality measures pipeline presented in [2], the approach and quality measures discussed here focus on the data transformation step of the pipeline, while the systems described in [8, 25] focus mostly on the visual mapping step. A rule-based simplification approach was also introduced in recent systems to facilitate user-driven/goal-driven pattern matching using user-defined queries. Like ours, there are other systems that incorporate regular expressions to support pattern matching in order to account for the noisy data, through the ability to express variations and fuzziness.",
+          "score": 0.5862966775894165,
+          "bm25": 6.528194904327393
+        },
+        {
+          "id": "c0056",
+          "paper": "Interactive Transformations and Visual Assessment of Noisy Event Sequences: An Application in En-Route Air Traffic Control",
+          "system": "",
+          "section": "Summary card",
+          "text": "Summary of the air traffic control paper (PacificVis 2023). Data: human-machine interaction (HMI) logs from a human-in-the-loop en-route air traffic control simulation with 14 air traffic controllers (ATCOs), created in collaboration with LFV, the Swedish Air Navigation Service. Each log merges eye-tracking data (sampled at 60 Hz) with simulator interaction events such as menu actions, commands and clearances. The raw sequences are long and noisy: on average about 3834 events, 20% to 36% of them unknown events, and up to 157 event types. Methods: a visual analytics prototype for interactive, context-aware transformation of one sequence at a time. Users define transformation event-patterns (manually, from templates, or from mined patterns), match them with soft constraints on the number and duration of interrupting events, and replace and aggregate the matches. Event type weights (clearance 4, command 3, menu 2, look 1, unknown 0) and event duration give a composite event weight, shown as an event weight graph over a sliding window. A time-scaled weighted measure (tau), extending the Levenshtein edit distance, summarizes the quality of a transformation. An action history supports undo, export and import for provenance. The paper uses no clustering and no dynamic time warping. Evaluation: a usage example on the 14 ATCOs' logs, reducing sequences to about 1150 events on average and making mined patterns clearer. Limitations and future work: the system transforms one sequence at a time (multi-sequence support is partial), the interactive process can be cumbersome, long sequences and large event alphabets limit visual scalability, and the tau measure could be used further, for example to compare transformations across ATCOs.",
+          "score": 0.5757737755775452,
+          "bm25": 3.8168163299560547
+        }
+      ]
+    }
+  ]
+}

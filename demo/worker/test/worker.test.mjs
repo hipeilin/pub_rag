@@ -156,7 +156,7 @@ describe("answering", () => {
       messages: [{ role: "user", content: buildUserMessage(q, expected) }],
     });
     assert.equal(MODEL, "claude-haiku-5-5");
-    assert.equal(MAX_TOKENS, 1500);
+    assert.equal(MAX_TOKENS, 4000);
   });
 
   test("leading and trailing spaces are removed from the question", async () => {
