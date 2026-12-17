@@ -31,7 +31,7 @@ browser renders the answer, citations and sources
 | `parity/export_parity.py` | Exports what `ask.py` retrieves, for the parity test (free) |
 | `parity/parity_test.mjs` | Checks that the JavaScript retrieval returns exactly the same passages |
 | `parity/compare_embeddings.mjs` | Compares Workers AI embeddings with the local model's |
-| `../docs/` | The page: `index.html`, `app.js`, `render.js`, `style.css` |
+| `../docs/` | The page: `index.html`, `app.js`, `render.js`, `theme.js`, `style.css` |
 
 ## Same passages as `ask.py`
 

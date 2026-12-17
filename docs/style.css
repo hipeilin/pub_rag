@@ -3,6 +3,7 @@
   --surface: #ffffff;
   --text: #1d1f23;
   --muted: #5d636e;
+  --disclaimer: #c0c1c2;
   --border: #dedad3;
   --accent: #1f5f8b;
   --accent-text: #ffffff;
@@ -16,12 +17,15 @@
   color-scheme: light;
 }
 
+/* Dark theme: follows the system setting unless the theme switch (theme.js)
+   sets data-theme on <html>. Keep the two blocks below identical. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #15171a;
     --surface: #1d2024;
     --text: #e8e6e3;
     --muted: #a2a8b1;
+    --disclaimer: #93979c;
     --border: #353a41;
     --accent: #6aaee0;
     --accent-text: #0f1a24;
@@ -33,6 +37,24 @@
     --flash: #4a4220;
     color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: #15171a;
+  --surface: #1d2024;
+  --text: #e8e6e3;
+  --muted: #a2a8b1;
+  --disclaimer: #7b7f84;
+  --border: #353a41;
+  --accent: #6aaee0;
+  --accent-text: #0f1a24;
+  --accent-soft: #1f2d39;
+  --cite-bg: #233646;
+  --cite-text: #b9daf3;
+  --error-bg: #3a2220;
+  --error-border: #7a3f38;
+  --flash: #4a4220;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -70,11 +92,42 @@ h2 {
 a { color: var(--accent); }
 
 .lede { margin: 0 0 .5rem; color: var(--muted); }
-.disclaimer { margin: 0 0 1.75rem; color: var(--muted); font-size: .85rem; }
+.disclaimer { margin: 0 0 1.75rem; color: var(--disclaimer); font-size: .85rem; font-style: italic; }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- theme switch */
+
+.theme-toggle {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Show the icon for the theme a click switches to. */
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
 }
 
 /* ---------------------------------------------------------------- form */
@@ -307,7 +360,7 @@ footer p { margin: 0 0 .75rem; }
 
 @media (max-width: 520px) {
   body { font-size: 16px; }
-  main { padding-top: 1.75rem; }
+  main { padding-top: 4rem; }
   h1 { font-size: 1.65rem; }
   .passage { padding-left: .9rem; }
 }
