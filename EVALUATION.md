@@ -12,50 +12,58 @@ Each question has an expected answer written from the papers. Every answer was s
 | 1 | Partly correct, or missing an important part |
 | 0 | Wrong, or the answer wasn't found |
 
-**Who scored the answers.** The scores were produced by Claude models acting as graders, not by hand. Answers from the baseline and the improved setup, from the current run (17 December 2026) and from the previous run (11 December 2026), were shuffled under random labels A–D for each question, so the graders didn't know which setup or run wrote which answer. Each grader saw the question, the expected answer and the passages each answer was given. The per-answer scores, the label key and the scripts are in `results/blind_scores_20261217.json` and `results/blind_scoring_20261217/`. Earlier versions of this document reported totals without saved per-answer scores; graded the same way, the 11 December answers come out close to those totals (development set 58 vs 57, held-out sets 56 vs 56).
+**Who scored the answers.** The scores were produced by Claude models acting as graders, not by hand. Answers from the current run (17 December 2026: the baseline and the final system) and from the previous run (11 December 2026: the baseline, and the final retrieval settings with the earlier prompt) were shuffled under random labels A–D for each question, so the graders didn't know which setup or run wrote which answer. Each grader saw the question, the expected answer and the passages each answer was given. The per-answer scores, the label key and the scripts are in `results/blind_scores_20261217.json` and `results/blind_scoring_20261217/`. Earlier versions of this document reported totals without saved per-answer scores; graded the same way, the 11 December answers come out close to those totals (total points out of 60: development set 58 vs 57, held-out sets 56 vs 56).
 
-Separately, each answer was checked for **claims the passages don't support**, and given a 0–2 **readability** score for a reader outside the field (2 = plain language with abbreviations and technical terms explained). The graders also flagged paper titles and system-prompt descriptions as unsupported, because they didn't see the passage labels or the system prompt the answering model saw; every flag on the improved system's answers was therefore re-checked by a Claude model against what the answering model actually received. Three problems remained in its 72 answers: one wording error ("fell" for an increase, with the right numbers), one misattribution (a need for scaffolding credited to reVISID's approach rather than the exhibit), and one correct detail from outside the passages ("PM4Py, a Python toolkit"). Early versions also produced one misattribution (a reVISID passage described as VISID's), which tagging chunks with their system name fixed, and occasional over-general claims that a paper lacks something, which a prompt rule now prevents.
+Separately, each answer was checked for **claims the passages don't support**, and given a 0–2 **readability** score for a reader outside the field (2 = plain language with abbreviations and technical terms explained). The graders also flagged paper titles and system-prompt descriptions as unsupported, because they didn't see the passage labels or the system prompt the answering model saw; every flag on the final system's answers was therefore re-checked by a Claude model against what the answering model actually received. Three problems remained in its 72 answers: one wording error ("fell" for an increase, with the right numbers), one misattribution (a need for scaffolding credited to reVISID's approach rather than the exhibit), and one correct detail from outside the passages ("PM4Py, a Python toolkit"). Early versions also produced one misattribution (a reVISID passage described as VISID's), which tagging chunks with their system name fixed, and occasional over-general claims that a paper lacks something, which a prompt rule now prevents.
 
-The **baseline** is the first version of the system: embedding search only, 5 passages, and none of the retrieval components. The **improved** system is the final version described in the README. Both use the same index, prompt and answering model (Claude Haiku), so the comparison isolates the retrieval components.
+The **baseline** is the first version of the system: embedding search only, 5 passages, and none of the retrieval components. The **final** system is the version described in the README, with all the retrieval components (the `improved` configuration in `compare_configs.py`). Both use the same index, prompt and answering model (Claude Haiku), so the comparison isolates the retrieval components.
 
 ## Results by question set
 
-All runs use the final system. Scores are out of 2 points per question.
+The tables count answers by score: fully correct (2), partly correct (1) and wrong (0). The main table is from the 17 December 2026 run.
 
-| Question set | Questions | Baseline | Improved | Fully correct (baseline / improved) |
+| Question set | System | Fully correct | Partly correct | Wrong |
 |---|---|---|---|---|
-| Development set | 30 | 46 / 60 | 59 / 60 | 19 / 29 |
-| Held-out set 1 | 12 | 21 / 24 | 23 / 24 | 10 / 11 |
-| Held-out set 2 | 6 | 10 / 12 | 10 / 12 | 4 / 4 |
-| Held-out set 3 | 12 | 16 / 24 | 22 / 24 | 5 / 10 |
-| All held-out sets | 30 | 47 / 60 | 55 / 60 | 19 / 25 |
-| Everyday questions | 12 | 14 / 24 | 21 / 24 | 4 / 9 |
+| Development set (30) | Baseline | 19 | 8 | 3 |
+| | Final | 29 | 1 | 0 |
+| Held-out set 1 (12) | Baseline | 10 | 1 | 1 |
+| | Final | 11 | 1 | 0 |
+| Held-out set 2 (6) | Baseline | 4 | 2 | 0 |
+| | Final | 4 | 2 | 0 |
+| Held-out set 3 (12) | Baseline | 5 | 6 | 1 |
+| | Final | 10 | 2 | 0 |
+| **All held-out sets (30)** | **Baseline** | **19** | **9** | **2** |
+| | **Final** | **25** | **5** | **0** |
+| Everyday questions (12) | Baseline | 4 | 6 | 2 |
+| | Final | 9 | 3 | 0 |
 
-The development set was used for tuning, so its improved score is optimistic. The held-out sets were written after the fixes they test and give the more honest estimate. Each setup was run once, so a difference of one point can come from the model's normal variation between runs.
+The development set was used for tuning, so the final system's result on it is optimistic. The held-out sets were written after the fixes they test and give the more honest estimate. Each setup was run once, so a difference of one answer can come from the model's normal variation between runs.
 
-**Effect of the prompt changes** (plain language, the list of papers, the rule for questions about the authors, and the higher token limit). Comparing the improved system's answers before and after, graded together:
+**Effect of the prompt changes** (plain language, the list of papers, the rule for questions about the authors, and the higher token limit). Comparing the final retrieval settings with the earlier prompt against the final system, graded together:
 
-| Question set | Before | After | Readability before / after |
+| Question set | Final retrieval, earlier prompt (fully / partly / wrong) | Final system (fully / partly / wrong) | Readability (earlier prompt / final system) |
 |---|---|---|---|
-| Development set | 58 / 60 | 59 / 60 | 1.23 / 1.73 |
-| All held-out sets | 56 / 60 | 55 / 60 | 1.20 / 1.67 |
-| Everyday questions | 19 / 24 | 21 / 24 | 1.17 / 1.67 |
+| Development set (30) | 28 / 2 / 0 | 29 / 1 / 0 | 1.23 / 1.73 |
+| All held-out sets (30) | 26 / 4 / 0 | 25 / 5 / 0 | 1.20 / 1.67 |
+| Everyday questions (12)\* | 7 / 5 / 0 | 9 / 3 / 0 | 1.17 / 1.67 |
 
-Accuracy held (114 of 120 points on the development and held-out sets, before and after) while readability rose by about half a point. The one held-out point lost is the "fell" wording error in held-out set 3.
+\* The earlier everyday answers also predate the change to broad-question detection, so they had earlier retrieval as well as the earlier prompt.
 
-Held-out set 2 is a tie. Both setups answered its four focused questions correctly. Its two broad questions were partial in both: "What future work do the papers propose?" (the improved answer covered BEHAVE fully and VISID and the air traffic control paper partly, but not reVISID), and "How does reVISID's dataset differ from the datasets used in the other papers?", where the per-paper relevance check left out BEHAVE and the air traffic control paper. An earlier version, without the contexts, covered all four papers for that question, so this is a case where the relevance check is too strict.
+Accuracy held (54 of 60 answers fully correct on the development and held-out sets, before and after) while readability rose by about half a point. The one held-out answer that went from fully to partly correct is the "fell" wording error in held-out set 3.
+
+Held-out set 2 is a tie. Both setups answered its four focused questions correctly. Its two broad questions were partial in both: "What future work do the papers propose?" (the final system's answer covered BEHAVE fully and VISID and the air traffic control paper partly, but not reVISID), and "How does reVISID's dataset differ from the datasets used in the other papers?", where the per-paper relevance check left out BEHAVE and the air traffic control paper. An earlier version, without the contexts, covered all four papers for that question, so this is a case where the relevance check is too strict.
 
 ## Held-out set 3, question by question
 
-These 12 questions were written after the cards and contextual retrieval were added, and were not used for any tuning. (The later changes for everyday questions came from the everyday set.) The scores are from the 17 December 2026 run; the 11 December answers, graded the same way, scored 16 and 23.
+These 12 questions were written after the cards and contextual retrieval were added, and were not used for any tuning. (The later changes for everyday questions came from the everyday set.) The scores are from the 17 December 2026 run; the 11 December answers, graded the same way, were 5 fully correct, 6 partly correct and 1 wrong for the baseline, and 11, 1 and 0 for the final retrieval settings with the earlier prompt.
 
-| Question | Type | Baseline | Improved | Note |
+| Question | Type | Baseline score (0–2) | Final score (0–2) | Note |
 |---|---|---|---|---|
 | Which of the papers studied museum or science center visitors, and how? | cross-paper | 1 | 2 | Baseline lacked VISID's 14-participant study |
 | Do any of the papers use eye-tracking data? | cross-paper | 1 | 2 | Baseline saw only the air traffic control paper |
-| How do the different systems visualize a single user's sequence of actions? | cross-paper | 1 | 1 | Improved covered three of four papers (no air traffic control timeline) |
+| How do the different systems visualize a single user's sequence of actions? | cross-paper | 1 | 1 | Final covered three of four papers (no air traffic control timeline) |
 | How many associate professors took part in the VISID pilot study? | number | 0 | 2 | Baseline didn't find the pilot's composition |
-| What was the median event duration in the air traffic control data before and after the transformations? | number | 2 | 1 | Improved had the right numbers but said the median "fell" |
+| What was the median event duration in the air traffic control data before and after the transformations? | number | 2 | 1 | Final had the right numbers but said the median "fell" |
 | How does BEHAVE's clustering differ from VISID's? | comparison | 1 | 2 | Baseline found no BEHAVE passages |
 | How does reVISID's similarity measure differ from the one in VISID? | comparison | 1 | 2 | Baseline found no reVISID details |
 | What does the Holistic View in VISID show? | method | 1 | 2 | Baseline answer was incomplete |
@@ -63,7 +71,7 @@ These 12 questions were written after the cards and contextual retrieval were ad
 | What is the difference between BEHAVE's sequential and durational modes? | method | 2 | 2 | |
 | Why did VISID use process mining to describe its clusters? | false premise | 2 | 2 | Both corrected the premise |
 | How much did it cost to build the Sweden in Numbers exhibit? | not covered | 2 | 2 | Both said it isn't covered |
-| **Total** | | **16 / 24** | **22 / 24** | |
+| **Fully / partly / wrong** | | **5 / 6 / 1** | **10 / 2 / 0** | |
 
 The gains come from comparisons, counts and cross-paper questions. On focused single-paper questions, both setups did well.
 
@@ -73,7 +81,7 @@ The gains come from comparisons, counts and cross-paper questions. On focused si
 
 A first, retrieval-only check showed three problems. General wording ("these tools", "this work") didn't trigger the per-paper search, so several answers drew on two or three papers and silently left the others out; one answer spoke of "two of the three papers". Answers used unexplained abbreviations (ST, TC, ATCO, SiN). And the two questions about the author were rejected only by the similarity threshold, one of them by 0.007; adding "based on the papers" let them through to the model.
 
-Fixes: general phrases about the research now count as broad questions; the system prompt lists the four papers with a plain description each; a prompt rule asks for plain language; and another declines questions about the authors themselves. With these, the improved system scored 21 of 24 (19 before), and readability rose from 1.17 to 1.67. Business use (a topic the papers don't cover) was answered cautiously, without invented applications, before and after. Three questions remain partial: who used the tools and what they thought, what was learned from museum visitors (no detail on the Gender attribute finding), and the main limitations (BEHAVE's passages come from its design process, not its limitations).
+Fixes: general phrases about the research now count as broad questions; the system prompt lists the four papers with a plain description each; a prompt rule asks for plain language; and another declines questions about the authors themselves. With these, the final system answered 9 of 12 questions fully correctly (7 before), and readability rose from 1.17 to 1.67. Business use (a topic the papers don't cover) was answered cautiously, without invented applications, before and after. Three questions remain partial: who used the tools and what they thought, what was learned from museum visitors (no detail on the Gender attribute finding), and the main limitations (BEHAVE's passages come from its design process, not its limitations).
 
 ## Problems found, and how they were fixed
 

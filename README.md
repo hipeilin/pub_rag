@@ -6,7 +6,7 @@ A retrieval-augmented generation (RAG) system that answers questions about four 
 
 ## At a glance
 
-- **Answer quality** on 30 held-out questions: 55/60, vs 47/60 for an embedding-only baseline (blind grading by Claude models).
+- **Answer quality** on 30 held-out questions: 25 fully correct and none wrong, vs 19 fully correct and 2 wrong for an embedding-only baseline (blind grading by Claude models).
 - **Retrieval ablation:** BM25 and routing by name contribute most (key-phrase recall 0.875, vs 0.770 and 0.764 without them).
 - **Public demo:** the Worker's retrieval code returns the same passages as the Python system in all 637 parity retrievals, and with Workers AI embeddings it gave the same passages on all 64 evaluation questions measured. The Worker has 46 automated tests.
 
@@ -97,7 +97,7 @@ How it is built, tested and deployed: [demo/README.md](demo/README.md).
 ├── ask.py                 answer questions (retrieval + Claude Haiku)
 ├── build_index.py         PDFs -> index.json
 ├── contextualize.py       generate chunk contexts (one-time, paid)
-├── compare_configs.py     answer-level evaluation: baseline vs improved (paid)
+├── compare_configs.py     answer-level evaluation: baseline vs final (paid)
 ├── eval_retrieval.py      retrieval-only evaluation and ablation (free)
 ├── EVALUATION.md          detailed evaluation results
 ├── index.json             the search index
@@ -126,27 +126,33 @@ Each question has an expected answer and a category: facts, numbers, methods, co
 
 ### Methods
 
-- **Answer quality** (`compare_configs.py`): the baseline and the improved system answer the same questions, and each answer is scored 0–2 against the expected answer (2 = correct and complete, 1 = partly correct, 0 = wrong or missing), with a separate check for claims the passages don't support and a 0–2 readability score for readers outside the field. The scoring was done by Claude models, not by hand: each grader saw the answers shuffled under random labels, without knowing which setup wrote which, and every claim flagged as unsupported was then checked against what the answering model actually saw. The scores are saved per answer in `results/blind_scores_20261217.json`.
+- **Answer quality** (`compare_configs.py`): the baseline and the final system answer the same questions, and each answer is scored 0–2 against the expected answer (2 = correct and complete, 1 = partly correct, 0 = wrong or missing), with a separate check for claims the passages don't support and a 0–2 readability score for readers outside the field. The scoring was done by Claude models, not by hand: each grader saw the answers shuffled under random labels, without knowing which setup wrote which, and every claim flagged as unsupported was then checked against what the answering model actually saw. The scores are saved per answer in `results/blind_scores_20261217.json`.
 - **Retrieval** (`eval_retrieval.py`): checks whether the retrieved passages contain the key phrases, with no API calls. It also runs an ablation: the full system with one component switched off at a time.
 
-The **baseline** is the first version of the system: embedding search only, 5 passages, none of the retrieval components above.
+The **baseline** is the first version of the system: embedding search only, 5 passages, none of the retrieval components above. The **final** system is the one described under "How it works", with all the retrieval components (the `improved` configuration in `compare_configs.py`).
 
 ### Results
 
-All results below come from the final system.
+Both setups use the same final index, prompt and answering model; they differ only in their retrieval settings.
 
-**Answer quality**
+**Answer quality** (number of answers; 2 = fully correct, 1 = partly correct, 0 = wrong)
 
-| Question set | Questions | Baseline | Improved | Fully correct (baseline / improved) |
+| Question set | System | Fully correct | Partly correct | Wrong |
 |---|---|---|---|---|
-| Development set | 30 | 46 / 60 | 59 / 60 | 19 / 29 |
-| Held-out set 1 | 12 | 21 / 24 | 23 / 24 | 10 / 11 |
-| Held-out set 2 | 6 | 10 / 12 | 10 / 12 | 4 / 4 |
-| Held-out set 3 | 12 | 16 / 24 | 22 / 24 | 5 / 10 |
-| **All held-out sets** | **30** | **47 / 60** | **55 / 60** | **19 / 25** |
-| Everyday questions | 12 | 14 / 24 | 21 / 24 | 4 / 9 |
+| Development set (30) | Baseline | 19 | 8 | 3 |
+| | Final | 29 | 1 | 0 |
+| Held-out set 1 (12) | Baseline | 10 | 1 | 1 |
+| | Final | 11 | 1 | 0 |
+| Held-out set 2 (6) | Baseline | 4 | 2 | 0 |
+| | Final | 4 | 2 | 0 |
+| Held-out set 3 (12) | Baseline | 5 | 6 | 1 |
+| | Final | 10 | 2 | 0 |
+| **All held-out sets (30)** | **Baseline** | **19** | **9** | **2** |
+| | **Final** | **25** | **5** | **0** |
+| Everyday questions (12) | Baseline | 4 | 6 | 2 |
+| | Final | 9 | 3 | 0 |
 
-Readability of the improved answers rose from 1.2 to 1.7 (out of 2) after the plain-language rule was added, with accuracy unchanged on the development and held-out sets (114 / 120 before, 114 / 120 after). In the improved system's 72 answers, checking every flagged claim against the passages found three problems: one wording error ("fell" for an increase, with the right numbers), one misattribution (a need for scaffolding credited to reVISID's approach rather than the exhibit), and one correct detail from outside the passages ("PM4Py, a Python toolkit"). Off-topic questions were rejected without an API call. The improved system costs about $0.0008 per question, the baseline about $0.0006.
+Readability rose from 1.2 (the final retrieval settings with the earlier prompt) to 1.7 (the final system), out of 2, after the plain-language rule was added, with accuracy unchanged on the development and held-out sets (54 of 60 answers fully correct before and after). In the final system's 72 answers, checking every flagged claim against the passages found three problems: one wording error ("fell" for an increase, with the right numbers), one misattribution (a need for scaffolding credited to reVISID's approach rather than the exhibit), and one correct detail from outside the passages ("PM4Py, a Python toolkit"). Off-topic questions were rejected without an API call. The final system costs about $0.0008 per question, the baseline about $0.0006.
 
 **Retrieval ablation** (54 questions with key phrases, from all four sets)
 
@@ -169,7 +175,7 @@ BM25 and routing by name contribute most. The per-paper limit changes nothing on
 - **Retrieval mattered more than the model.** Nearly every failure in testing traced back to which passages were retrieved, not to how Haiku answered. In an early, informal comparison on seven questions (the script is no longer part of the project), Haiku answered as accurately as Sonnet at a fraction of the cost.
 - **Tagging chunks with their system name** fixed questions that plain embeddings got wrong, because "VISID" and "reVISID" look almost identical to an embedding model.
 - **Key-phrase recall understates answer quality.** Several questions scored low in the retrieval test but were answered correctly from other passages that said the same thing.
-- **People outside the field ask differently.** Plain-language questions ("What did the air traffic control project find?", "What were the main limitations of this work?") don't use the system names and rarely say "papers", so they missed the per-paper search and often drew on only two or three papers. Treating "these tools" and "this research" as broad questions, listing the papers in the prompt, and asking for plain language raised the everyday set from 19 to 21 of 24 and made the answers much easier to read.
+- **People outside the field ask differently.** Plain-language questions ("What did the air traffic control project find?", "What were the main limitations of this work?") don't use the system names and rarely say "papers", so they missed the per-paper search and often drew on only two or three papers. Treating "these tools" and "this research" as broad questions, listing the papers in the prompt, and asking for plain language raised the everyday set from 7 to 9 fully correct of 12 and made the answers much easier to read.
 - **RAG surfaced errors in the papers themselves.** Inconsistent answers led to several contradictions in the published papers (a reversed similarity scale, wrong years, a wrong aircraft ID), which were corrected in the preprints.
 
 ## Limitations
