@@ -127,7 +127,7 @@ Each question has an expected answer and a category: facts, numbers, methods, co
 ### Methods
 
 - **Answer quality** (`compare_configs.py`): the baseline and the final system answer the same questions, and each answer is scored 0–2 against the expected answer (2 = correct and complete, 1 = partly correct, 0 = wrong or missing), with a separate check for claims the passages don't support and a 0–2 readability score for readers outside the field. The scoring was done by Claude models, not by hand: each grader saw the answers shuffled under random labels, without knowing which setup wrote which, and every claim flagged as unsupported was then checked against what the answering model actually saw. The scores are saved per answer in `results/blind_scores_20261217.json`.
-- **Retrieval** (`eval_retrieval.py`): checks whether the retrieved passages contain the key phrases, with no API calls. It also runs an ablation: the full system with one component switched off at a time.
+- **Retrieval** (`eval_retrieval.py`): checks whether the retrieved passages contain the key phrases, with no API calls. It also runs an ablation: the final system (the `full` setup in `eval_retrieval.py`) with one component switched off at a time.
 
 The **baseline** is the first version of the system: embedding search only, 5 passages, none of the retrieval components above. The **final** system is the one described under "How it works", with all the retrieval components (the `improved` configuration in `compare_configs.py`).
 
@@ -158,7 +158,7 @@ Readability rose from 1.2 (the final retrieval settings with the earlier prompt)
 
 | Setup | Mean key-phrase recall | All key phrases found |
 |---|---|---|
-| Full system | 0.875 | 42 of 54 |
+| Final system | 0.875 | 42 of 54 |
 | without BM25 | 0.770 | 38 |
 | without routing by name | 0.764 | 37 |
 | without per-paper search for broad questions | 0.855 | 40 |
@@ -168,7 +168,7 @@ Readability rose from 1.2 (the final retrieval settings with the earlier prompt)
 
 BM25 and routing by name contribute most. The per-paper limit changes nothing on these questions, but it is kept as a safeguard for cross-paper questions phrased in ways the broad-question detection doesn't catch. (The everyday set has no key phrases, so it isn't part of this test.)
 
-**Embedding model.** Replacing bge-small with bge-base improved the system without BM25 (0.618 to 0.721) and the embedding-only baseline (0.547 to 0.579), but not the full hybrid system (0.795 vs 0.779), because BM25 already catches the exact terms the larger model adds. bge-small was kept: it is about three times smaller and faster. (Measured on an earlier version, before the cards and contexts.)
+**Embedding model.** Replacing bge-small with bge-base improved the system without BM25 (0.618 to 0.721) and the embedding-only baseline (0.547 to 0.579), but not the hybrid system as it was then (0.795 vs 0.779), because BM25 already catches the exact terms the larger model adds. bge-small was kept: it is about three times smaller and faster. (Measured on an earlier version, before the cards and contexts.)
 
 ### What the evaluation showed
 

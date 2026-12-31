@@ -109,11 +109,11 @@ Each component of the final system was added to fix a failure seen in testing.
 
 ## Retrieval ablation
 
-The retrieval test checks whether the retrieved passages contain the key phrases that each answer depends on. It needs no API calls, so every variant can be compared for free. Each row switches off one component of the full system. 54 questions from all four sets have key phrases.
+The retrieval test checks whether the retrieved passages contain the key phrases that each answer depends on. It needs no API calls, so every variant can be compared for free. Each row switches off one component of the final system (the `full` setup in `eval_retrieval.py`). 54 questions from all four sets have key phrases.
 
-| Setup | Mean key-phrase recall | All key phrases found | Questions worse / better than full |
+| Setup | Mean key-phrase recall | All key phrases found | Questions worse / better than the final system |
 |---|---|---|---|
-| Full system | 0.875 | 42 of 54 | |
+| Final system | 0.875 | 42 of 54 | |
 | without BM25 | 0.770 | 38 | 9 / 2 |
 | without routing by name | 0.764 | 37 | 8 / 0 |
 | without per-paper search for broad questions | 0.855 | 40 | 4 / 2 |
@@ -129,7 +129,7 @@ Key-phrase recall understates answer quality. In held-out set 3, the false-premi
 
 | Setup | bge-small | bge-base |
 |---|---|---|
-| Full system | 0.795 | 0.779 |
+| Hybrid system (earlier version) | 0.795 | 0.779 |
 | without BM25 | 0.618 | 0.721 |
 | Baseline | 0.547 | 0.579 |
 
