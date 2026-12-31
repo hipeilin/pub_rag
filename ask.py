@@ -262,7 +262,7 @@ def relevant_papers(emb: np.ndarray, kw: np.ndarray, chunks: list[dict]) -> list
     return sorted(keep, key=lambda p: -best_emb[p])
 
 
-def fanout(question: str, emb: np.ndarray, kw: np.ndarray, chunks: list[dict], mode: str) -> list[int]:
+def fanout(emb: np.ndarray, kw: np.ndarray, chunks: list[dict], mode: str) -> list[int]:
     """Broad questions: search each relevant paper on its own and take its best passages.
 
     The total grows with the number of relevant papers (FANOUT_PER_PAPER each), and at most
@@ -284,10 +284,31 @@ def fanout(question: str, emb: np.ndarray, kw: np.ndarray, chunks: list[dict], m
     return picked
 
 
+def question_scores(question: str) -> tuple[np.ndarray, np.ndarray]:
+    """Embedding similarity and BM25 score of every chunk for the question."""
+    model_name, _, matrix, bm25, _ = load_index()
+    q = load_embedder(model_name).encode(QUERY_INSTRUCTION + question, normalize_embeddings=True)
+    return matrix @ q, bm25.scores(question)           # cosine similarity, keyword score
+
+
+def as_passages(chunks: list[dict], picked: list[int], emb: np.ndarray, kw: np.ndarray) -> list[dict]:
+    return [{**{key: chunks[i].get(key, "") for key in ("id", "paper", "system", "section", "text")},
+             "score": float(emb[i]), "bm25": float(kw[i])} for i in picked]
+
+
 def retrieve(question: str, k: int = DEFAULT_K, mode: str = "hybrid",
              per_paper: int = DEFAULT_PER_PAPER, split: bool = True,
              overview_max: int = DEFAULT_OVERVIEW_MAX, broad_fanout: bool = True) -> list[dict]:
-    """Return the k best chunks for the question.
+    """Return the k best chunks for the question. See retrieve_from_scores for the settings."""
+    emb, kw = question_scores(question)
+    return retrieve_from_scores(question, emb, kw, k, mode, per_paper, split, overview_max, broad_fanout)
+
+
+def retrieve_from_scores(question: str, emb: np.ndarray, kw: np.ndarray, k: int = DEFAULT_K,
+                         mode: str = "hybrid", per_paper: int = DEFAULT_PER_PAPER,
+                         split: bool = True, overview_max: int = DEFAULT_OVERVIEW_MAX,
+                         broad_fanout: bool = True) -> list[dict]:
+    """The k best chunks for the question, given its scores from question_scores().
 
     mode "hybrid" fuses embedding and BM25 rankings; "embedding" uses embeddings only.
     per_paper caps how many chunks may come from a paper the question doesn't name (0 = no cap).
@@ -308,10 +329,7 @@ def retrieve(question: str, k: int = DEFAULT_K, mode: str = "hybrid",
 
     Each result carries its embedding similarity ("score") and BM25 score.
     """
-    model_name, chunks, matrix, bm25, names = load_index()
-    q = load_embedder(model_name).encode(QUERY_INSTRUCTION + question, normalize_embeddings=True)
-    emb = matrix @ q                                   # cosine similarity
-    kw = bm25.scores(question)
+    _, chunks, _, _, names = load_index()
 
     picked, per = [], Counter()
     overview = 0
@@ -329,9 +347,7 @@ def retrieve(question: str, k: int = DEFAULT_K, mode: str = "hybrid",
 
     is_broad = bool(BROAD_RE.search(question))
     if broad_fanout and is_broad:
-        picked = fanout(question, emb, kw, chunks, mode)
-        return [{**{key: chunks[i].get(key, "") for key in ("id", "paper", "system", "section", "text")},
-                 "score": float(emb[i]), "bm25": float(kw[i])} for i in picked]
+        return as_passages(chunks, fanout(emb, kw, chunks, mode), emb, kw)
 
     named = mentioned_papers(question, names) if split else []
     broad = bool(named) and is_broad
@@ -358,15 +374,12 @@ def retrieve(question: str, k: int = DEFAULT_K, mode: str = "hybrid",
         else:
             take(i, per_paper)
 
-    return [{**{key: chunks[i].get(key, "") for key in ("id", "paper", "system", "section", "text")},
-             "score": float(emb[i]), "bm25": float(kw[i])} for i in picked]
+    return as_passages(chunks, picked, emb, kw)
 
 
 def best_similarity(question: str) -> float:
     """Highest embedding similarity of any chunk; used for the off-topic check."""
-    model_name, _, matrix, _, _ = load_index()
-    q = load_embedder(model_name).encode(QUERY_INSTRUCTION + question, normalize_embeddings=True)
-    return float(np.max(matrix @ q))
+    return float(np.max(question_scores(question)[0]))
 
 
 # ---------------------------------------------------------------- generation
@@ -426,8 +439,10 @@ def answer(question: str, k: int = DEFAULT_K, model: str = DEFAULT_MODEL,
            min_score: float = DEFAULT_MIN_SCORE, split: bool = True,
            overview_max: int = DEFAULT_OVERVIEW_MAX, broad_fanout: bool = True) -> dict:
     """Retrieve passages and answer; off-topic questions are answered without an API call."""
-    passages = retrieve(question, k, mode, per_paper, split, overview_max, broad_fanout)
-    best = best_similarity(question)
+    emb, kw = question_scores(question)                 # the question is embedded once
+    passages = retrieve_from_scores(question, emb, kw, k, mode, per_paper, split, overview_max,
+                                    broad_fanout)
+    best = float(np.max(emb))
     base = {"question": question, "model": model, "best_similarity": round(best, 3),
             "settings": {"k": k, "mode": mode, "per_paper": per_paper,
                          "min_score": min_score, "split": split, "overview_max": overview_max,

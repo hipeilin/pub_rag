@@ -14,7 +14,7 @@ Each question has an expected answer written from the papers. Every answer was s
 
 **Who scored the answers.** The scores were produced by Claude models acting as graders, not by hand. Answers from the baseline and the improved setup, from the current run (17 December 2026) and from the previous run (11 December 2026), were shuffled under random labels A–D for each question, so the graders didn't know which setup or run wrote which answer. Each grader saw the question, the expected answer and the passages each answer was given. The per-answer scores, the label key and the scripts are in `results/blind_scores_20261217.json` and `results/blind_scoring_20261217/`. Earlier versions of this document reported totals without saved per-answer scores; graded the same way, the 11 December answers come out close to those totals (development set 58 vs 57, held-out sets 56 vs 56).
 
-Separately, each answer was checked for **claims the passages don't support**, and given a 0–2 **readability** score for a reader outside the field (2 = plain language with abbreviations and technical terms explained). The graders also flagged paper titles and system-prompt descriptions as unsupported, because they didn't see the passage labels or the system prompt the answering model saw; every flag on the improved system's answers was therefore checked by hand against what the model actually received. Three problems remained in its 72 answers: one wording error ("fell" for an increase, with the right numbers), one misattribution (a need for scaffolding credited to reVISID's approach rather than the exhibit), and one correct detail from outside the passages ("PM4Py, a Python toolkit"). Early versions also produced one misattribution (a reVISID passage described as VISID's), which tagging chunks with their system name fixed, and occasional over-general claims that a paper lacks something, which a prompt rule now prevents.
+Separately, each answer was checked for **claims the passages don't support**, and given a 0–2 **readability** score for a reader outside the field (2 = plain language with abbreviations and technical terms explained). The graders also flagged paper titles and system-prompt descriptions as unsupported, because they didn't see the passage labels or the system prompt the answering model saw; every flag on the improved system's answers was therefore re-checked by a Claude model against what the answering model actually received. Three problems remained in its 72 answers: one wording error ("fell" for an increase, with the right numbers), one misattribution (a need for scaffolding credited to reVISID's approach rather than the exhibit), and one correct detail from outside the passages ("PM4Py, a Python toolkit"). Early versions also produced one misattribution (a reVISID passage described as VISID's), which tagging chunks with their system name fixed, and occasional over-general claims that a paper lacks something, which a prompt rule now prevents.
 
 The **baseline** is the first version of the system: embedding search only, 5 passages, and none of the retrieval components. The **improved** system is the final version described in the README. Both use the same index, prompt and answering model (Claude Haiku), so the comparison isolates the retrieval components.
 
@@ -47,7 +47,7 @@ Held-out set 2 is a tie. Both setups answered its four focused questions correct
 
 ## Held-out set 3, question by question
 
-These 12 questions were written after all fixes and were not used for any tuning. The scores are from the 17 December 2026 run; the 11 December answers, graded the same way, scored 16 and 23.
+These 12 questions were written after the cards and contextual retrieval were added, and were not used for any tuning. (The later changes for everyday questions came from the everyday set.) The scores are from the 17 December 2026 run; the 11 December answers, graded the same way, scored 16 and 23.
 
 | Question | Type | Baseline | Improved | Note |
 |---|---|---|---|---|
@@ -127,8 +127,8 @@ Key-phrase recall understates answer quality. In held-out set 3, the false-premi
 
 (Measured before the cards and contexts were added.)
 
-A larger embedding model helps when embeddings work alone, but not in the hybrid system, where BM25 already finds the exact terms. bge-small was kept: it is about three times smaller and faster.
+A larger embedding model helps when there is no BM25 (both the system without BM25 and the baseline improved), but not in the hybrid system, where BM25 already finds the exact terms. bge-small was kept: it is about three times smaller and faster.
 
 ## Answering model
 
-In an early comparison on seven questions with the same retrieved passages, Claude Haiku answered as accurately as Claude Sonnet, at about a twentieth of the cost. The script for that comparison is no longer part of the project. Sonnet's answers were somewhat more detailed, but not more correct, so Haiku was chosen.
+In an early, informal comparison on seven questions (the script is no longer part of the project), Haiku answered as accurately as Sonnet at a fraction of the cost. Sonnet's answers were somewhat more detailed, but not more correct, so Haiku was chosen.

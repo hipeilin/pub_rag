@@ -31,6 +31,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import ask
 from ask import answer, DEFAULT_MODEL
 
 HERE = Path(__file__).resolve().parent
@@ -38,8 +39,10 @@ HERE = Path(__file__).resolve().parent
 CONFIGS = {
     "baseline": {"k": 5, "mode": "embedding", "per_paper": 0, "min_score": 0, "split": False,
                  "overview_max": 0, "broad_fanout": False},
-    "improved": {"k": 8, "mode": "hybrid", "per_paper": 3, "min_score": 0.55, "split": True,
-                 "overview_max": 2, "broad_fanout": True},
+    # ask.py's defaults, so "improved" is always the system as it runs now
+    "improved": {"k": ask.DEFAULT_K, "mode": "hybrid", "per_paper": ask.DEFAULT_PER_PAPER,
+                 "min_score": ask.DEFAULT_MIN_SCORE, "split": True,
+                 "overview_max": ask.DEFAULT_OVERVIEW_MAX, "broad_fanout": True},
 }
 
 

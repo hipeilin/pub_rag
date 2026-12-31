@@ -4,6 +4,12 @@ A retrieval-augmented generation (RAG) system that answers questions about four 
 
 > **Demo:** [hipeilin.github.io/pub_rag](https://hipeilin.github.io/pub_rag/)
 
+## At a glance
+
+- **Answer quality** on 30 held-out questions: 55/60, vs 47/60 for an embedding-only baseline (blind grading by Claude models).
+- **Retrieval ablation:** BM25 and routing by name contribute most (key-phrase recall 0.875, vs 0.770 and 0.764 without them).
+- **Public demo:** the Worker's retrieval code returns the same passages as the Python system in all 637 parity retrievals, and with Workers AI embeddings it gave the same passages on all 64 evaluation questions measured. The Worker has 46 automated tests.
+
 ## The papers
 
 | Paper | System | Venue |
@@ -156,11 +162,11 @@ Readability of the improved answers rose from 1.2 to 1.7 (out of 2) after the pl
 
 BM25 and routing by name contribute most. The per-paper limit changes nothing on these questions, but it is kept as a safeguard for cross-paper questions phrased in ways the broad-question detection doesn't catch. (The everyday set has no key phrases, so it isn't part of this test.)
 
-**Embedding model.** Replacing bge-small with bge-base improved embedding-only search (0.618 to 0.721) but not the hybrid system (0.795 vs 0.779), because BM25 already catches the exact terms the larger model adds. bge-small was kept: it is about three times smaller and faster. (Measured on an earlier version, before the cards and contexts.)
+**Embedding model.** Replacing bge-small with bge-base improved the system without BM25 (0.618 to 0.721) and the embedding-only baseline (0.547 to 0.579), but not the full hybrid system (0.795 vs 0.779), because BM25 already catches the exact terms the larger model adds. bge-small was kept: it is about three times smaller and faster. (Measured on an earlier version, before the cards and contexts.)
 
 ### What the evaluation showed
 
-- **Retrieval mattered more than the model.** Nearly every failure in testing traced back to which passages were retrieved, not to how Haiku answered. In an early comparison on seven questions, made with a script that is no longer part of the project, Haiku answered as accurately as Sonnet at about a twentieth of the cost.
+- **Retrieval mattered more than the model.** Nearly every failure in testing traced back to which passages were retrieved, not to how Haiku answered. In an early, informal comparison on seven questions (the script is no longer part of the project), Haiku answered as accurately as Sonnet at a fraction of the cost.
 - **Tagging chunks with their system name** fixed questions that plain embeddings got wrong, because "VISID" and "reVISID" look almost identical to an embedding model.
 - **Key-phrase recall understates answer quality.** Several questions scored low in the retrieval test but were answered correctly from other passages that said the same thing.
 - **People outside the field ask differently.** Plain-language questions ("What did the air traffic control project find?", "What were the main limitations of this work?") don't use the system names and rarely say "papers", so they missed the per-paper search and often drew on only two or three papers. Treating "these tools" and "this research" as broad questions, listing the papers in the prompt, and asking for plain language raised the everyday set from 19 to 21 of 24 and made the answers much easier to read.

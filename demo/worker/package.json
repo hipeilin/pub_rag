@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Cloudflare Worker for the Ask My Papers demo: retrieval (ported from ask.py) plus Claude Haiku",
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.mjs\"",
     "build": "wrangler deploy --dry-run --outdir dist",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"
